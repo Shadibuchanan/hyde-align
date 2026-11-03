@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hyde-align"
+version = "0.1.0"
+description = "Reproducible supplied-context retrieval experiments"
+requires-python = ">=3.11"
+dependencies = ["rank-bm25==0.2.2", "numpy==1.26.4"]
+
+[project.optional-dependencies]
+test = ["pytest==8.3.5"]
+dense = ["torch==2.6.0", "sentence-transformers==4.1.0", "transformers==4.51.3",
+         "huggingface-hub==0.30.2", "tokenizers==0.21.4", "safetensors==0.8.0"]
+
+[project.scripts]
+hyde-align = "hyde_align.runner:main"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
