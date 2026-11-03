@@ -1,0 +1,125 @@
+{
+  "eligibility_version": 1,
+  "input_records": 19938,
+  "eligible_count": 19917,
+  "excluded_count": 21,
+  "exclusions": [
+    {
+      "line": 33,
+      "question_id": "2hop__135799_442683",
+      "reason": "candidate_count"
+    },
+    {
+      "line": 36,
+      "question_id": "2hop__136052_749201",
+      "reason": "candidate_count"
+    },
+    {
+      "line": 130,
+      "question_id": "2hop__44510_253211",
+      "reason": "candidate_count"
+    },
+    {
+      "line": 135,
+      "question_id": "2hop__116814_812245",
+      "reason": "candidate_count"
+    },
+    {
+      "line": 167,
+      "question_id": "2hop__94893_427736",
+      "reason": "candidate_count"
+    },
+    {
+      "line": 738,
+      "question_id": "2hop__143707_518072",
+      "reason": "candidate_count"
+    },
+    {
+      "line": 1413,
+      "question_id": "2hop__425022_69821",
+      "reason": "candidate_count"
+    },
+    {
+      "line": 2186,
+      "question_id": "2hop__143481_696803",
+      "reason": "candidate_count"
+    },
+    {
+      "line": 2538,
+      "question_id": "2hop__143485_815489",
+      "reason": "candidate_count"
+    },
+    {
+      "line": 3407,
+      "question_id": "2hop__46990_57587",
+      "reason": "candidate_count"
+    },
+    {
+      "line": 3722,
+      "question_id": "2hop__68170_377721",
+      "reason": "candidate_count"
+    },
+    {
+      "line": 5135,
+      "question_id": "2hop__275076_849321",
+      "reason": "candidate_count"
+    },
+    {
+      "line": 5828,
+      "question_id": "2hop__245438_5303",
+      "reason": "candidate_count"
+    },
+    {
+      "line": 5831,
+      "question_id": "2hop__332435_5303",
+      "reason": "candidate_count"
+    },
+    {
+      "line": 5836,
+      "question_id": "2hop__200665_5303",
+      "reason": "candidate_count"
+    },
+    {
+      "line": 5837,
+      "question_id": "2hop__721970_5303",
+      "reason": "candidate_count"
+    },
+    {
+      "line": 5838,
+      "question_id": "2hop__243358_5303",
+      "reason": "candidate_count"
+    },
+    {
+      "line": 5846,
+      "question_id": "2hop__207386_5303",
+      "reason": "candidate_count"
+    },
+    {
+      "line": 5850,
+      "question_id": "2hop__325537_5303",
+      "reason": "candidate_count"
+    },
+    {
+      "line": 5852,
+      "question_id": "2hop__327458_5303",
+      "reason": "candidate_count"
+    },
+    {
+      "line": 12422,
+      "question_id": "2hop__603906_363912",
+      "reason": "candidate_count"
+    }
+  ],
+  "candidate_counts": {
+    "20": 19917,
+    "18": 8,
+    "17": 2,
+    "16": 1,
+    "19": 10
+  },
+  "eligible_hop_counts": {
+    "2": 14355,
+    "3": 4387,
+    "4": 1175
+  }
+}

@@ -1,0 +1,4 @@
+# Preserve measured artifact bytes so validation hashes survive any checkout.
+*.json -text whitespace=cr-at-eol
+*.jsonl -text whitespace=cr-at-eol
+results.md -text whitespace=cr-at-eol
