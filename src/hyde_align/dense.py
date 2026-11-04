@@ -129,10 +129,15 @@ class DenseRetriever:
         self.windows = []
 
     def __call__(self, query):
+        texts = [(None, query.question), *((candidate.paragraph_id, candidate.text) for candidate in query.candidates)]
+        vectors = self._vectors(query, texts)
+        scores = vectors[1:] @ vectors[0]
+        return [(candidate.idx, float(score)) for candidate, score in zip(query.candidates, scores)]
+
+    def _vectors(self, query, texts):
         if hasattr(self.encoder, "ensure_loaded"):
             self.encoder.ensure_loaded()
             self.metadata["encoder_runtime"] = self.encoder.runtime
-        texts = [(None, query.question), *((candidate.paragraph_id, candidate.text) for candidate in query.candidates)]
         tokenization_start = perf_counter()
         sequences, groups, keys = [], [], []
         for paragraph_id, text in texts:
@@ -189,6 +194,30 @@ class DenseRetriever:
         if np.any(norms <= 1e-12):
             raise ValueError("zero-norm paragraph or query")
         vectors /= norms
-        scores = vectors[1:] @ vectors[0]
         self.runtime["timings_seconds"]["ranking"] += perf_counter() - ranking_start
+        return vectors
+
+
+class HydeRetriever(DenseRetriever):
+    def __init__(self, encoder, hyde_path, **kwargs):
+        super().__init__(encoder, **kwargs)
+        path = Path(hyde_path)
+        self.passages = {}
+        for line in path.read_text(encoding="utf-8").splitlines():
+            row = json.loads(line)
+            self.passages[row["question_id"]] = row["passages"]
+        self.configuration["hyde"] = {
+            "cache_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+            "generation": json.loads(path.with_name("hyde_config.json").read_text(encoding="utf-8")),
+            "query_vector": "average the passage vectors and normalize them, without including the question"}
+        self.metadata = {**self.configuration, "runtime": self.runtime, "windows_artifact": "hyde_windows.jsonl"}
+
+    def __call__(self, query):
+        passages = [p for p in self.passages[query.question_id] if p.strip()] or [query.question]
+        texts = [(f"hyde:{query.question_id}:h{i}", p) for i, p in enumerate(passages)]
+        texts += [(candidate.paragraph_id, candidate.text) for candidate in query.candidates]
+        vectors = self._vectors(query, texts)
+        target = vectors[:len(passages)].mean(axis=0)
+        target /= np.linalg.norm(target)
+        scores = vectors[len(passages):] @ target
         return [(candidate.idx, float(score)) for candidate, score in zip(query.candidates, scores)]

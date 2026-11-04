@@ -1,10 +1,12 @@
 # hyde-align
 A constraint-aware RAG pipeline using Jev to check HyDE query alignment and select compatible evidence.
 
-The current implementation compares BM25 and MiniLM retrieval on MuSiQue.
-HyDE, Jev query alignment, compatible evidence selection, and answer generation
-remain future work. See the [measured results](docs/results.md) and
-[frozen experiment evidence](results/milestone-100/).
+The repo now compares BM25, MiniLM, and regular HyDE retrieval on MuSiQue and
+QASPER. It also uses Gemma 3 4B to answer questions from the retrieved text and
+runs the first Stage A Jev checks on the HyDE passages. Stage B is still not
+done. There are more details
+in the [results](docs/results.md), [older experiment files](results/milestone-100/),
+and [milestone steps](#milestone-pipeline).
 
 ## Local retrieval experiment
 
@@ -165,3 +167,59 @@ inject the external encoder through `dense_encoder`: it supplies `metadata`,
 `max_seq_length`, `tokenize(text) -> (ids, source_offsets)`,
 `add_special_tokens(ids)`, and `encode_token_ids(sequences) -> vectors`.
 Those controlled fixtures are distinct from actual-model smoke artifacts.
+
+## Milestone pipeline
+
+I used 100 training questions for each benchmark, sampled with seed 42. The
+MuSiQue IDs are saved in `results/milestone-100/manifest.json`, and the QASPER
+ones are in `results/qasper-100/manifest.json`. I also set aside 500 questions
+from each development split for the final evaluation. The MuSiQue-Ans set is
+in `results/heldout-musique-500/` (168 two-hop, 166 three-hop, and 166 four-hop
+questions), and the QASPER v0.3 set is in `results/heldout-qasper-500/`.
+Neither of these gets used for the milestone training runs. I froze the QASPER
+set with
+`python -m hyde_align.freeze --benchmark qasper --input data/qasper-dev-v0.3.json --size 500 --output results/heldout-qasper-500`
+and used the equivalent MuSiQue command for its set.
+
+The QASPER v0.3 download is at
+`https://qasper-dataset.s3.us-west-2.amazonaws.com/qasper-train-dev-v0.3.tgz`.
+Put `qasper-train-v0.3.json` in `data/`. Each question searches through the
+paragraphs and figure/table captions of its own paper. To match the annotated
+evidence to paragraph IDs, the code first tries the exact text and then tries
+again after normalizing whitespace. It skips questions where all annotations
+are unanswerable, missing evidence, don't match the text, or depend on figures
+or tables. The skipped-question counts are written to `audit.json`. If a
+question has multiple evidence annotations, its retrieval score is the best
+score across them.
+
+Gemma 3 4B needs Hugging Face access, so accept the model license and set
+`HF_TOKEN`. It runs with vLLM 0.10.1.1 and bf16 in a separate environment,
+which needs an Ampere or newer GPU. Start `scripts/serve_gemma.sh` in that
+environment. Then, from the project environment, set `TYPESAFE_API_KEY` and
+run `scripts/milestone.sh`. Here's what the script does:
+
+- `hyde_align.hyde` makes three HyDE passages per question. It uses the web
+  search template for MuSiQue and the scientific paper template for QASPER.
+  The settings are temperature 0.7, top-p 1, 256 tokens, and seed 42. It saves
+  the passages and settings in `runs/hyde-*/`.
+- The retrieval run uses `--methods bm25,dense,hyde`. For HyDE, it averages
+  the passage vectors and normalizes the result to rank paragraphs. It does
+  not mix the original question into that average.
+- `hyde_align.answer` gives every method the same prompt, JSON format, and
+  rule for packing context. It uses up to ten top-ranked paragraphs without
+  going past the 4,096-token Gemma budget, and sets temperature to zero.
+  Answers either cite the paragraph labels or say there isn't enough evidence.
+  The saved output also includes paragraph IDs, text, and documents. Token F1
+  and exact match use SQuAD normalization and are checked against MuSiQue
+  answers and aliases or QASPER references.
+- `hyde_align.stage_a` checks every HyDE passage with five Jev nouls: entities,
+  comparisons, restrictions, experiment conditions, and whether it answers
+  the type of question being asked. It keeps the raw results, retries, errors,
+  token counts, and cost. These are still provisional thresholds from the Jev
+  Noul guide: a passage gets dropped if a required check is 0.3 or lower,
+  and scores below 0.7 are marked uncertain. If no passage is left, retrieval
+  uses the question itself. Otherwise it uses the passages that made it through.
+
+Every step writes a `summary.json` with call counts, tokens, and median and p95
+latency. HyDE generation, answering, and Stage A checking can continue from
+their saved files if a run stops. Retrieval needs a new output folder instead.

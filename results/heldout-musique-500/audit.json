@@ -1,0 +1,99 @@
+{
+  "eligibility_version": 1,
+  "input_records": 2417,
+  "eligible_count": 2401,
+  "excluded_count": 16,
+  "exclusions": [
+    {
+      "line": 109,
+      "question_id": "2hop__485221_544917",
+      "reason": "candidate_count"
+    },
+    {
+      "line": 390,
+      "question_id": "2hop__168816_144857",
+      "reason": "candidate_count"
+    },
+    {
+      "line": 1508,
+      "question_id": "3hop1__102087_214799_259594",
+      "reason": "candidate_count"
+    },
+    {
+      "line": 1513,
+      "question_id": "3hop1__103254_214799_259594",
+      "reason": "candidate_count"
+    },
+    {
+      "line": 1515,
+      "question_id": "3hop1__103197_214799_259594",
+      "reason": "candidate_count"
+    },
+    {
+      "line": 1520,
+      "question_id": "3hop1__104237_214799_259594",
+      "reason": "candidate_count"
+    },
+    {
+      "line": 1532,
+      "question_id": "3hop1__532517_214799_259594",
+      "reason": "candidate_count"
+    },
+    {
+      "line": 1604,
+      "question_id": "3hop1__865037_214799_259594",
+      "reason": "candidate_count"
+    },
+    {
+      "line": 1664,
+      "question_id": "3hop2__851134_326964_7713",
+      "reason": "candidate_count"
+    },
+    {
+      "line": 1665,
+      "question_id": "3hop2__573858_326964_7713",
+      "reason": "candidate_count"
+    },
+    {
+      "line": 1669,
+      "question_id": "3hop2__326964_851134_7713",
+      "reason": "candidate_count"
+    },
+    {
+      "line": 1674,
+      "question_id": "3hop2__326964_573858_7713",
+      "reason": "candidate_count"
+    },
+    {
+      "line": 1712,
+      "question_id": "3hop1__483634_720378_15538",
+      "reason": "candidate_count"
+    },
+    {
+      "line": 1791,
+      "question_id": "3hop1__273571_834494_34099",
+      "reason": "candidate_count"
+    },
+    {
+      "line": 1794,
+      "question_id": "3hop1__639955_834494_34099",
+      "reason": "candidate_count"
+    },
+    {
+      "line": 1796,
+      "question_id": "3hop1__516535_834494_34099",
+      "reason": "candidate_count"
+    }
+  ],
+  "candidate_counts": {
+    "20": 2401,
+    "19": 9,
+    "18": 5,
+    "17": 2
+  },
+  "eligible_hop_counts": {
+    "2": 1250,
+    "3": 746,
+    "4": 405
+  }
+}

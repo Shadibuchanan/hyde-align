@@ -17,12 +17,14 @@ from .data import digest, freeze_manifest, inference_view, load_records, source_
 from .evaluation import aggregate, metrics, validate_ranking
 from .retrieval import bm25
 from .dense import MODEL_ID, MODEL_REVISION
+from . import qasper
 
 
 def run_experiment(input_path, output_dir, *, seed=42, strata=None, methods=None,
                    manifest_path=None, smoke_size=None, provenance=None, dense_encoder=None,
                    embedding_cache=None, model_id=MODEL_ID, model_revision=MODEL_REVISION,
-                   model_path=None, model_cache=None, device="cpu", batch_size=32):
+                   model_path=None, model_cache=None, device="cpu", batch_size=32,
+                   benchmark="musique", sample_size=100, hyde_cache=None):
     started = perf_counter()
     started_at = datetime.now(timezone.utc).isoformat()
     output_dir = Path(output_dir)
@@ -31,9 +33,17 @@ def run_experiment(input_path, output_dir, *, seed=42, strata=None, methods=None
     output_dir.mkdir(parents=True, exist_ok=True)
     audit = {}
     try:
-        records, audit = load_records(input_path)
+        if benchmark == "qasper":
+            records, audit = qasper.load_records(input_path)
+        else:
+            records, audit = load_records(input_path)
         (output_dir / "audit.json").write_text(json.dumps(audit, indent=2), encoding="utf-8")
-        if manifest_path is None:
+        if benchmark == "qasper" and manifest_path is None:
+            manifest = qasper.freeze_manifest(records, qasper.source_identity(input_path), seed, sample_size)
+        elif benchmark == "qasper":
+            manifest = json.loads(Path(manifest_path).read_text(encoding="utf-8"))
+            qasper.validate_manifest(manifest, records, qasper.source_identity(input_path))
+        elif manifest_path is None:
             manifest = freeze_manifest(records, source_identity(input_path, provenance), seed, {2: 34, 3: 33, 4: 33} if strata is None else strata)
         else:
             manifest = json.loads(Path(manifest_path).read_text(encoding="utf-8"))
@@ -46,17 +56,22 @@ def run_experiment(input_path, output_dir, *, seed=42, strata=None, methods=None
         selected = [by_id[question_id] for question_id in evaluation_ids]
         methods = methods or {"bm25": bm25}
         if not isinstance(methods, dict):
-            from .dense import DenseRetriever, SentenceTransformerEncoder
+            from .dense import DenseRetriever, HydeRetriever, SentenceTransformerEncoder
             names = methods.split(",") if isinstance(methods, str) else list(methods)
-            if not names or len(set(names)) != len(names) or set(names) - {"bm25", "dense"}:
-                raise ValueError("methods must select unique names from bm25,dense")
+            if not names or len(set(names)) != len(names) or set(names) - {"bm25", "dense", "hyde"}:
+                raise ValueError("pick methods only once from bm25,dense,hyde")
             available = {"bm25": bm25}
-            if "dense" in names:
+            if "dense" in names or "hyde" in names:
                 encoder = dense_encoder if dense_encoder is not None else SentenceTransformerEncoder(
                     model_id=model_id, model_revision=model_revision, model_path=model_path,
                     model_cache=model_cache, device=device, batch_size=batch_size)
                 available["dense"] = DenseRetriever(encoder, model_id=model_id,
                                                      model_revision=model_revision, embedding_cache=embedding_cache)
+            if "hyde" in names:
+                if hyde_cache is None:
+                    raise ValueError("HyDE needs --hyde-cache")
+                available["hyde"] = HydeRetriever(encoder, hyde_cache, model_id=model_id,
+                                                  model_revision=model_revision, embedding_cache=embedding_cache)
             methods = {name: available[name] for name in names}
     except Exception as error:
         failures = [{"stage": "preparation", "reason": str(error), "error_type": type(error).__name__}]
@@ -74,14 +89,17 @@ def run_experiment(input_path, output_dir, *, seed=42, strata=None, methods=None
     evaluation_seconds = 0.0
     manifest_sha256 = digest(manifest)
     candidates = []
+    group_key = "answer_type" if benchmark == "qasper" else "hop"
     for row in selected:
-        query = inference_view(row)
+        query = qasper.inference_view(row) if benchmark == "qasper" else inference_view(row)
         source_paragraphs = {p["idx"]: p for p in row["paragraphs"]}
         for candidate in query.candidates:
             candidates.append({"question_id": row["id"], "idx": candidate.idx, "paragraph_id": candidate.paragraph_id,
                                "text": candidate.text, "title": source_paragraphs[candidate.idx].get("title"),
                                "text_sha256": hashlib.sha256(candidate.text.encode("utf-8")).hexdigest()})
         gold = {p["idx"] for p in row["paragraphs"] if p["is_supporting"]}
+        gold_sets = [set(s) for s in row["gold_sets"]] if benchmark == "qasper" else [gold]
+        group = row["answer_type"] if benchmark == "qasper" else len(row["question_decomposition"])
         for name, retrieve in methods.items():
             retrieval_start = perf_counter()
             try:
@@ -99,12 +117,15 @@ def run_experiment(input_path, output_dir, *, seed=42, strata=None, methods=None
                              "manifest_sha256": manifest_sha256,
                              "input_sha256": digest(asdict(query)),
                              "ranking": [{"idx": idx, "paragraph_id": candidate_ids[idx], "score": float(score)} for idx, score in ranking]})
+            scores = [metrics([idx for idx, score in ranking], g) for g in gold_sets]
             per_question.append({"question_id": row["id"], "method": name,
-                                 "hop": len(row["question_decomposition"]),
+                                 group_key: group,
                                  "manifest_sha256": manifest_sha256,
                                  "gold_support_idxs": sorted(gold), "candidate_count": len(query.candidates),
                                  "status": "complete" if ranking else "failed",
-                                 "metrics": metrics([idx for idx, score in ranking], gold)})
+                                 "metrics": {key: max(s[key] for s in scores) for key in scores[0]}})
+            if benchmark == "qasper":
+                per_question[-1]["gold_sets"] = [sorted(g) for g in gold_sets]
             evaluation_seconds += perf_counter() - evaluation_start
     status = "incomplete" if failures else "complete"
     summary = {"status": status, "evaluation_ids": evaluation_ids, "manifest_sha256": manifest_sha256,
@@ -112,17 +133,25 @@ def run_experiment(input_path, output_dir, *, seed=42, strata=None, methods=None
                "candidate_recall@20_interpretation": "supplied-context integrity ceiling",
                "subset_name": "full-manifest" if smoke_size is None else f"frozen-prefix-{smoke_size}-smoke", "methods": {
         name: aggregate([row for row in per_question if row["method"] == name]) for name in methods
-    }, "per_hop": {name: {
-        str(hop): aggregate([row for row in per_question if row["method"] == name and row["hop"] == hop])
-        for hop in sorted({row["hop"] for row in per_question})
+    }, "per_" + group_key: {name: {
+        str(g): aggregate([row for row in per_question if row["method"] == name and row[group_key] == g])
+        for g in sorted({row[group_key] for row in per_question})
     } for name in methods}}
+    if benchmark == "qasper":
+        del summary["candidate_recall@20"], summary["candidate_recall@20_interpretation"]
+        summary["candidate_recall"] = 1.0
+        summary["candidate_recall_interpretation"] = "the retrieval pool has all paragraphs and captions from the paper"
     method_metadata = {name: getattr(method, "metadata", {"implementation": "caller supplied"}) for name, method in methods.items()}
-    configuration = {"seed": manifest["seed"], "strata": manifest["strata"], "methods": method_configuration,
+    configuration = {"seed": manifest["seed"], "strata": manifest.get("strata"), "methods": method_configuration,
                      "subset_name": summary["subset_name"], "tie_break": "score descending then original numeric paragraph idx ascending",
                      "retrieval_scope": "question-local supplied paragraphs", "include_titles": False,
                      "metrics": {"recall@k": "count of gold supports in first k unique candidates / count of gold supports",
                                  "complete_support@k": "1 if first k candidates contain all gold supports, else 0",
                                  "cutoffs": [5, 10], "aggregation": "question macro-average", "failure_scores": 0.0}}
+    if benchmark == "qasper":
+        configuration.update({"benchmark": "qasper", "sample_size": manifest["size"],
+                              "retrieval_scope": "all paragraphs and captions from the question's paper",
+                              "evidence_sets": "use the best score from the question's annotated evidence sets"})
     config_sha256 = digest(configuration)
     summary["config_sha256"] = config_sha256
     for row in rankings + per_question:
@@ -156,6 +185,7 @@ def run_experiment(input_path, output_dir, *, seed=42, strata=None, methods=None
     write_json(output_dir / "reproduce.json", {
         "input_path": str(Path(input_path).resolve()), "manifest_path": str((output_dir / "manifest.json").resolve()),
         "smoke_size": smoke_size, "methods": list(methods), "source_sha256": manifest["source"]["sha256"],
+        "benchmark": benchmark, "hyde_cache": str(hyde_cache) if hyde_cache else None,
         "dense_options": {"model_id": model_id, "model_revision": model_revision, "model_path": str(model_path) if model_path else None,
                           "model_cache": str(model_cache) if model_cache else None, "device": device,
                           "batch_size": batch_size, "embedding_cache": str(embedding_cache) if embedding_cache else None},
@@ -168,15 +198,15 @@ def run_experiment(input_path, output_dir, *, seed=42, strata=None, methods=None
 def main(argv=None):
     import argparse
 
-    parser = argparse.ArgumentParser(description="Run reproducible MuSiQue-Ans supplied-context retrieval.")
-    parser.add_argument("--input", required=True, type=Path, help="native MuSiQue-Ans v1.0 training JSONL")
+    parser = argparse.ArgumentParser(description="Run the same paragraph retrieval experiment on MuSiQue-Ans or QASPER.")
+    parser.add_argument("--input", required=True, type=Path, help="MuSiQue-Ans v1.0 JSONL file or QASPER v0.3 JSON file")
     parser.add_argument("--output", required=True, type=Path, help="artifact directory")
     parser.add_argument("--manifest", type=Path, help="replay an existing frozen manifest")
     parser.add_argument("--provenance", type=Path, help="JSON object identifying acquisition source and hashes")
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--strata", default="2:34,3:33,4:33", help="hop:count pairs; defaults to the milestone 100")
     parser.add_argument("--smoke-size", type=int, help="evaluate this prefix of the full frozen manifest")
-    parser.add_argument("--methods", default="bm25", help="comma-separated bm25,dense")
+    parser.add_argument("--methods", default="bm25", help="method names separated by commas: bm25,dense,hyde")
     parser.add_argument("--model-id", default=MODEL_ID)
     parser.add_argument("--model-revision", default=MODEL_REVISION, help="pinned model and tokenizer commit SHA")
     parser.add_argument("--model-path", type=Path, help="verified local model with download-manifest.json")
@@ -184,6 +214,9 @@ def main(argv=None):
     parser.add_argument("--embedding-cache", type=Path, help="optional reusable token-window embeddings")
     parser.add_argument("--device", default="cpu", help="explicit torch device, e.g. cpu or cuda")
     parser.add_argument("--batch-size", type=int, default=32)
+    parser.add_argument("--benchmark", default="musique", choices=["musique", "qasper"])
+    parser.add_argument("--sample-size", type=int, default=100)
+    parser.add_argument("--hyde-cache", type=Path, help="hyde.jsonl made by hyde_align.hyde or hyde_align.stage_a")
     args = parser.parse_args(argv)
     try:
         strata = {int(hop): int(count) for hop, count in (pair.split(":") for pair in args.strata.split(","))}
@@ -194,6 +227,7 @@ def main(argv=None):
                             manifest_path=args.manifest, smoke_size=args.smoke_size, provenance=provenance,
                             methods=args.methods, model_id=args.model_id, model_revision=args.model_revision,
                             model_path=args.model_path, model_cache=args.model_cache, embedding_cache=args.embedding_cache,
-                            device=args.device, batch_size=args.batch_size)
+                            device=args.device, batch_size=args.batch_size, benchmark=args.benchmark,
+                            sample_size=args.sample_size, hyde_cache=args.hyde_cache)
     print(json.dumps(result["summary"], indent=2))
     return 0 if result["status"] == "complete" else 1

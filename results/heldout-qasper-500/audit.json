@@ -1,0 +1,14 @@
+{
+  "questions": 1005,
+  "figure_table_annotations": 209,
+  "excluded_questions": 205,
+  "unanswerable_annotations": 163,
+  "unmatched_evidence_annotations": 52,
+  "no_evidence_annotations": 49,
+  "eligible_questions": 800,
+  "eligible_answer_types": {
+    "extractive": 539,
+    "boolean": 92,
+    "abstractive": 169
+  }
+}
