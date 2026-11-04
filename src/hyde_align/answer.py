@@ -8,7 +8,7 @@ from pathlib import Path
 from time import perf_counter
 from .hyde import GEMMA, GEMMA_REVISION
 from .utils import check_config, get, latency, load_selected, post, read_jsonl
-PROMPT = 'Answer using just the paragraphs below. Keep it short, and for yes/no questions say Yes or No. In citations, put the labels of the paragraphs that back up your answer. If they do not give enough information to answer, set insufficient to true.\n\n{context}\n\nQuestion: {question}'
+PROMPTS = {'musique': 'Answer using just the paragraphs below. Keep it short. In citations, put the labels of the paragraphs that back up your answer. If they do not give enough information to answer, set insufficient to true.\n\n{context}\n\nQuestion: {question}', 'qasper': 'Answer using just the paragraphs below. Keep it short, and for yes/no questions say Yes or No. In citations, put the labels of the paragraphs that back up your answer. If they do not give enough information to answer, set insufficient to true.\n\n{context}\n\nQuestion: {question}'}
 SCHEMA = {'type': 'object', 'properties': {'answer': {'type': 'string'}, 'citations': {'type': 'array', 'items': {'type': 'string'}}, 'insufficient': {'type': 'boolean'}}, 'required': ['answer', 'citations', 'insufficient']}
 
 def normalize(text):
@@ -45,7 +45,7 @@ def main(argv=None):
     candidates_by_id = {(row['question_id'], row['idx']): row for row in read_jsonl(options.run / 'candidates.jsonl')}
     retrieved_rows = read_jsonl(options.run / 'rankings.jsonl')
     method_names = list(dict.fromkeys((row['method'] for row in retrieved_rows)))
-    run_settings = {'run': str(options.run.resolve()), 'run_config_sha256': retrieved_rows[0]['config_sha256'], 'benchmark': dataset_name, 'model': options.model, 'revision': options.revision, 'vllm_version': get(options.url + '/version')['version'], 'prompt': PROMPT, 'schema': SCHEMA, 'temperature': 0, 'max_tokens': options.max_tokens, 'max_paragraphs': options.max_paragraphs, 'token_budget': options.token_budget, 'packing': 'go through the paragraphs in rank order and stop when the next one will not fit in the token budget', 'hypothetical_passages_in_context': False, 'scoring': 'use SQuAD normalization, score against all references and take the best F1 and exact match, with insufficient answers counted as empty'}
+    run_settings = {'run': str(options.run.resolve()), 'run_config_sha256': retrieved_rows[0]['config_sha256'], 'benchmark': dataset_name, 'model': options.model, 'revision': options.revision, 'vllm_version': get(options.url + '/version')['version'], 'prompt': PROMPTS[dataset_name], 'schema': SCHEMA, 'temperature': 0, 'max_tokens': options.max_tokens, 'max_paragraphs': options.max_paragraphs, 'token_budget': options.token_budget, 'packing': 'go through the paragraphs in rank order and stop when the next one will not fit in the token budget', 'hypothetical_passages_in_context': False, 'scoring': 'use SQuAD normalization, score against all references and take the best F1 and exact match, with insufficient answers counted as empty'}
     options.output.mkdir(parents=True, exist_ok=True)
     check_config(options.output / 'answer_config.json', run_settings)
     for method_name in method_names:
@@ -67,7 +67,7 @@ def main(argv=None):
                     passage_blocks.append(passage_block)
                     source_details.append({'label': f'P{len(passage_blocks)}', 'rank': position, 'paragraph_id': source_record['paragraph_id'], 'document': row.get('paper_id', source_record['title']), 'title': source_record['title'], 'text': source_record['text']})
                 clock_start = perf_counter()
-                completion = post(options.url + '/v1/chat/completions', {'model': options.model, 'temperature': 0, 'max_tokens': options.max_tokens, 'messages': [{'role': 'user', 'content': PROMPT.format(context='\n\n'.join(passage_blocks), question=row['question'])}], 'response_format': {'type': 'json_schema', 'json_schema': {'name': 'answer', 'schema': SCHEMA}}})
+                completion = post(options.url + '/v1/chat/completions', {'model': options.model, 'temperature': 0, 'max_tokens': options.max_tokens, 'messages': [{'role': 'user', 'content': PROMPTS[dataset_name].format(context='\n\n'.join(passage_blocks), question=row['question'])}], 'response_format': {'type': 'json_schema', 'json_schema': {'name': 'answer', 'schema': SCHEMA}}})
                 elapsed = perf_counter() - clock_start
                 raw_answer = completion['choices'][0]['message']['content']
                 try:
