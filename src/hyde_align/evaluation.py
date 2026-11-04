@@ -23,6 +23,9 @@ def metrics(ranked_ids, gold):
         prefix = set(ranked_ids[:cutoff])
         result[f"recall@{cutoff}"] = len(prefix & gold) / len(gold)
         result[f"complete_support@{cutoff}"] = float(gold <= prefix)
+        dcg = sum(1 / math.log2(rank + 2) for rank, idx in enumerate(ranked_ids[:cutoff]) if idx in gold)
+        ideal = sum(1 / math.log2(rank + 2) for rank in range(min(len(gold), cutoff)))
+        result[f"ndcg@{cutoff}"] = dcg / ideal
     return result
 
 

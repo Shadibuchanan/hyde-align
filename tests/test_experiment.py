@@ -1,4 +1,6 @@
 import json
+import math
+import re
 
 import pytest
 
@@ -37,10 +39,24 @@ def test_bm25_ranks_complete_candidate_pool_with_numeric_ties_and_measured_suppo
     assert result["per_question"][0]["metrics"] == {
         "recall@5": 0.5, "recall@10": 1.0,
         "complete_support@5": 0.0, "complete_support@10": 1.0,
+        "ndcg@5": pytest.approx(1 / (1 + 1 / math.log2(3))),
+        "ndcg@10": pytest.approx((1 + 1 / math.log2(9)) / (1 + 1 / math.log2(3))),
     }
     assert result["summary"]["methods"]["bm25"]["count"] == 1
     saved = json.loads((tmp_path / "run" / "summary.json").read_text(encoding="utf-8"))
     assert saved == result["summary"]
+
+
+def test_bm25_scores_match_rank_bm25():
+    from rank_bm25 import BM25Okapi
+    from hyde_align.retrieval import Candidate, RetrievalInput, bm25
+
+    texts = ["the cat sat on the mat", "the dog sat on the log", "the cat and the dog", "a bird", ""]
+    query = RetrievalInput("q", "The cat sat, sat with the dog?", tuple(Candidate(i, f"p{i}", text) for i, text in enumerate(texts)))
+    tokenize = lambda text: re.findall(r"[^\W_]+", text.lower())
+    expected = BM25Okapi([tokenize(text) for text in texts], k1=1.5, b=0.75, epsilon=0.25).get_scores(tokenize(query.question))
+    scores = dict(bm25(query))
+    assert [scores[i] for i in range(len(texts))] == [float(score) for score in expected]
 
 
 def test_freezes_balanced_manifest_before_selecting_named_smoke_subset(tmp_path):
@@ -99,6 +115,7 @@ def test_failed_outputs_keep_question_in_denominator_and_block_completed_table(t
     assert result["per_question"][0]["metrics"] == {
         "recall@5": 0.0, "recall@10": 0.0,
         "complete_support@5": 0.0, "complete_support@10": 0.0,
+        "ndcg@5": 0.0, "ndcg@10": 0.0,
     }
     assert result["failures"][0]["reason"] == reason
     assert "INCOMPLETE" in (tmp_path / "run" / "results.md").read_text(encoding="utf-8")
@@ -154,8 +171,6 @@ def test_saved_artifacts_recompute_table_and_trace_source_paragraphs(tmp_path):
     assert candidates[0]["text"] == "neutral candidate"
     assert candidates[0]["title"] == "unmatched"
     metadata = json.loads((run / "metadata.json").read_text())
-    assert metadata["methods"]["bm25"]["library"] == "rank-bm25"
-    assert metadata["methods"]["bm25"]["version"] == "0.2.2"
     assert metadata["source"]["sha256"] == result["manifest"]["source"]["sha256"]
     assert len(metadata["manifest_sha256"]) == 64
     assert metadata["timings_seconds"]["total"] > 0

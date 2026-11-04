@@ -141,17 +141,22 @@ def run_experiment(input_path, output_dir, *, seed=42, strata=None, methods=None
         del summary["candidate_recall@20"], summary["candidate_recall@20_interpretation"]
         summary["candidate_recall"] = 1.0
         summary["candidate_recall_interpretation"] = "the retrieval pool has all paragraphs and captions from the paper"
+        multi = [row for row in per_question if min(len(g) for g in row["gold_sets"]) > 1]
+        if multi:
+            summary["multi_evidence"] = {name: aggregate([row for row in multi if row["method"] == name]) for name in methods}
     method_metadata = {name: getattr(method, "metadata", {"implementation": "caller supplied"}) for name, method in methods.items()}
     configuration = {"seed": manifest["seed"], "strata": manifest.get("strata"), "methods": method_configuration,
                      "subset_name": summary["subset_name"], "tie_break": "score descending then original numeric paragraph idx ascending",
                      "retrieval_scope": "question-local supplied paragraphs", "include_titles": False,
                      "metrics": {"recall@k": "count of gold supports in first k unique candidates / count of gold supports",
                                  "complete_support@k": "1 if first k candidates contain all gold supports, else 0",
+                                 "ndcg@k": "sum of 1/log2(rank+1) over gold supports in first k / same sum for the first min(k, gold count) ranks",
                                  "cutoffs": [5, 10], "aggregation": "question macro-average", "failure_scores": 0.0}}
     if benchmark == "qasper":
         configuration.update({"benchmark": "qasper", "sample_size": manifest["size"],
                               "retrieval_scope": "all paragraphs and captions from the question's paper",
-                              "evidence_sets": "use the best score from the question's annotated evidence sets"})
+                              "evidence_sets": "use the best score from the question's annotated evidence sets",
+                              "multi_evidence": "questions where every evidence set has 2 or more paragraphs"})
     config_sha256 = digest(configuration)
     summary["config_sha256"] = config_sha256
     for row in rankings + per_question:

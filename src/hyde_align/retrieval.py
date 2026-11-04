@@ -1,10 +1,9 @@
 """Inference-only representations and question-local BM25 retrieval."""
 
+from collections import Counter
 from dataclasses import dataclass
-from importlib.metadata import version
+import math
 import re
-
-from rank_bm25 import BM25Okapi
 
 
 @dataclass(frozen=True)
@@ -22,18 +21,33 @@ class RetrievalInput:
 
 
 def bm25(query: RetrievalInput) -> list[tuple[int, float]]:
+    k1, b, epsilon = 1.5, 0.75, 0.25
     tokenize = lambda text: re.findall(r"[^\W_]+", text.lower(), flags=re.UNICODE)
-    corpus = [tokenize(candidate.text) for candidate in query.candidates]
+    corpus = [Counter(tokenize(candidate.text)) for candidate in query.candidates]
     if not any(corpus):
         return [(candidate.idx, 0.0) for candidate in sorted(query.candidates, key=lambda candidate: candidate.idx)]
-    model = BM25Okapi(corpus, k1=1.5, b=0.75, epsilon=0.25)
-    scores = model.get_scores(tokenize(query.question))
+    document_counts = Counter(word for counts in corpus for word in counts)
+    idf, total = {}, 0
+    for word, count in document_counts.items():
+        idf[word] = math.log(len(corpus) - count + 0.5) - math.log(count + 0.5)
+        total += idf[word]
+    floor = epsilon * (total / len(idf))
+    idf = {word: floor if value < 0 else value for word, value in idf.items()}
+    lengths = [sum(counts.values()) for counts in corpus]
+    average_length = sum(lengths) / len(lengths)
+    words = tokenize(query.question)
+    scores = []
+    for counts, length in zip(corpus, lengths):
+        score = 0.0
+        for word in words:
+            score += idf.get(word, 0) * (counts[word] * (k1 + 1) / (counts[word] + k1 * (1 - b + b * length / average_length)))
+        scores.append(score)
     return sorted(((candidate.idx, float(score)) for candidate, score in zip(query.candidates, scores)),
                   key=lambda item: (-item[1], item[0]))
 
 
 bm25.metadata = {
-    "library": "rank-bm25", "version": version("rank-bm25"), "algorithm": "BM25Okapi",
+    "algorithm": "BM25Okapi",
     "k1": 1.5, "b": 0.75, "epsilon": 0.25,
     "idf": "ln(N-df+0.5)-ln(df+0.5); negative IDFs replaced with epsilon * mean raw IDF",
     "tokenizer": "Python Unicode regex [^\\W_]+ after str.lower; punctuation and underscores separate tokens",

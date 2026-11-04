@@ -1,6 +1,7 @@
 """Dense behavior observed only through the public experiment runner."""
 
 import json
+import math
 import re
 from collections import Counter
 
@@ -54,6 +55,7 @@ def test_both_methods_share_inputs_and_dense_normalizes_scores_with_numeric_ties
     assert result["summary"]["methods"]["dense"] == {
         "count": 1, "recall@5": 1.0, "recall@10": 1.0,
         "complete_support@5": 1.0, "complete_support@10": 1.0,
+        "ndcg@5": 1.0, "ndcg@10": 1.0,
     }
 
 
@@ -113,6 +115,7 @@ def test_dense_failures_are_explicit_keep_denominator_and_block_results_table(tm
     assert result["summary"]["methods"]["dense"] == {
         "count": 1, "recall@5": 0.0, "recall@10": 0.0,
         "complete_support@5": 0.0, "complete_support@10": 0.0,
+        "ndcg@5": 0.0, "ndcg@10": 0.0,
     }
     assert "INCOMPLETE" in (tmp_path / "run" / "results.md").read_text()
 
@@ -152,8 +155,11 @@ def test_dense_scope_and_gold_isolation_preserve_shared_metrics(tmp_path):
     assert dense["3hop_first"]["ranking"][0]["idx"] == 0
     assert dense["2hop_second"]["ranking"][0]["idx"] == 19
     scores = next(row for row in before["per_question"] if row["method"] == "dense" and row["question_id"] == "3hop_first")
+    ideal = 1 + 1 / math.log2(3) + 1 / math.log2(4)
     assert scores["metrics"] == {"recall@5": pytest.approx(2 / 3), "recall@10": 1.0,
-                                 "complete_support@5": 0.0, "complete_support@10": 1.0}
+                                 "complete_support@5": 0.0, "complete_support@10": 1.0,
+                                 "ndcg@5": pytest.approx((1 + 1 / math.log2(6)) / ideal),
+                                 "ndcg@10": pytest.approx((1 + 1 / math.log2(6) + 1 / math.log2(9)) / ideal)}
     changed = question("3hop_first", supports=(10, 11), hop=3)
     changed["question"] = "query"
     changed["answer"] = "query relevant secret"
