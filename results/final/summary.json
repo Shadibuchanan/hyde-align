@@ -1,0 +1,90 @@
+{
+  "musique": {
+    "questions": 60,
+    "groups": 48,
+    "complete": {
+      "first5": 18,
+      "minilm": 19,
+      "bge": 24,
+      "jev": 34
+    },
+    "jev_only_vs_bge": 10,
+    "bge_only_vs_jev": 0,
+    "readers": {
+      "1.5B": {
+        "exact_matches": {
+          "bge": 9,
+          "jev": 12
+        },
+        "mean_f1": {
+          "bge": 0.202969608249344,
+          "jev": 0.27391997149737085
+        },
+        "delta_f1_points": 7.095036,
+        "ci95_points": [
+          -3.331144,
+          17.99782
+        ]
+      },
+      "3B": {
+        "exact_matches": {
+          "bge": 0,
+          "jev": 2
+        },
+        "mean_f1": {
+          "bge": 0.02821598365015767,
+          "jev": 0.09657299533079776
+        },
+        "delta_f1_points": 6.835701,
+        "ci95_points": [
+          1.965019,
+          12.456903
+        ]
+      }
+    }
+  },
+  "qasper": {
+    "questions": 60,
+    "groups": 51,
+    "complete": {
+      "first5": 23,
+      "minilm": 32,
+      "bge": 32,
+      "jev": 36
+    },
+    "jev_only_vs_bge": 5,
+    "bge_only_vs_jev": 1,
+    "readers": {
+      "1.5B": {
+        "exact_matches": {
+          "bge": 7,
+          "jev": 7
+        },
+        "mean_f1": {
+          "bge": 0.3141710711949052,
+          "jev": 0.3135908787074428
+        },
+        "delta_f1_points": -0.058019,
+        "ci95_points": [
+          -1.835393,
+          2.030042
+        ]
+      },
+      "3B": {
+        "exact_matches": {
+          "bge": 3,
+          "jev": 3
+        },
+        "mean_f1": {
+          "bge": 0.1719378286506038,
+          "jev": 0.1736640928814889
+        },
+        "delta_f1_points": 0.172626,
+        "ci95_points": [
+          -5.399056,
+          6.169329
+        ]
+      }
+    }
+  }
+}

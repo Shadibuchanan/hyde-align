@@ -41,5 +41,31 @@ The [paired scores](confirmation.csv) contain one row per confirmation question.
 `*_complete` or `*_exact_match` column within a dataset to reproduce the counts. To reproduce
 an F1 difference, subtract BGE's mean F1 from Jev's for the same reader and multiply by 100.
 
+## Reproduce the results
+
+From the repository root, use a separate Python environment for the analysis. The following
+PowerShell commands use Python 3.14, the version used to verify this replay.
+
+```powershell
+py -3.14 -m venv runs/final-env
+runs/final-env\Scripts\python -m pip install -r results/final/requirements.txt
+runs/final-env\Scripts\python results/final/reproduce.py --output runs/final-replay
+git diff --no-index -- results/final/summary.json runs/final-replay/summary.json
+```
+
+On macOS or Linux, create the environment with `python3.14 -m venv runs/final-env` and use
+`runs/final-env/bin/python` for both Python commands. A matching summary produces an empty diff.
+
+The [frozen observations](observations.jsonl) contain the ten candidate paragraph IDs, gold
+support sets, five IDs chosen by each method, reference answers and four saved reader predictions
+per question. Paragraph IDs are local to a question. The replay verifies the input hash in the
+[manifest](manifest.json), scores each prediction against all references and retains the best
+exact match and token F1. It then resamples question groups 20,000 times using seed 9137.
+Scoring runs offline on CPU using saved selections and predictions.
+
+The script writes [question-level scores](confirmation.csv), a [summary](summary.json), the
+[evidence chart](evidence.png) and the [answer-F1 chart](answer-f1.png). Mean F1 is a fraction
+in the summary. Differences and interval bounds are in percentage points.
+
 The [archived full report](https://github.com/Shadibuchanan/hyde-align/blob/023801a0b03591a067c8f2582b7613b0d922cf0a/runs/ice-9dc173e/decision-study/overnight/closing-report.md)
 links to the protocols, raw predictions, figures, and follow-up experiments.

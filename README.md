@@ -1,10 +1,27 @@
 # hyde-align
 A constraint-aware RAG pipeline using Jev to check HyDE query alignment and select compatible evidence.
 
-The current implementation compares BM25 and MiniLM retrieval on MuSiQue.
-HyDE, Jev query alignment, compatible evidence selection, and answer generation
-remain future work. See the [measured results](docs/results.md) and
-[frozen experiment evidence](results/milestone-100/).
+The [retrieval milestone](results/milestone-100/) compares BM25 and MiniLM on 100 MuSiQue
+questions. The [final study](results/final/) tests whether Jev can select better evidence
+for a reader on 60 MuSiQue and 60 QASPER confirmation questions.
+
+## Final results
+
+Each method passed five of the same ten retrieved passages to the reader. On MuSiQue, Jev
+kept a complete annotated support set for **34 of 60** questions, ahead of BGE (24) and the
+first five retrieved passages (18). On QASPER the counts were closer: 36 for Jev and 32 for BGE.
+
+![Questions with complete evidence for four passage-selection methods on MuSiQue and QASPER](results/final/evidence.png)
+
+With the 3B reader, Jev gained **6.84 answer-F1 points** over BGE on MuSiQue (95% interval
++1.97 to +12.46). Exact matches rose from zero to two. On QASPER, both produced three exact
+matches and the F1 difference was close to zero. The dashed line marks equal mean F1.
+
+![Paired answer-F1 differences for two Qwen reader sizes, with 95% intervals](results/final/answer-f1.png)
+
+[Reproduce the final tables and charts](results/final/README.md#reproduce-the-results) ·
+[Inspect the question-level scores](results/final/confirmation.csv) ·
+[Read the retrieval milestone](docs/results.md)
 
 ## Local retrieval experiment
 
