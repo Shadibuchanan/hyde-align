@@ -1,2 +1,0 @@
-{"decision": "kept", "passage_index": 0, "question_id": "control-1", "scores": {"addresses": 1, "comparison": 1, "conditions": 1, "entities": 1, "restrictions": 1}, "uncertain": [], "violations": []}
-{"decision": "dropped", "passage_index": 1, "question_id": "control-1", "scores": {"addresses": 0, "comparison": 0, "conditions": 1, "entities": 0, "restrictions": 1}, "uncertain": [], "violations": ["entities", "comparison"]}

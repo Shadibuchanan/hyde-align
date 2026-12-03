@@ -1,9 +1,0 @@
-# Frozen development check for evidence selection
-
-The primary comparison is the difference in complete annotated support at five between GPT-4.1 mini and the original MiniLM top five. Both choose five of the same ten MiniLM candidates. This check uses standard RAG without HyDE. We will report every selected question, including any invalid selector response, which retains the retriever's first five.
-
-We use the original frozen 500-question development manifest for each dataset. Before scoring, choose 20 two-hop, 20 three-hop and 20 four-hop MuSiQue questions by ascending SHA-256 of the UTF-8 string `stage-b-dev-v1/` followed by question ID within each stratum. Choose 60 QASPER questions by the same hash without stratification. Raw file, record and candidate identity checks precede any labels used for scoring. The remaining development questions stay reserved.
-
-Use the identical model snapshot, instructions, decoding, label encoding, retrieval-order blinding, five-of-ten validation, and fallback as in the training experiment. Do not fit a parameter on development. Report paired gains and losses and a nominal paired 95% bootstrap interval per dataset, grouping QASPER by paper and MuSiQue by shared subquestion IDs. Also report mean evidence recall, top-ten coverage and the exact expectation under uniform choice of five from ten. A positive difference with a paired interval above zero counts as positive evidence on that dataset. No interim results will change the protocol.
-
-As a secondary comparison, use the same pinned Gemma reader and original dataset prompt to answer each of these 120 questions from the first five and the decision-selected five. Score all questions with the official exact-match and token-F1 definitions. Selection, reader prompts and answer scoring were fixed before evaluating development evidence coverage.

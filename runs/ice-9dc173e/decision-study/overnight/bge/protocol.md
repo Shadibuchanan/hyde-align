@@ -1,9 +1,0 @@
-# BGE replication protocol
-
-This retrospective replication fixes the following settings before computing BGE logits. The earlier MiniLM results motivated this comparison. Both study cohorts are the previously evaluated questions. The primary outcome is complete annotated support for the five selected paragraphs on each cohort and dataset.
-
-Use the official FP32 ONNX model `BAAI/bge-reranker-base` at revision `2cfc18c9415c912f9d8155881c133215df768a70`. Verify the weights against SHA-256 `15b9a8c3da82eddf263df571281166e00e9308fe19d077084b642ebfcaf06d2b` and the tokenizer against `9eb652ac4e40cc093272bbbe0f55d521cf67570060227109b5cdc20945a4489e`. Use the model's own tokenizer with special tokens, longest-first truncation to 512 tokens and the official padding ID. Run with two CPU inference threads.
-
-Use the existing 60 MuSiQue and 60 QASPER questions in each of development and confirmation. Verify each input export against its frozen digest. For each ten-passage pool, score each pair independently. The first segment is the unmodified question. The second is its candidate title joined to the full body with a newline and stripped of outer whitespace. Rank by descending raw logit using ascending retrieval position to resolve ties. Retain five in original retrieval order. Record every logit and input token count. Persist one validated checkpoint per question and mode.
-
-Compare against first-five retrieval and the original Jev five. Use the MiniLM scoring routine, which verifies the archived control outcomes on each question. Report complete counts, best alternative-gold-set recall, paired gains and losses, and 95% percentile paired cluster bootstrap intervals by cohort and dataset using the original groups, seed 9137 and 20,000 draws. Reader inference is outside this replication.
