@@ -51,3 +51,40 @@ document information, references and evidence annotations. The optional
 ```sh
 python experiments/answer-provenance/export.py path/to/runs/ice-9dc173e/decision-study --output runs/provenance-inputs
 ```
+
+## Figure 5 in the final report
+
+The grouped bars use the **3B reader with Jev**. Join the [answer traces](answers.jsonl) to the [Table 1 per-question results](../retrieval-comparison/per_question.jsonl) by dataset and question ID. The grouping variable is complete **selected** evidence. The `complete_support` field in the answer traces describes the evidence actually **cited** and answers a different question.
+
+Run this Python from the repository root in the [final plotting environment](../../results/final/README.md#reproduce-the-results) to reproduce the counts and draw the two panels.
+
+```python
+import json
+from pathlib import Path
+import matplotlib.pyplot as plt
+
+def records(path):
+    return [json.loads(line) for line in Path(path).read_bytes().splitlines()]
+
+coverage = {(r["dataset"], r["question_id"]): r["jev"]["complete"]
+            for r in records("experiments/retrieval-comparison/per_question.jsonl")}
+answers = records("experiments/answer-provenance/answers.jsonl")
+labels = ["All questions", "Answered", "Source-linked", "Exact answer"]
+fig, axes = plt.subplots(1, 2, figsize=(8, 3), sharex=True, layout="constrained")
+for ax, dataset, title in zip(axes, ["musique", "qasper"], ["MuSiQue", "QASPER"]):
+    for complete, offset, name in [(1, -0.18, "Complete"), (0, 0.18, "Incomplete")]:
+        group = [r for r in answers if r["dataset"] == dataset and r["reader"] == "3B"
+                 and r["selector"] == "jev" and coverage[dataset, r["question_id"]] == complete]
+        counts = [len(group), sum(r["status"] == "answered" for r in group),
+                  sum(bool(r["source_linked_answer"]) for r in group),
+                  sum(r["exact_match"] for r in group)]
+        print(dataset, name, counts)
+        bars = ax.barh([i + offset for i in range(4)], counts, 0.32, label=name)
+        ax.bar_label(bars, padding=2)
+    ax.set(yticks=range(4), yticklabels=labels, xlim=(0, 40), xlabel="Questions", title=title)
+    ax.invert_yaxis()
+axes[1].legend(title="Selected evidence", fontsize=8)
+output = Path("runs/figure-5.pdf")
+output.parent.mkdir(exist_ok=True)
+fig.savefig(output)
+```

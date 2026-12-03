@@ -43,5 +43,5 @@ To rebuild it, put the two native dev files in one directory and run
 and validates their gold sets against the saved experiment. Use the [QASPER v0.3 release](https://qasper-dataset.s3.us-west-2.amazonaws.com/qasper-train-dev-v0.3.tgz)
 and the [pinned MuSiQue-Ans v1.0 native-format mirror](https://huggingface.co/datasets/dgslibisey/MuSiQue/resolve/763b65f844118a148e92bb88e7de5cb191b4c5dc/musique_ans_v1.0_dev.jsonl).
 
-To rebuild Figure 2 of the paper, run `python experiments/retrieval-comparison/plot_hops.py`
+To rebuild Figure 4 of the paper, run `python experiments/retrieval-comparison/plot_hops.py`
 from the repository root using the plotting environment in [the final replay instructions](../../results/final/README.md#reproduce-the-results).
