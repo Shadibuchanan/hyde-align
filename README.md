@@ -1,6 +1,10 @@
 # Constraint-Aware RAG with Jev-Guided Hypothetical Documents and Evidence Selection
 
-Stage A checks whether HyDE's generated passages preserve the question before they guide retrieval. Stage B chooses real source passages for the reader. The [report-to-code guide](#report-to-code-guide) follows both stages through the five-page final report.
+Can a decision model help a question-answering system find all the evidence it needs? We test Jev at two points where evidence can go missing. Before retrieval, HyDE generates passages to guide the search. **Stage A** uses Jev to check whether those passages preserve the details of the original question. After retrieval, **Stage B** uses Jev to choose source passages that together support an answer.
+
+![A question flows through hypothesis generation, Jev’s alignment check, source retrieval, and evidence selection to a reader that answers with citations or abstains. A dashed path retrieves sources directly from the question.](docs/architecture.png)
+
+*Figure 1 from the report. We evaluated the two Jev decisions separately on MuSiQue and QASPER. The dashed path shows how we tested evidence selection using the original question for retrieval.*
 
 ## Confirmation results
 
