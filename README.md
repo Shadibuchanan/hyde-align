@@ -49,6 +49,15 @@ and evaluation. The sparse scorer uses `rank-bm25`. Sentence Transformers suppli
 MiniLM encoder. ONNX Runtime runs the pretrained MiniLM and BGE rerankers. TypeSafe serves Jev.
 llama.cpp runs the pretrained Qwen weights. The team did not train any of those models.
 
+## AI usage
+
+We used OpenAI Codex to write and debug substantial portions of the decision-model pipeline
+(`experiments/decision-pipeline/`), retrieval comparison (`experiments/retrieval-comparison/`),
+citation audit (`experiments/answer-provenance/`), and final scoring and plotting code
+(`results/final/reproduce.py`). Codex also helped run experiments, analyze results, and draft the
+report. Verification included 40 passing baseline tests and an offline replay from the packaged
+code that reproduced retrieval scores, answer scores, citation traces, and charts from saved data.
+
 ## Local retrieval experiment
 
 Requires Python 3.11 or newer. The package pins `rank-bm25==0.2.2` and
