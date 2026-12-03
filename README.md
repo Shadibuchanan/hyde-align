@@ -46,12 +46,13 @@ llama.cpp runs the pretrained Qwen weights. The team did not train any of those 
 
 ## AI usage
 
-We used OpenAI Codex to write and debug substantial portions of the decision-model pipeline
-(`experiments/decision-pipeline/`), retrieval comparison (`experiments/retrieval-comparison/`),
-citation audit (`experiments/answer-provenance/`), and final scoring and plotting code
-(`results/final/reproduce.py`). Codex also helped run experiments, analyze results, and draft the
-report. Claude reviewed the final submission against the course rubric. Verification included 40 passing baseline tests and an offline replay from the packaged
-code that reproduced retrieval scores, answer scores, citation traces, and charts from saved data.
+We used OpenAI Codex to write and debug code for [passage selection](experiments/decision-pipeline/),
+[retrieval evaluation](experiments/retrieval-comparison/), [citation checks](experiments/answer-provenance/),
+and [scoring and plotting](results/final/reproduce.py). Codex also helped run experiments, interpret
+results, and draft the report. We used Claude to check the submission against the rubric.
+
+All 40 baseline tests passed. An offline replay reproduced the retrieval and answer scores,
+citation traces, and charts from the saved data.
 
 ## Local retrieval experiment
 
