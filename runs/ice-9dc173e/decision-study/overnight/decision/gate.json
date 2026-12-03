@@ -1,0 +1,11 @@
+{
+  "entropy_cutoff_nats": 3.3940577572991883,
+  "fit_dataset_counts": {
+    "musique": 60,
+    "qasper": 60
+  },
+  "fit_questions": 120,
+  "protocol_sha256": "0e886b86a13b40fb8e6cfd04878fd6a743982828d9227d8c54d952b897dc0bb8",
+  "rule": "all ten iff entropy > cutoff; otherwise archived MAP",
+  "source_receipts_sha256": "4c6f4982aa8e7fb7232515f5073d42b3e92e48257d7735347e3b84f6f92055a3"
+}

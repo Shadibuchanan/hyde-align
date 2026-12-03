@@ -1,0 +1,16 @@
+{
+  "onnxruntime": "1.23.2",
+  "model_sha256": "a1ebdfe09dc81382cfabe64ddce946c1e75c9afaef0ec4e8d4f6d8274b23b48c",
+  "tokenizer_sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+  "musique": {
+    "followups\\ice-inputs\\runs\\musique-comparison-7417094\\questions.jsonl": "e19fb7a258d39b3e4db922e78c2476da0304cea4a80d8a19e25e1a65b756192c",
+    "followups\\ice-inputs\\runs\\musique-comparison-7417094\\candidates.jsonl": "0e2cf7f6c3318211333d608bd67cd32f1b5d557b80a72208f28b4446f8ad8b0d",
+    "followups\\ice-inputs\\runs\\full-musique-filtered-7418681\\rankings.jsonl": "836e5581fb866faf80ba065016c4ea6f84937550f3e1f8f46ac00a4b2ceebec8"
+  },
+  "qasper": {
+    "followups\\ice-inputs\\runs\\qasper-comparison-7417094\\questions.jsonl": "8f22b9a9d31b18d782d8e396088d380a87fd28177e09ad4e4c8b4f86901615d1",
+    "followups\\ice-inputs\\runs\\qasper-comparison-7417094\\candidates.jsonl": "2af5b414f233390efd0b0f49e40e9f1aa732881b481c09c9b5c43c6c1bc24d73",
+    "followups\\ice-inputs\\runs\\full-qasper-filtered-7419487\\rankings.jsonl": "f7678902e67530fe9bebab3b9bfb0b9499596949d451ebf21a55bcfda6089d0f"
+  },
+  "pair_evaluations": 14000
+}

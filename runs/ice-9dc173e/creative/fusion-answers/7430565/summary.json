@@ -1,0 +1,89 @@
+{
+  "questions": 100,
+  "papers": 95,
+  "arms": {
+    "raw": {
+      "exact_match": 0.17,
+      "f1": 0.3501335696111902,
+      "insufficient": 0.11,
+      "invalid_json": 0.03,
+      "complete": 0.56
+    },
+    "two_way": {
+      "exact_match": 0.18,
+      "f1": 0.3777356465353157,
+      "insufficient": 0.11,
+      "invalid_json": 0.07,
+      "complete": 0.56
+    },
+    "fusion": {
+      "exact_match": 0.17,
+      "f1": 0.3362444292595085,
+      "insufficient": 0.15,
+      "invalid_json": 0.09,
+      "complete": 0.65
+    }
+  },
+  "paired": {
+    "fusion_minus_raw": {
+      "exact_match": {
+        "delta": 0.0,
+        "interval": [
+          -0.05,
+          0.04950495049504951
+        ],
+        "wins": 3,
+        "losses": 3
+      },
+      "f1": {
+        "delta": -0.013889140351681702,
+        "interval": [
+          -0.0762221611224381,
+          0.048020208010916485
+        ],
+        "wins": 26,
+        "losses": 26
+      }
+    },
+    "fusion_minus_two_way": {
+      "exact_match": {
+        "delta": -0.01,
+        "interval": [
+          -0.052083333333333336,
+          0.030612244897959183
+        ],
+        "wins": 2,
+        "losses": 3
+      },
+      "f1": {
+        "delta": -0.04149121727580723,
+        "interval": [
+          -0.10407905322230014,
+          0.019471755478637023
+        ],
+        "wins": 25,
+        "losses": 28
+      }
+    },
+    "two_way_minus_raw": {
+      "exact_match": {
+        "delta": 0.01,
+        "interval": [
+          -0.020618556701030927,
+          0.04807692307692308
+        ],
+        "wins": 2,
+        "losses": 1
+      },
+      "f1": {
+        "delta": 0.02760207692412553,
+        "interval": [
+          -0.026793612730898232,
+          0.08351360197584504
+        ],
+        "wins": 33,
+        "losses": 24
+      }
+    }
+  }
+}

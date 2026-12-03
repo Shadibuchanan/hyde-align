@@ -1,0 +1,348 @@
+{
+  "confirmation/musique": {
+    "observed": 60,
+    "planned": 60,
+    "arms": {
+      "display_first": {
+        "complete": 5,
+        "mean_recall": 0.43611111111111106
+      },
+      "qwen": {
+        "complete": 6,
+        "mean_recall": 0.46527777777777773
+      },
+      "jev": {
+        "complete": 34,
+        "mean_recall": 0.8138888888888888
+      }
+    },
+    "paired": {
+      "qwen_minus_display": {
+        "complete": {
+          "delta": 0.016666666666666666,
+          "gains": 1,
+          "losses": 0,
+          "ci95": [
+            0.0,
+            0.05357142857142857
+          ]
+        },
+        "recall": {
+          "delta": 0.029166666666666667,
+          "gains": 5,
+          "losses": 1,
+          "ci95": [
+            -0.001344086021505376,
+            0.06515467171717146
+          ]
+        }
+      },
+      "jev_minus_display": {
+        "complete": {
+          "delta": 0.48333333333333334,
+          "gains": 29,
+          "losses": 0,
+          "ci95": [
+            0.3333333333333333,
+            0.6307692307692307
+          ]
+        },
+        "recall": {
+          "delta": 0.3777777777777778,
+          "gains": 46,
+          "losses": 1,
+          "ci95": [
+            0.30952380952380953,
+            0.44531356728142074
+          ]
+        }
+      }
+    },
+    "exact_set_agreements": {
+      "qwen": 43,
+      "jev": 5
+    },
+    "numeric_first_five": 43,
+    "fallbacks": 0
+  },
+  "confirmation/qasper": {
+    "observed": 60,
+    "planned": 60,
+    "arms": {
+      "display_first": {
+        "complete": 18,
+        "mean_recall": 0.34722222222222227
+      },
+      "qwen": {
+        "complete": 18,
+        "mean_recall": 0.34722222222222227
+      },
+      "jev": {
+        "complete": 36,
+        "mean_recall": 0.6537698412698413
+      }
+    },
+    "paired": {
+      "qwen_minus_display": {
+        "complete": {
+          "delta": 0.0,
+          "gains": 0,
+          "losses": 0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "recall": {
+          "delta": 0.0,
+          "gains": 0,
+          "losses": 0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "jev_minus_display": {
+        "complete": {
+          "delta": 0.3,
+          "gains": 18,
+          "losses": 0,
+          "ci95": [
+            0.19047619047619047,
+            0.41379310344827586
+          ]
+        },
+        "recall": {
+          "delta": 0.306547619047619,
+          "gains": 24,
+          "losses": 1,
+          "ci95": [
+            0.19892473118279572,
+            0.41893515470704407
+          ]
+        }
+      }
+    },
+    "exact_set_agreements": {
+      "qwen": 53,
+      "jev": 4
+    },
+    "numeric_first_five": 53,
+    "fallbacks": 0
+  },
+  "dev/musique": {
+    "observed": 60,
+    "planned": 60,
+    "arms": {
+      "display_first": {
+        "complete": 4,
+        "mean_recall": 0.4208333333333333
+      },
+      "qwen": {
+        "complete": 4,
+        "mean_recall": 0.43055555555555547
+      },
+      "jev": {
+        "complete": 28,
+        "mean_recall": 0.7777777777777776
+      }
+    },
+    "paired": {
+      "qwen_minus_display": {
+        "complete": {
+          "delta": 0.0,
+          "gains": 1,
+          "losses": 1,
+          "ci95": [
+            -0.05,
+            0.05
+          ]
+        },
+        "recall": {
+          "delta": 0.00972222222222222,
+          "gains": 3,
+          "losses": 2,
+          "ci95": [
+            -0.029947916666666668,
+            0.056879960317460176
+          ]
+        }
+      },
+      "jev_minus_display": {
+        "complete": {
+          "delta": 0.4,
+          "gains": 24,
+          "losses": 0,
+          "ci95": [
+            0.26785714285714285,
+            0.54
+          ]
+        },
+        "recall": {
+          "delta": 0.3569444444444445,
+          "gains": 44,
+          "losses": 2,
+          "ci95": [
+            0.2735849056603774,
+            0.43548513897342256
+          ]
+        }
+      }
+    },
+    "exact_set_agreements": {
+      "qwen": 46,
+      "jev": 2
+    },
+    "numeric_first_five": 46,
+    "fallbacks": 0
+  },
+  "dev/qasper": {
+    "observed": 60,
+    "planned": 60,
+    "arms": {
+      "display_first": {
+        "complete": 15,
+        "mean_recall": 0.2924999999999999
+      },
+      "qwen": {
+        "complete": 15,
+        "mean_recall": 0.2994444444444444
+      },
+      "jev": {
+        "complete": 33,
+        "mean_recall": 0.6080555555555555
+      }
+    },
+    "paired": {
+      "qwen_minus_display": {
+        "complete": {
+          "delta": 0.0,
+          "gains": 0,
+          "losses": 0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "recall": {
+          "delta": 0.006944444444444444,
+          "gains": 2,
+          "losses": 1,
+          "ci95": [
+            -0.005649717514124294,
+            0.023076923076923075
+          ]
+        }
+      },
+      "jev_minus_display": {
+        "complete": {
+          "delta": 0.3,
+          "gains": 18,
+          "losses": 0,
+          "ci95": [
+            0.1864406779661017,
+            0.41379310344827586
+          ]
+        },
+        "recall": {
+          "delta": 0.31555555555555553,
+          "gains": 25,
+          "losses": 0,
+          "ci95": [
+            0.20806429211469532,
+            0.4218395515357075
+          ]
+        }
+      }
+    },
+    "exact_set_agreements": {
+      "qwen": 55,
+      "jev": 6
+    },
+    "numeric_first_five": 55,
+    "fallbacks": 0
+  },
+  "fresh/musique": {
+    "observed": 28,
+    "planned": 47,
+    "arms": {
+      "display_first": {
+        "complete": 3,
+        "mean_recall": 0.4910714285714285
+      },
+      "qwen": {
+        "complete": 4,
+        "mean_recall": 0.5386904761904762
+      }
+    },
+    "paired": {
+      "qwen_minus_display": {
+        "complete": {
+          "delta": 0.03571428571428571,
+          "gains": 1,
+          "losses": 0,
+          "ci95": [
+            0.0,
+            0.13043478260869565
+          ]
+        },
+        "recall": {
+          "delta": 0.047619047619047616,
+          "gains": 2,
+          "losses": 0,
+          "ci95": [
+            0.0,
+            0.14492753623188406
+          ]
+        }
+      }
+    },
+    "exact_set_agreements": {
+      "qwen": 25
+    },
+    "numeric_first_five": 25,
+    "fallbacks": 0
+  },
+  "fresh/qasper": {
+    "observed": 36,
+    "planned": 59,
+    "arms": {
+      "display_first": {
+        "complete": 11,
+        "mean_recall": 0.3256172839506173
+      },
+      "qwen": {
+        "complete": 11,
+        "mean_recall": 0.3256172839506173
+      }
+    },
+    "paired": {
+      "qwen_minus_display": {
+        "complete": {
+          "delta": 0.0,
+          "gains": 0,
+          "losses": 0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "recall": {
+          "delta": 0.0,
+          "gains": 0,
+          "losses": 0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "exact_set_agreements": {
+      "qwen": 32
+    },
+    "numeric_first_five": 32,
+    "fallbacks": 0
+  }
+}

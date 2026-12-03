@@ -1,0 +1,368 @@
+{
+  "musique": {
+    "questions": 100,
+    "clusters": 100,
+    "mean": {
+      "complete": {
+        "bypass": 0.21,
+        "uniform": 0.05908730158730159,
+        "independent": 0.12,
+        "joint": 0.19,
+        "foreign": 0.13,
+        "whole_pool": 0.44
+      },
+      "recall": {
+        "bypass": 0.5391666666666667,
+        "uniform": 0.3566666666666664,
+        "independent": 0.45,
+        "joint": 0.5216666666666666,
+        "foreign": 0.4441666666666667,
+        "whole_pool": 0.7133333333333333
+      },
+      "literal": {
+        "bypass": 0.6,
+        "uniform": 0.43170634920634915,
+        "independent": 0.41,
+        "joint": 0.52,
+        "foreign": 0.42,
+        "whole_pool": 0.78
+      }
+    },
+    "paired": {
+      "joint_minus_independent": {
+        "complete": {
+          "delta": 0.07,
+          "ci95": [
+            0.0,
+            0.14
+          ],
+          "wins": 11,
+          "losses": 4
+        },
+        "recall": {
+          "delta": 0.07166666666666667,
+          "ci95": [
+            0.020000000000000004,
+            0.1225
+          ],
+          "wins": 35,
+          "losses": 17
+        },
+        "literal": {
+          "delta": 0.11,
+          "ci95": [
+            0.01,
+            0.21
+          ],
+          "wins": 18,
+          "losses": 7
+        }
+      },
+      "independent_minus_bypass": {
+        "complete": {
+          "delta": -0.09,
+          "ci95": [
+            -0.16,
+            -0.02
+          ],
+          "wins": 2,
+          "losses": 11
+        },
+        "recall": {
+          "delta": -0.08916666666666667,
+          "ci95": [
+            -0.1408333333333333,
+            -0.03916666666666667
+          ],
+          "wins": 13,
+          "losses": 34
+        },
+        "literal": {
+          "delta": -0.19,
+          "ci95": [
+            -0.29,
+            -0.1
+          ],
+          "wins": 4,
+          "losses": 23
+        }
+      },
+      "joint_minus_bypass": {
+        "complete": {
+          "delta": -0.02,
+          "ci95": [
+            -0.11,
+            0.07
+          ],
+          "wins": 9,
+          "losses": 11
+        },
+        "recall": {
+          "delta": -0.0175,
+          "ci95": [
+            -0.07916666666666666,
+            0.04416666666666667
+          ],
+          "wins": 25,
+          "losses": 29
+        },
+        "literal": {
+          "delta": -0.08,
+          "ci95": [
+            -0.19,
+            0.03
+          ],
+          "wins": 12,
+          "losses": 20
+        }
+      },
+      "joint_minus_foreign": {
+        "complete": {
+          "delta": 0.06,
+          "ci95": [
+            -0.01,
+            0.13
+          ],
+          "wins": 10,
+          "losses": 4
+        },
+        "recall": {
+          "delta": 0.0775,
+          "ci95": [
+            0.025,
+            0.13
+          ],
+          "wins": 34,
+          "losses": 13
+        },
+        "literal": {
+          "delta": 0.1,
+          "ci95": [
+            0.01,
+            0.19
+          ],
+          "wins": 17,
+          "losses": 7
+        }
+      },
+      "independent_minus_uniform": {
+        "complete": {
+          "delta": 0.06091269841269841,
+          "ci95": [
+            0.007301587301587302,
+            0.11829464285714286
+          ],
+          "wins": 12,
+          "losses": 32
+        },
+        "recall": {
+          "delta": 0.09333333333333348,
+          "ci95": [
+            0.04708333333333352,
+            0.14000000000000018
+          ],
+          "wins": 49,
+          "losses": 22
+        },
+        "literal": {
+          "delta": -0.0217063492063492,
+          "ci95": [
+            -0.10388988095238094,
+            0.0594047619047619
+          ],
+          "wins": 40,
+          "losses": 37
+        }
+      }
+    },
+    "changed_membership_joint_vs_independent": 96,
+    "input_sha256": {
+      "musique_decisions.jsonl": "7b8980919ff130b1ee640d18112ecbdce7e897947946af9e24a42023522c2ded",
+      "per_question.jsonl": "08d7a17b967ba2b13f857302680350a837ab0f18bacb9faf91e5d1a62f8c0bd8",
+      "archived_answers.jsonl": "aebf906cdd79f250d8c4bb5be53ab5d9772fcb4d1a7737fc2c02924b45d4520a"
+    }
+  },
+  "qasper": {
+    "questions": 100,
+    "clusters": 95,
+    "mean": {
+      "complete": {
+        "bypass": 0.38,
+        "uniform": 0.24944444444444444,
+        "independent": 0.4,
+        "joint": 0.39,
+        "foreign": 0.42,
+        "whole_pool": 0.56
+      },
+      "recall": {
+        "bypass": 0.44150000000000006,
+        "uniform": 0.31494444444444447,
+        "independent": 0.48016666666666663,
+        "joint": 0.4606666666666666,
+        "foreign": 0.5051666666666667,
+        "whole_pool": 0.6243333333333333
+      },
+      "literal": {
+        "bypass": 0.25,
+        "uniform": 0.1978174603174603,
+        "independent": 0.28,
+        "joint": 0.27,
+        "foreign": 0.27,
+        "whole_pool": 0.34
+      }
+    },
+    "paired": {
+      "joint_minus_independent": {
+        "complete": {
+          "delta": -0.01,
+          "ci95": [
+            -0.09090909090909091,
+            0.06930693069306931
+          ],
+          "wins": 7,
+          "losses": 8
+        },
+        "recall": {
+          "delta": -0.019499999999999997,
+          "ci95": [
+            -0.08823604441776711,
+            0.048696028916617104
+          ],
+          "wins": 9,
+          "losses": 13
+        },
+        "literal": {
+          "delta": -0.01,
+          "ci95": [
+            -0.07,
+            0.04950495049504951
+          ],
+          "wins": 4,
+          "losses": 5
+        }
+      },
+      "independent_minus_bypass": {
+        "complete": {
+          "delta": 0.02,
+          "ci95": [
+            -0.07920792079207921,
+            0.12
+          ],
+          "wins": 13,
+          "losses": 11
+        },
+        "recall": {
+          "delta": 0.03866666666666666,
+          "ci95": [
+            -0.04869404365519793,
+            0.12686432038834947
+          ],
+          "wins": 16,
+          "losses": 13
+        },
+        "literal": {
+          "delta": 0.03,
+          "ci95": [
+            -0.0297029702970297,
+            0.09
+          ],
+          "wins": 6,
+          "losses": 3
+        }
+      },
+      "joint_minus_bypass": {
+        "complete": {
+          "delta": 0.01,
+          "ci95": [
+            -0.09803921568627451,
+            0.11224489795918367
+          ],
+          "wins": 15,
+          "losses": 14
+        },
+        "recall": {
+          "delta": 0.01916666666666666,
+          "ci95": [
+            -0.07838405164045815,
+            0.1136371212121212
+          ],
+          "wins": 18,
+          "losses": 19
+        },
+        "literal": {
+          "delta": 0.02,
+          "ci95": [
+            -0.04950495049504951,
+            0.08823529411764706
+          ],
+          "wins": 7,
+          "losses": 5
+        }
+      },
+      "joint_minus_foreign": {
+        "complete": {
+          "delta": -0.03,
+          "ci95": [
+            -0.10477443609022556,
+            0.041237113402061855
+          ],
+          "wins": 6,
+          "losses": 9
+        },
+        "recall": {
+          "delta": -0.044500000000000005,
+          "ci95": [
+            -0.1125861976369495,
+            0.021930048335123523
+          ],
+          "wins": 7,
+          "losses": 15
+        },
+        "literal": {
+          "delta": 0.0,
+          "ci95": [
+            -0.04950495049504951,
+            0.04950495049504951
+          ],
+          "wins": 3,
+          "losses": 3
+        }
+      },
+      "independent_minus_uniform": {
+        "complete": {
+          "delta": 0.15055555555555558,
+          "ci95": [
+            0.08245136077372921,
+            0.2188560606060606
+          ],
+          "wins": 40,
+          "losses": 16
+        },
+        "recall": {
+          "delta": 0.16522222222222221,
+          "ci95": [
+            0.1030823082010582,
+            0.22671182659932665
+          ],
+          "wins": 50,
+          "losses": 12
+        },
+        "literal": {
+          "delta": 0.08218253968253969,
+          "ci95": [
+            0.03340268146093389,
+            0.13155355846983202
+          ],
+          "wins": 27,
+          "losses": 6
+        }
+      }
+    },
+    "changed_membership_joint_vs_independent": 97,
+    "input_sha256": {
+      "qasper_decisions.jsonl": "cb9d571c8e94aec9e8ba0714af39b32397520955e05edfba03148e87c18cf991",
+      "per_question.jsonl": "382c7e66b83ba5a61dda73ed291f449e4e2f79457d6fa75d3c002b92235f10cb",
+      "archived_answers.jsonl": "7954b2457ce466e65bfb5d67c438e053a1391260f21e29238f1cb9b09a94b642"
+    }
+  }
+}

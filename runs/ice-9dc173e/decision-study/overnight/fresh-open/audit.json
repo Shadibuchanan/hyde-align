@@ -1,0 +1,22 @@
+{
+  "musique": {
+    "selected": 47,
+    "eligible": 148,
+    "transitive_group_overlap": 0,
+    "prior_id_overlap": 0,
+    "ten_candidate_questions": 47,
+    "short": []
+  },
+  "qasper": {
+    "selected": 60,
+    "eligible": 241,
+    "transitive_group_overlap": 0,
+    "prior_id_overlap": 0,
+    "ten_candidate_questions": 59,
+    "short": [
+      "f20a389ace2267aa61eddcc235535452ccdae0e6"
+    ]
+  },
+  "verified_blinded_requests": 106,
+  "request_freeze_sha256": "b4cd3abf2d04298a1dc7a0c9e99eeb7214cac996604ace49662c7f0a886d6d1d"
+}

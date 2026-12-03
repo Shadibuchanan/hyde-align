@@ -1,0 +1,9 @@
+{
+  "status": "complete",
+  "pid": 24868,
+  "updated_utc": "2026-12-01T14:31:04.365443+00:00",
+  "gate_revision": "verified-stage-release-v1",
+  "deadline_utc": "2026-12-01T16:04:00+00:00",
+  "verified_receipts": 468,
+  "target": 468
+}

@@ -1,0 +1,98 @@
+{
+  "bm25": {
+    "questions": 100,
+    "f1": 0.06879538893017627,
+    "exact_match": 0.03,
+    "insufficient": 0.48,
+    "with_valid_citation": 0.67,
+    "context_paragraphs": 10,
+    "stopped_at_max_tokens": 0,
+    "prompt_tokens": 147319,
+    "completion_tokens": 4825,
+    "calls": 100,
+    "total_seconds": 254.65424749162048,
+    "median_seconds": 1.765194479143247,
+    "p95_seconds": 5.3233921602368355,
+    "per_hop": {
+      "2": {
+        "questions": 34,
+        "f1": 0.09541476721407517,
+        "exact_match": 0.029411764705882353
+      },
+      "3": {
+        "questions": 33,
+        "f1": 0.041925790407259175,
+        "exact_match": 0.030303030303030304
+      },
+      "4": {
+        "questions": 33,
+        "f1": 0.06823896134240962,
+        "exact_match": 0.030303030303030304
+      }
+    }
+  },
+  "dense": {
+    "questions": 100,
+    "f1": 0.12708433790813034,
+    "exact_match": 0.09,
+    "insufficient": 0.42,
+    "with_valid_citation": 0.71,
+    "context_paragraphs": 10,
+    "stopped_at_max_tokens": 0,
+    "prompt_tokens": 142545,
+    "completion_tokens": 4291,
+    "calls": 100,
+    "total_seconds": 203.28408752009273,
+    "median_seconds": 1.532749127363786,
+    "p95_seconds": 4.424090983811766,
+    "per_hop": {
+      "2": {
+        "questions": 34,
+        "f1": 0.08731949246030314,
+        "exact_match": 0.058823529411764705
+      },
+      "3": {
+        "questions": 33,
+        "f1": 0.11043043713576715,
+        "exact_match": 0.06060606060606061
+      },
+      "4": {
+        "questions": 33,
+        "f1": 0.18470807944492154,
+        "exact_match": 0.15151515151515152
+      }
+    }
+  },
+  "hyde": {
+    "questions": 100,
+    "f1": 0.1294191533884406,
+    "exact_match": 0.06,
+    "insufficient": 0.43,
+    "with_valid_citation": 0.67,
+    "context_paragraphs": 10,
+    "stopped_at_max_tokens": 0,
+    "prompt_tokens": 144352,
+    "completion_tokens": 4654,
+    "calls": 100,
+    "total_seconds": 221.4661771566607,
+    "median_seconds": 1.9645808930508792,
+    "p95_seconds": 4.936770653817803,
+    "per_hop": {
+      "2": {
+        "questions": 34,
+        "f1": 0.10009494371269442,
+        "exact_match": 0.0
+      },
+      "3": {
+        "questions": 33,
+        "f1": 0.08317294625226888,
+        "exact_match": 0.030303030303030304
+      },
+      "4": {
+        "questions": 33,
+        "f1": 0.205878182614775,
+        "exact_match": 0.15151515151515152
+      }
+    }
+  }
+}

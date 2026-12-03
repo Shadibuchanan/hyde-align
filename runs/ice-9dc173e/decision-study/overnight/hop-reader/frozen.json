@@ -1,0 +1,19 @@
+{
+  "core_protocol_sha256": "beb32e9b42233ae1eea4869a6b98066b0d39a3f9763c3c2de7647f13eebd5cb9",
+  "core_task_sha256": "cff07490b1541a0c2520ab4fdf9c50544886971efaef617a436211aaae58e9f8",
+  "source_sha256": "9e210c80eb0589c74d49e8432feee57b7c1c10025edbeba700c47b72b879bd4f",
+  "written_protocol_sha256": "b7eba9091a447b5ab8c69e7019de11392f195c5b2fed29f9f7886c3b7aa2fbd8",
+  "instruction": "To answer, use and cite the paragraphs supporting each necessary step, including intermediate links.",
+  "schedule_salt": "hop-reader-confirmation-musique-v1/",
+  "logical_arms": 120,
+  "unique_new_prompts": 117,
+  "questions": 60,
+  "hop_counts": {
+    "2": 20,
+    "3": 20,
+    "4": 20
+  },
+  "prompt_manifest_sha256": "7aa1d1175cd1e245bee85da86d4a580905b342127404f02e2a3ce9ab6ddd22d0",
+  "vanilla_hashes": 117,
+  "deadline_utc": "2026-12-01T16:04:00+00:00"
+}

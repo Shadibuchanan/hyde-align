@@ -1,0 +1,33 @@
+{
+  "qasper": {
+    "first": {
+      "complete": 0.43333333333333335,
+      "recall": 0.4741666666666667
+    },
+    "decision": {
+      "complete": 0.55,
+      "recall": 0.6080555555555556
+    },
+    "longest": {
+      "complete": 0.38333333333333336,
+      "recall": 0.45111111111111113
+    },
+    "random": {
+      "complete": 0.2810185185185185,
+      "recall": 0.34021604938271605
+    },
+    "ceiling": {
+      "complete": 0.5666666666666667,
+      "recall": 0.6247222222222222
+    },
+    "changed_sets": 58,
+    "questions": 60,
+    "invalid_decisions": 1,
+    "gains": 8,
+    "losses": 1,
+    "complete_delta_ci": [
+      0.03125,
+      0.21818181818181817
+    ]
+  }
+}

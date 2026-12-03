@@ -1,0 +1,29 @@
+{
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "runtime": "1.23.2",
+  "encoder": {
+    "implementation": "Official ONNX MiniLM transformer, masked mean pool in float32"
+  },
+  "validation_sha256": "d53f4440f0c7f241c1b26c48519e7e4ff924cf2cf12bb739f5426a807a85ff2a",
+  "model_sha256": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452",
+  "tokenizer_sha256": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037",
+  "source_sha256": "f374a7da25c53f1f3f84e9cacff6c48ac41cde75519534d2d0f5a6173e39d071",
+  "frozen_sha256": "8f1811a451be336d5afb217d6a1a2c58e421665fd80acc60e2cea2eb57656822",
+  "exports": {
+    "musique": {
+      "questions": 47,
+      "groups": 31,
+      "sha256": "c1f954262fb23ce56dcefa64df2d9259ef3666092c9b8c320af2210d8289e503",
+      "short": []
+    },
+    "qasper": {
+      "questions": 60,
+      "groups": 60,
+      "sha256": "d52ae1d5e91afe5c6124a7ff1f41f549c5bb9a196b61a1f41fc847ccfbcc650b",
+      "short": [
+        "f20a389ace2267aa61eddcc235535452ccdae0e6"
+      ]
+    }
+  }
+}

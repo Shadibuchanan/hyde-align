@@ -1,0 +1,86 @@
+[
+  {
+    "folder": "validation",
+    "dataset": "musique",
+    "qid": "3hop2__92991_27069_76291",
+    "max_abs_cosine_error": 1.7881393432617188e-07,
+    "matching_positions": 10
+  },
+  {
+    "folder": "validation",
+    "dataset": "musique",
+    "qid": "4hop1__199881_378185_282674_759393",
+    "max_abs_cosine_error": 2.2351741790771484e-07,
+    "matching_positions": 10
+  },
+  {
+    "folder": "validation",
+    "dataset": "musique",
+    "qid": "2hop__286621_84856",
+    "max_abs_cosine_error": 1.7881393432617188e-07,
+    "matching_positions": 10
+  },
+  {
+    "folder": "validation",
+    "dataset": "qasper",
+    "qid": "0c234db3b380c27c4c70579a5d6948e1e3b24ff1",
+    "max_abs_cosine_error": 4.172325134277344e-07,
+    "matching_positions": 10
+  },
+  {
+    "folder": "validation",
+    "dataset": "qasper",
+    "qid": "729694a9fe1e05d329b7a4078a596fe606bc5a95",
+    "max_abs_cosine_error": 1.9371509552001953e-07,
+    "matching_positions": 10
+  },
+  {
+    "folder": "validation",
+    "dataset": "qasper",
+    "qid": "1142784dc4e0e4c0b4eca1feaf1c10dc46dd5891",
+    "max_abs_cosine_error": 1.7881393432617188e-07,
+    "matching_positions": 10
+  },
+  {
+    "folder": "confirmation-inputs",
+    "dataset": "musique",
+    "qid": "4hop1__33012_53706_795904_580996",
+    "max_abs_cosine_error": 2.384185791015625e-07,
+    "matching_positions": 10
+  },
+  {
+    "folder": "confirmation-inputs",
+    "dataset": "musique",
+    "qid": "4hop3__152056_698586_89595_54362",
+    "max_abs_cosine_error": 3.5762786865234375e-07,
+    "matching_positions": 10
+  },
+  {
+    "folder": "confirmation-inputs",
+    "dataset": "musique",
+    "qid": "3hop1__698501_503371_21711",
+    "max_abs_cosine_error": 2.384185791015625e-07,
+    "matching_positions": 10
+  },
+  {
+    "folder": "confirmation-inputs",
+    "dataset": "qasper",
+    "qid": "e2b0cd30cf56a4b13f96426489367024310c3a05",
+    "max_abs_cosine_error": 1.4901161193847656e-07,
+    "matching_positions": 10
+  },
+  {
+    "folder": "confirmation-inputs",
+    "dataset": "qasper",
+    "qid": "5c6fa86757410aee6f5a0762328637de03a569e9",
+    "max_abs_cosine_error": 1.6391277313232422e-07,
+    "matching_positions": 10
+  },
+  {
+    "folder": "confirmation-inputs",
+    "dataset": "qasper",
+    "qid": "78292bc57ee68fdb93ed45430d80acca25a9e916",
+    "max_abs_cosine_error": 4.172325134277344e-07,
+    "matching_positions": 10
+  }
+]

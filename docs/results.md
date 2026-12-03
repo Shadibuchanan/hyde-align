@@ -1,5 +1,8 @@
 # BM25 and MiniLM retrieval results
 
+For the decision-model experiments, see the [Jev study](../runs/ice-9dc173e/decision-study/results.md)
+and the [final comparison against BGE and ordinary retrieval](../runs/ice-9dc173e/decision-study/overnight/closing-report.md).
+
 Both methods completed the same frozen 100 MuSiQue-Ans v1.0 training questions
 without failures. These are retrieval measurements, not answer-quality scores.
 

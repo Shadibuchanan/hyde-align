@@ -1,0 +1,14 @@
+# Independent audit of the frozen student
+
+The frozen student recovered complete evidence on 25 of 60 MuSiQue confirmation questions and 32 of 60 QASPER questions. I independently rebuilt its features, subset decisions, and evidence scores. All 120 decisions for each student variant matched the saved selections. All 120 MS MARCO decisions and their question-level complete and recall scores matched the separate reranker archive.
+
+| Confirmation dataset | First five | MS MARCO | Additive student | Full student | Shuffled teacher | Full vs MS MARCO gains / losses | Full / MS MARCO recall |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| MuSiQue | 18 | 19 | 20 | 25 | 15 | 8 / 2 | 71.53% / 66.94% |
+| QASPER | 23 | 32 | 32 | 32 | 24 | 1 / 1 | 58.99% / 59.82% |
+
+**Training inputs.** The feature builder reads the question, passage text and title, dense scores, retrieval positions, and cross-encoder logits. The teacher target comes from the development Jev receipts. Identifiers align rows and define the deterministic shuffle control. Gold evidence enters after selection, in the evaluation scorer. References, decompositions, and reader outputs contribute no training features or targets. The training and confirmation exports share zero question IDs, zero MuSiQue decomposition IDs (152 distinct development, 158 confirmation), and zero QASPER paper IDs (54 development, 51 confirmation).
+
+**Teacher mapping and fit.** I translated each retrieval-order subset back into its five blinded labels and looked up the provider probability. All 30,240 entries matched the training implementation exactly. Independently calculated feature means and standard deviations over the 252 subsets of each of the 60 development questions matched every saved model. Recomputing the regularized cross-entropy gradient at the six frozen solutions gave maximum absolute components below 0.0000006. The training code fits three prescribed variants at one penalty and contains no search or confirmation-based model selection. The frozen weights' SHA-256 is `a5f7c466ff87d334f21e09b5bfecedc7037432dce9e75d1458c77c79956c49f5`. Their recorded training-receipt, protocol, and model-code hashes also matched.
+
+**Interpretation.** Each dataset contributes only 60 training questions. Their 15,120 subset rows are correlated alternatives. Standardization pools within-question and between-question variation, although selection depends only on within-question differences. The full model learns 12 linear weights over engineered features and still needs the pretrained cross-encoder. On MuSiQue, the archived 95% paired cluster interval for its six-question lead over MS MARCO touches zero. On QASPER it tied complete coverage and had lower mean recall. The confirmation cohort was previously inspected. The audit establishes the executable training path and frozen outputs; it cannot reconstruct historical feature-design decisions or establish transfer to new pools.

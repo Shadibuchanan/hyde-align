@@ -1,0 +1,19 @@
+{
+  "protocol": "c4172c7b7cc0b6a3c7125d3819a726fb52f7381d862d1508a35f6d3cc9354cd1",
+  "model3B": {
+    "revision": "7dabda4d13d513e3e842b20f0d435c732f172cbe",
+    "sha256": "626b4a6678b86442240e33df819e00132d3ba7dddfe1cdc4fbb18e0a9615c62d",
+    "file": "qwen2.5-3b-instruct-q4_k_m.gguf"
+  },
+  "base_protocol_sha": "beb32e9b42233ae1eea4869a6b98066b0d39a3f9763c3c2de7647f13eebd5cb9",
+  "base_tasks_sha": "cff07490b1541a0c2520ab4fdf9c50544886971efaef617a436211aaae58e9f8",
+  "bge_selections_sha": "142d9649a9ccb514e92c62deb4325291a4aaa87bff385ca31d7defb7392ebc8e",
+  "jev_decisions_sha": "a796a9d351715df4841cd031e999b0d15409ded6d2b070b9bb7b363327dbe317",
+  "input_sha": {
+    "musique": "9e210c80eb0589c74d49e8432feee57b7c1c10025edbeba700c47b72b879bd4f",
+    "qasper": "10000e334694b57013ea1cbfc1a67f904a5b853681078adb8e40549c8db5dbcf"
+  },
+  "manifest_sha": "64c41f4492cb0b08e756cf32924b46046873691dc3eedcd4a3d1bb4d24f9d39b",
+  "unique_prompts_per_model": 234,
+  "scorer_sha": "b01f2e723726dc7c41b24befc8e8d1d4268ffde61e1f5a808e9f5547bdd50504"
+}

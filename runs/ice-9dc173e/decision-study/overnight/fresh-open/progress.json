@@ -1,0 +1,11 @@
+{
+  "status": "released-partial",
+  "pid": 71172,
+  "updated_utc": "2026-12-01T11:49:27.668229+00:00",
+  "deadline_utc": "2026-12-01T16:04:00+00:00",
+  "fresh_boundary_utc": "2026-12-01T13:05:00+00:00",
+  "selector_observed": 64,
+  "reader_complete_blocks": 64,
+  "eligible_questions": 106,
+  "reason": "fresh_prefix_finished"
+}

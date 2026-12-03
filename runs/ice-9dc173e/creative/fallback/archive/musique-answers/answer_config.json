@@ -1,0 +1,38 @@
+{
+  "run": "/storage/ice1/8/4/sbuchanan38/hyde-align/milestone-9dc173e/runs/musique-comparison-7417094",
+  "run_config_sha256": "26d0fcd4bfc32527b99d85f8e158d6983640dd7e700df9711e9b08b470d8cce2",
+  "benchmark": "musique",
+  "model": "google/gemma-3-4b-it",
+  "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+  "vllm_version": "0.10.1.1",
+  "prompt": "Answer using just the paragraphs below. Keep it short. In citations, put the labels of the paragraphs that back up your answer. If they do not give enough information to answer, set insufficient to true.\n\n{context}\n\nQuestion: {question}",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "answer": {
+        "type": "string"
+      },
+      "citations": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "insufficient": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "answer",
+      "citations",
+      "insufficient"
+    ]
+  },
+  "temperature": 0,
+  "max_tokens": 256,
+  "max_paragraphs": 10,
+  "token_budget": 4096,
+  "packing": "go through the paragraphs in rank order and stop when the next one will not fit in the token budget",
+  "hypothetical_passages_in_context": false,
+  "scoring": "use SQuAD normalization, score against all references and take the best F1 and exact match, with insufficient answers counted as empty"
+}

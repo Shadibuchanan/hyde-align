@@ -1,0 +1,10 @@
+# Can Qwen choose five evidence paragraphs?
+
+Run this experiment only after the Qwen reader has completed all 687 distinct core prompts, all 117 supplemental prompts and all 240 all-ten prompts, and its server has exited. Stop at 2026-12-01 16:04 UTC.
+
+1. Score the same 240 questions as the reader. A block contains one question from each of the four dataset/cohort strata. Follow the frozen reader's question order. Report only finished four-question blocks if the deadline interrupts, and retain any remaining individual receipts.
+2. Give Qwen the archived Jev selection instruction plus the exact serialized question and ten blinded paragraphs in Jev's original display order. For every question reconstruct the full Jev submission and require its SHA-256 to match the archived receipt's request hash. Show only question, paragraph labels, titles and text. Offer exactly the original 252 five-of-ten options through a constrained JSON string enum within a one-field object.
+3. Use the same local pinned Qwen2.5-1.5B-Instruct Q4_K_M weights and llama.cpp CPU runtime as the second-reader experiment. Use greedy decoding, seed 9137, and a 64-token output cap. Valid selections rank chosen paragraphs by the original retrieval order. A successful model completion with invalid output retains the first five, and counts as a fallback. A transport failure is retryable.
+4. The primary outcome is complete coverage of any annotated evidence set in the five. The secondary outcome is mean best-set recall. Compare Qwen, Jev MAP, the MS MARCO MiniLM cross-encoder and first five on precisely the same completed blocks. Report paired Qwen-minus-comparator changes, win/loss counts and nominal 95% paired group percentile intervals with 20,000 draws at termination. Record token counts, unique selections and position frequencies. Report each cohort/dataset separately.
+
+The four arms run on archived pools with existing labels. The new inference tests whether the small local reader can also act as a constrained selector. It does not establish that its selection probabilities or training objective match Jev's.

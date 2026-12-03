@@ -1,0 +1,83 @@
+{
+  "archives_sha256": {
+    "dense": "ecc064e0de11efdd826ddab819a0895ed852ba35085f51c0b6cd1f49c959d741",
+    "hyde": "7e9f4a896cd84ba279f0e7b2dd62950f1989386983ee772b743523e5a7494660"
+  },
+  "manifest_sha256": "3145ede67bc0da34c4aa0c75c8b822cd35cd7fa11ff6206434d7da960fba676c",
+  "canonical_sha256": "b01f2e723726dc7c41b24befc8e8d1d4268ffde61e1f5a808e9f5547bdd50504",
+  "instruction": "In the answer field, give only the shortest entity, name, date, number, or phrase that answers the question, without a sentence, restatement, or citations.",
+  "answer_config": {
+    "run": "/storage/ice1/8/4/sbuchanan38/hyde-align/milestone-9dc173e/runs/musique-comparison-7417094",
+    "run_config_sha256": "26d0fcd4bfc32527b99d85f8e158d6983640dd7e700df9711e9b08b470d8cce2",
+    "benchmark": "musique",
+    "model": "google/gemma-3-4b-it",
+    "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+    "vllm_version": "0.10.1.1",
+    "prompt": "Answer using just the paragraphs below. Keep it short. In citations, put the labels of the paragraphs that back up your answer. If they do not give enough information to answer, set insufficient to true.\n\n{context}\n\nQuestion: {question}",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "answer": {
+          "type": "string"
+        },
+        "citations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "insufficient": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "answer",
+        "citations",
+        "insufficient"
+      ]
+    },
+    "temperature": 0,
+    "max_tokens": 256,
+    "max_paragraphs": 10,
+    "token_budget": 4096,
+    "packing": "go through the paragraphs in rank order and stop when the next one will not fit in the token budget",
+    "hypothetical_passages_in_context": false,
+    "scoring": "use SQuAD normalization, score against all references and take the best F1 and exact match, with insufficient answers counted as empty"
+  },
+  "dataset": "exploratory MuSiQue train",
+  "order_seed": 713,
+  "workers": 6,
+  "version": {
+    "version": "0.10.1.1"
+  },
+  "models": {
+    "object": "list",
+    "data": [
+      {
+        "id": "google/gemma-3-4b-it",
+        "object": "model",
+        "created": 1796057808,
+        "owned_by": "vllm",
+        "root": "google/gemma-3-4b-it",
+        "parent": null,
+        "max_model_len": 8192,
+        "permission": [
+          {
+            "id": "modelperm-3d76ad9af3ee4529b92421e6a2aa2c16",
+            "object": "model_permission",
+            "created": 1796057808,
+            "allow_create_engine": false,
+            "allow_sampling": true,
+            "allow_logprobs": true,
+            "allow_search_indices": false,
+            "allow_view": true,
+            "allow_fine_tuning": false,
+            "organization": "*",
+            "group": null,
+            "is_blocking": false
+          }
+        ]
+      }
+    ]
+  }
+}

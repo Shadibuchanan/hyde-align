@@ -1,0 +1,318 @@
+{
+  "confirmation": {
+    "musique": {
+      "arms": {
+        "first_five": {
+          "complete": 0.3,
+          "recall": 0.6472222222222223
+        },
+        "jev_entropy": {
+          "complete": 0.5666666666666667,
+          "recall": 0.8361111111111111
+        },
+        "jev_map": {
+          "complete": 0.5666666666666667,
+          "recall": 0.8138888888888889
+        },
+        "jev_marginal": {
+          "complete": 0.5666666666666667,
+          "recall": 0.8236111111111111
+        },
+        "matched_random_widening": {
+          "complete": 0.5777777777777777,
+          "recall": 0.824074074074074
+        },
+        "random_five": {
+          "complete": 0.0781084656084656,
+          "recall": 0.4222222222222222
+        },
+        "ten": {
+          "complete": 0.6,
+          "recall": 0.8444444444444444
+        }
+      },
+      "complete_routing": {
+        "random_expected_rescued": 0.6666666666666666,
+        "random_upper_tail": 1.0,
+        "total_rescuable": 2,
+        "widened_rescued": 0
+      },
+      "groups": 48,
+      "marginal_boundary_ties": 6,
+      "marginal_changed_sets": 25,
+      "mean_paragraphs": 6.666666666666667,
+      "paired": {
+        "entropy_minus_matched_random_complete": {
+          "ci95": [
+            -0.02958579881656805,
+            0.0
+          ],
+          "delta": -0.01111111111111111
+        },
+        "entropy_minus_matched_random_recall": {
+          "ci95": [
+            -0.0008505151031606066,
+            0.02784161639375658
+          ],
+          "delta": 0.012037037037037035
+        },
+        "marginal_minus_map_complete": {
+          "ci95": [
+            -0.05,
+            0.05
+          ],
+          "delta": 0.0,
+          "gains": 1,
+          "losses": 1
+        },
+        "marginal_minus_map_recall": {
+          "ci95": [
+            -0.007440476190476191,
+            0.029239766081871343
+          ],
+          "delta": 0.00972222222222222,
+          "gains": 3,
+          "losses": 1
+        }
+      },
+      "questions": 60,
+      "wide_questions": 20
+    },
+    "qasper": {
+      "arms": {
+        "first_five": {
+          "complete": 0.38333333333333336,
+          "recall": 0.4496031746031746
+        },
+        "jev_entropy": {
+          "complete": 0.6166666666666667,
+          "recall": 0.6704365079365079
+        },
+        "jev_map": {
+          "complete": 0.6,
+          "recall": 0.6537698412698413
+        },
+        "jev_marginal": {
+          "complete": 0.6,
+          "recall": 0.6621031746031746
+        },
+        "matched_random_widening": {
+          "complete": 0.61,
+          "recall": 0.6637698412698413
+        },
+        "random_five": {
+          "complete": 0.29212962962962963,
+          "recall": 0.3521384479717813
+        },
+        "ten": {
+          "complete": 0.6166666666666667,
+          "recall": 0.6704365079365079
+        }
+      },
+      "complete_routing": {
+        "random_expected_rescued": 0.6,
+        "random_upper_tail": 0.6,
+        "total_rescuable": 1,
+        "widened_rescued": 1
+      },
+      "groups": 51,
+      "marginal_boundary_ties": 3,
+      "marginal_changed_sets": 31,
+      "mean_paragraphs": 8.0,
+      "paired": {
+        "entropy_minus_matched_random_complete": {
+          "ci95": [
+            0.0,
+            0.022294887039239
+          ],
+          "delta": 0.006666666666666666
+        },
+        "entropy_minus_matched_random_recall": {
+          "ci95": [
+            0.0,
+            0.01721938775510204
+          ],
+          "delta": 0.006666666666666666
+        },
+        "marginal_minus_map_complete": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "delta": 0.0,
+          "gains": 0,
+          "losses": 0
+        },
+        "marginal_minus_map_recall": {
+          "ci95": [
+            0.0,
+            0.02631578947368421
+          ],
+          "delta": 0.008333333333333333,
+          "gains": 1,
+          "losses": 0
+        }
+      },
+      "questions": 60,
+      "wide_questions": 36
+    }
+  },
+  "dev": {
+    "musique": {
+      "arms": {
+        "first_five": {
+          "complete": 0.18333333333333332,
+          "recall": 0.5680555555555555
+        },
+        "jev_entropy": {
+          "complete": 0.5166666666666667,
+          "recall": 0.7972222222222222
+        },
+        "jev_map": {
+          "complete": 0.4666666666666667,
+          "recall": 0.7777777777777778
+        },
+        "jev_marginal": {
+          "complete": 0.5,
+          "recall": 0.7972222222222222
+        },
+        "matched_random_widening": {
+          "complete": 0.49333333333333335,
+          "recall": 0.7888888888888889
+        },
+        "random_five": {
+          "complete": 0.06626984126984127,
+          "recall": 0.4027777777777778
+        },
+        "ten": {
+          "complete": 0.5333333333333333,
+          "recall": 0.8055555555555556
+        }
+      },
+      "complete_routing": {
+        "random_expected_rescued": 1.6,
+        "random_upper_tail": 0.1712141253191424,
+        "total_rescuable": 4,
+        "widened_rescued": 3
+      },
+      "groups": 46,
+      "marginal_boundary_ties": 1,
+      "marginal_changed_sets": 26,
+      "mean_paragraphs": 7.0,
+      "paired": {
+        "entropy_minus_matched_random_complete": {
+          "ci95": [
+            -0.0076894833757738595,
+            0.0556640625
+          ],
+          "delta": 0.023333333333333334
+        },
+        "entropy_minus_matched_random_recall": {
+          "ci95": [
+            -0.002569508744855967,
+            0.01984626824181514
+          ],
+          "delta": 0.008333333333333331
+        },
+        "marginal_minus_map_complete": {
+          "ci95": [
+            0.0,
+            0.08333333333333333
+          ],
+          "delta": 0.03333333333333333,
+          "gains": 2,
+          "losses": 0
+        },
+        "marginal_minus_map_recall": {
+          "ci95": [
+            0.004098360655737705,
+            0.0390625
+          ],
+          "delta": 0.019444444444444445,
+          "gains": 4,
+          "losses": 0
+        }
+      },
+      "questions": 60,
+      "wide_questions": 24
+    },
+    "qasper": {
+      "arms": {
+        "first_five": {
+          "complete": 0.43333333333333335,
+          "recall": 0.4741666666666667
+        },
+        "jev_entropy": {
+          "complete": 0.5666666666666667,
+          "recall": 0.6247222222222222
+        },
+        "jev_map": {
+          "complete": 0.55,
+          "recall": 0.6080555555555556
+        },
+        "jev_marginal": {
+          "complete": 0.55,
+          "recall": 0.6080555555555556
+        },
+        "matched_random_widening": {
+          "complete": 0.56,
+          "recall": 0.6180555555555556
+        },
+        "random_five": {
+          "complete": 0.2810185185185185,
+          "recall": 0.34021604938271605
+        },
+        "ten": {
+          "complete": 0.5666666666666667,
+          "recall": 0.6247222222222222
+        }
+      },
+      "complete_routing": {
+        "random_expected_rescued": 0.6,
+        "random_upper_tail": 0.6,
+        "total_rescuable": 1,
+        "widened_rescued": 1
+      },
+      "groups": 54,
+      "marginal_boundary_ties": 5,
+      "marginal_changed_sets": 30,
+      "mean_paragraphs": 8.0,
+      "paired": {
+        "entropy_minus_matched_random_complete": {
+          "ci95": [
+            0.0,
+            0.022959183673469385
+          ],
+          "delta": 0.006666666666666666
+        },
+        "entropy_minus_matched_random_recall": {
+          "ci95": [
+            0.0,
+            0.022959183673469385
+          ],
+          "delta": 0.006666666666666666
+        },
+        "marginal_minus_map_complete": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "delta": 0.0,
+          "gains": 0,
+          "losses": 0
+        },
+        "marginal_minus_map_recall": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "delta": 0.0,
+          "gains": 0,
+          "losses": 0
+        }
+      },
+      "questions": 60,
+      "wide_questions": 36
+    }
+  }
+}

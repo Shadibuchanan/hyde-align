@@ -1,0 +1,23 @@
+{
+  "inputs": {
+    "confirmation": {
+      "confirmation-inputs/musique.jsonl": "9e210c80eb0589c74d49e8432feee57b7c1c10025edbeba700c47b72b879bd4f",
+      "confirmation-inputs/qasper.jsonl": "10000e334694b57013ea1cbfc1a67f904a5b853681078adb8e40549c8db5dbcf",
+      "confirmation/results/decisions.jsonl": "a796a9d351715df4841cd031e999b0d15409ded6d2b070b9bb7b363327dbe317",
+      "confirmation/results/receipts.sqlite3": "7363baae84ee7f05a86f499944c4bc2c185fc87a1a6efe1bc8452af6da34dbac"
+    },
+    "dev": {
+      "jev/heldout/decisions.jsonl": "7f9bdd187e4b35f7b39213a9afc9c194a40d7693fa2bf772a6b47455e2724317",
+      "jev/heldout/receipts.sqlite3": "4c6f4982aa8e7fb7232515f5073d42b3e92e48257d7735347e3b84f6f92055a3",
+      "validation/musique.jsonl": "1e6e0a5143c3e92e18185650751a6a0d0989820f65e51fe47c74a2228b8b6052",
+      "validation/qasper.jsonl": "e6997d348c517291df73c1d9f09a5e17e26f14524a067e91b14ac578c6e55f56"
+    }
+  },
+  "outputs": {
+    "diagnostics.jsonl": "e4e8e1fb8af9b7663f1143f7bbf0b836ecc73d353c1ace3e269d6542aa9696a4",
+    "gate.json": "9837b4f66f36a3577e068bd3c70ecf01016960ecce8131c95f7f1a3afa376d97",
+    "protocol.md": "0e886b86a13b40fb8e6cfd04878fd6a743982828d9227d8c54d952b897dc0bb8",
+    "replay.py": "4ad84ae03e019b2674e99303d86b79a407557d103019a45f21221215c18ccd33",
+    "selections.jsonl": "d8c6e2c0021b8c32a64ed38fc91a37ed958e1e6c895c2d1b3aad586af10a9307"
+  }
+}

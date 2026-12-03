@@ -1,0 +1,1120 @@
+{
+  "archived_unique": 688,
+  "saved_unique": 688,
+  "sources": [
+    "decision",
+    "oracle",
+    "rerank"
+  ],
+  "export_sha256": {
+    "decision": "d8c6e2c0021b8c32a64ed38fc91a37ed958e1e6c895c2d1b3aad586af10a9307",
+    "oracle": "a21215fb8d7dc6a28338c3e84f4e0ef9355c89b0f339ec3c203aed4f6db15c41",
+    "rerank": "01f290be4a224148b2f3679cc8e4e05df4ae1d1daf394b41daca33f7a7a9bb68"
+  },
+  "all_unique": 1114,
+  "missing": 426,
+  "results": {
+    "dev/musique": {
+      "n": 60,
+      "groups": 46,
+      "arms": {
+        "all_ten": {
+          "completed": 0
+        },
+        "first_five": {
+          "completed": 60,
+          "f1": 0.07971248879702204,
+          "exact_match": 0.016666666666666666,
+          "insufficient": 0.43333333333333335,
+          "prompt_tokens": 769.0333333333333,
+          "completion_tokens": 46.65
+        },
+        "gold_repair": {
+          "completed": 57
+        },
+        "gpt_five": {
+          "completed": 60,
+          "f1": 0.09781525556563214,
+          "exact_match": 0.016666666666666666,
+          "insufficient": 0.31666666666666665,
+          "prompt_tokens": 764.3666666666667,
+          "completion_tokens": 47.0
+        },
+        "jev_entropy": {
+          "completed": 36
+        },
+        "jev_map": {
+          "completed": 60,
+          "f1": 0.11238196939839944,
+          "exact_match": 0.016666666666666666,
+          "insufficient": 0.3,
+          "prompt_tokens": 778.4333333333333,
+          "completion_tokens": 50.06666666666667
+        },
+        "jev_marginal": {
+          "completed": 40
+        },
+        "reranker": {
+          "completed": 9
+        }
+      },
+      "paired": {
+        "all_ten_minus_first_five": {
+          "n_unresolved_differences": 60,
+          "f1_identification_bounds": [
+            -0.07971248879702204,
+            0.920287511202978
+          ]
+        },
+        "all_ten_minus_jev_map": {
+          "n_unresolved_differences": 60,
+          "f1_identification_bounds": [
+            -0.11238196939839944,
+            0.8876180306016005
+          ]
+        },
+        "all_ten_minus_reranker": {
+          "n_unresolved_differences": 60,
+          "f1_identification_bounds": [
+            -0.8589272030651341,
+            0.9910727969348658
+          ]
+        },
+        "first_five_minus_all_ten": {
+          "n_unresolved_differences": 60,
+          "f1_identification_bounds": [
+            -0.920287511202978,
+            0.07971248879702204
+          ]
+        },
+        "first_five_minus_jev_map": {
+          "n_unresolved_differences": 0,
+          "f1_identification_bounds": [
+            -0.0326694806013774,
+            -0.0326694806013774
+          ],
+          "delta": -0.0326694806013774,
+          "ci95": [
+            -0.05838287872272316,
+            -0.010049688918564188
+          ],
+          "gains": 8,
+          "losses": 17
+        },
+        "first_five_minus_reranker": {
+          "n_unresolved_differences": 51,
+          "f1_identification_bounds": [
+            -0.7792147142681121,
+            0.07078528573188794
+          ]
+        },
+        "gold_repair_minus_all_ten": {
+          "n_unresolved_differences": 60,
+          "f1_identification_bounds": [
+            -0.8953103382939083,
+            0.15468966170609175
+          ]
+        },
+        "gold_repair_minus_first_five": {
+          "n_unresolved_differences": 3,
+          "f1_identification_bounds": [
+            0.02497717290906971,
+            0.07497717290906972
+          ]
+        },
+        "gold_repair_minus_jev_map": {
+          "n_unresolved_differences": 3,
+          "f1_identification_bounds": [
+            -0.007692307692307692,
+            0.0423076923076923
+          ]
+        },
+        "gold_repair_minus_reranker": {
+          "n_unresolved_differences": 51,
+          "f1_identification_bounds": [
+            -0.7542375413590423,
+            0.14576245864095763
+          ]
+        },
+        "gpt_five_minus_all_ten": {
+          "n_unresolved_differences": 60,
+          "f1_identification_bounds": [
+            -0.9021847444343679,
+            0.09781525556563214
+          ]
+        },
+        "gpt_five_minus_first_five": {
+          "n_unresolved_differences": 0,
+          "f1_identification_bounds": [
+            0.018102766768610095,
+            0.018102766768610095
+          ],
+          "delta": 0.018102766768610095,
+          "ci95": [
+            -0.010625581536342011,
+            0.045687778482775186
+          ],
+          "gains": 16,
+          "losses": 8
+        },
+        "gpt_five_minus_jev_map": {
+          "n_unresolved_differences": 0,
+          "f1_identification_bounds": [
+            -0.014566713832767305,
+            -0.014566713832767305
+          ],
+          "delta": -0.014566713832767305,
+          "ci95": [
+            -0.04592124362180651,
+            0.013033322695718056
+          ],
+          "gains": 14,
+          "losses": 12
+        },
+        "gpt_five_minus_reranker": {
+          "n_unresolved_differences": 51,
+          "f1_identification_bounds": [
+            -0.7611119474995021,
+            0.08888805250049803
+          ]
+        },
+        "jev_entropy_minus_all_ten": {
+          "n_unresolved_differences": 36,
+          "f1_identification_bounds": [
+            -0.516525790752864,
+            0.08347420924713604
+          ]
+        },
+        "jev_entropy_minus_first_five": {
+          "n_unresolved_differences": 24,
+          "f1_identification_bounds": [
+            0.0037617204501139995,
+            0.40376172045011405
+          ]
+        },
+        "jev_entropy_minus_jev_map": {
+          "n_unresolved_differences": 24,
+          "f1_identification_bounds": [
+            -0.0289077601512634,
+            0.37109223984873657
+          ]
+        },
+        "jev_entropy_minus_reranker": {
+          "n_unresolved_differences": 55,
+          "f1_identification_bounds": [
+            -0.7754529938179979,
+            0.4745470061820019
+          ]
+        },
+        "jev_map_minus_all_ten": {
+          "n_unresolved_differences": 60,
+          "f1_identification_bounds": [
+            -0.8876180306016005,
+            0.11238196939839944
+          ]
+        },
+        "jev_map_minus_first_five": {
+          "n_unresolved_differences": 0,
+          "f1_identification_bounds": [
+            0.0326694806013774,
+            0.0326694806013774
+          ],
+          "delta": 0.0326694806013774,
+          "ci95": [
+            0.010049688918564188,
+            0.05838287872272316
+          ],
+          "gains": 17,
+          "losses": 8
+        },
+        "jev_map_minus_reranker": {
+          "n_unresolved_differences": 51,
+          "f1_identification_bounds": [
+            -0.7465452336667346,
+            0.10345476633326532
+          ]
+        },
+        "jev_marginal_minus_all_ten": {
+          "n_unresolved_differences": 60,
+          "f1_identification_bounds": [
+            -0.939789258464583,
+            0.39354407486875015
+          ]
+        },
+        "jev_marginal_minus_first_five": {
+          "n_unresolved_differences": 20,
+          "f1_identification_bounds": [
+            -0.019501747261605203,
+            0.3138315860717282
+          ]
+        },
+        "jev_marginal_minus_jev_map": {
+          "n_unresolved_differences": 20,
+          "f1_identification_bounds": [
+            -0.0521712278629826,
+            0.2811621054703507
+          ]
+        },
+        "jev_marginal_minus_reranker": {
+          "n_unresolved_differences": 53,
+          "f1_identification_bounds": [
+            -0.7987164615297171,
+            0.3846168718036161
+          ]
+        },
+        "reranker_minus_all_ten": {
+          "n_unresolved_differences": 60,
+          "f1_identification_bounds": [
+            -0.9910727969348658,
+            0.8589272030651341
+          ]
+        },
+        "reranker_minus_first_five": {
+          "n_unresolved_differences": 51,
+          "f1_identification_bounds": [
+            -0.07078528573188794,
+            0.7792147142681121
+          ]
+        },
+        "reranker_minus_jev_map": {
+          "n_unresolved_differences": 51,
+          "f1_identification_bounds": [
+            -0.10345476633326532,
+            0.7465452336667346
+          ]
+        }
+      }
+    },
+    "dev/qasper": {
+      "n": 60,
+      "groups": 54,
+      "arms": {
+        "all_ten": {
+          "completed": 0
+        },
+        "first_five": {
+          "completed": 60,
+          "f1": 0.393590210584065,
+          "exact_match": 0.21666666666666667,
+          "insufficient": 0.13333333333333333,
+          "prompt_tokens": 628.1,
+          "completion_tokens": 36.45
+        },
+        "gold_repair": {
+          "completed": 59
+        },
+        "gpt_five": {
+          "completed": 60,
+          "f1": 0.3800656448323349,
+          "exact_match": 0.21666666666666667,
+          "insufficient": 0.06666666666666667,
+          "prompt_tokens": 691.6166666666667,
+          "completion_tokens": 39.55
+        },
+        "jev_entropy": {
+          "completed": 24
+        },
+        "jev_map": {
+          "completed": 60,
+          "f1": 0.42202608699729394,
+          "exact_match": 0.2,
+          "insufficient": 0.13333333333333333,
+          "prompt_tokens": 702.2166666666667,
+          "completion_tokens": 38.5
+        },
+        "jev_marginal": {
+          "completed": 36
+        },
+        "reranker": {
+          "completed": 8
+        }
+      },
+      "paired": {
+        "all_ten_minus_first_five": {
+          "n_unresolved_differences": 60,
+          "f1_identification_bounds": [
+            -0.393590210584065,
+            0.6064097894159349
+          ]
+        },
+        "all_ten_minus_jev_map": {
+          "n_unresolved_differences": 60,
+          "f1_identification_bounds": [
+            -0.42202608699729394,
+            0.5779739130027061
+          ]
+        },
+        "all_ten_minus_reranker": {
+          "n_unresolved_differences": 60,
+          "f1_identification_bounds": [
+            -0.8695370370370371,
+            0.9971296296296296
+          ]
+        },
+        "first_five_minus_all_ten": {
+          "n_unresolved_differences": 60,
+          "f1_identification_bounds": [
+            -0.6064097894159349,
+            0.393590210584065
+          ]
+        },
+        "first_five_minus_jev_map": {
+          "n_unresolved_differences": 0,
+          "f1_identification_bounds": [
+            -0.02843587641322889,
+            -0.02843587641322889
+          ],
+          "delta": -0.02843587641322889,
+          "ci95": [
+            -0.07583938177079227,
+            0.023574512613108983
+          ],
+          "gains": 8,
+          "losses": 16
+        },
+        "first_five_minus_reranker": {
+          "n_unresolved_differences": 52,
+          "f1_identification_bounds": [
+            -0.47594682645297204,
+            0.3907198402136947
+          ]
+        },
+        "gold_repair_minus_all_ten": {
+          "n_unresolved_differences": 60,
+          "f1_identification_bounds": [
+            -0.5779739130027061,
+            0.4386927536639606
+          ]
+        },
+        "gold_repair_minus_first_five": {
+          "n_unresolved_differences": 1,
+          "f1_identification_bounds": [
+            0.02843587641322889,
+            0.04510254307989556
+          ]
+        },
+        "gold_repair_minus_jev_map": {
+          "n_unresolved_differences": 1,
+          "f1_identification_bounds": [
+            0.0,
+            0.016666666666666666
+          ]
+        },
+        "gold_repair_minus_reranker": {
+          "n_unresolved_differences": 52,
+          "f1_identification_bounds": [
+            -0.4475109500397431,
+            0.4358223832935903
+          ]
+        },
+        "gpt_five_minus_all_ten": {
+          "n_unresolved_differences": 60,
+          "f1_identification_bounds": [
+            -0.6199343551676652,
+            0.3800656448323349
+          ]
+        },
+        "gpt_five_minus_first_five": {
+          "n_unresolved_differences": 0,
+          "f1_identification_bounds": [
+            -0.01352456575173013,
+            -0.01352456575173013
+          ],
+          "delta": -0.01352456575173013,
+          "ci95": [
+            -0.06545173428147413,
+            0.040075360884098056
+          ],
+          "gains": 8,
+          "losses": 14
+        },
+        "gpt_five_minus_jev_map": {
+          "n_unresolved_differences": 0,
+          "f1_identification_bounds": [
+            -0.04196044216495901,
+            -0.04196044216495901
+          ],
+          "delta": -0.04196044216495901,
+          "ci95": [
+            -0.09936922235553705,
+            0.017745554646240478
+          ],
+          "gains": 6,
+          "losses": 15
+        },
+        "gpt_five_minus_reranker": {
+          "n_unresolved_differences": 52,
+          "f1_identification_bounds": [
+            -0.48947139220470215,
+            0.37719527446196455
+          ]
+        },
+        "jev_entropy_minus_all_ten": {
+          "n_unresolved_differences": 24,
+          "f1_identification_bounds": [
+            -0.23280260867350702,
+            0.16719739132649297
+          ]
+        },
+        "jev_entropy_minus_first_five": {
+          "n_unresolved_differences": 36,
+          "f1_identification_bounds": [
+            -0.22639281925757207,
+            0.37360718074242794
+          ]
+        },
+        "jev_entropy_minus_jev_map": {
+          "n_unresolved_differences": 36,
+          "f1_identification_bounds": [
+            -0.25482869567080096,
+            0.345171304329199
+          ]
+        },
+        "jev_entropy_minus_reranker": {
+          "n_unresolved_differences": 57,
+          "f1_identification_bounds": [
+            -0.7023396457105441,
+            0.7643270209561226
+          ]
+        },
+        "jev_map_minus_all_ten": {
+          "n_unresolved_differences": 60,
+          "f1_identification_bounds": [
+            -0.5779739130027061,
+            0.42202608699729394
+          ]
+        },
+        "jev_map_minus_first_five": {
+          "n_unresolved_differences": 0,
+          "f1_identification_bounds": [
+            0.02843587641322889,
+            0.02843587641322889
+          ],
+          "delta": 0.02843587641322889,
+          "ci95": [
+            -0.02357451261310899,
+            0.07583938177079225
+          ],
+          "gains": 16,
+          "losses": 8
+        },
+        "jev_map_minus_reranker": {
+          "n_unresolved_differences": 52,
+          "f1_identification_bounds": [
+            -0.4475109500397431,
+            0.4191557166269236
+          ]
+        },
+        "jev_marginal_minus_all_ten": {
+          "n_unresolved_differences": 60,
+          "f1_identification_bounds": [
+            -0.7499131751858706,
+            0.6500868248141294
+          ]
+        },
+        "jev_marginal_minus_first_five": {
+          "n_unresolved_differences": 24,
+          "f1_identification_bounds": [
+            -0.14350338576993574,
+            0.25649661423006426
+          ]
+        },
+        "jev_marginal_minus_jev_map": {
+          "n_unresolved_differences": 24,
+          "f1_identification_bounds": [
+            -0.17193926218316463,
+            0.22806073781683536
+          ]
+        },
+        "jev_marginal_minus_reranker": {
+          "n_unresolved_differences": 54,
+          "f1_identification_bounds": [
+            -0.602783545556241,
+            0.6305497877770923
+          ]
+        },
+        "reranker_minus_all_ten": {
+          "n_unresolved_differences": 60,
+          "f1_identification_bounds": [
+            -0.9971296296296296,
+            0.8695370370370371
+          ]
+        },
+        "reranker_minus_first_five": {
+          "n_unresolved_differences": 52,
+          "f1_identification_bounds": [
+            -0.3907198402136947,
+            0.47594682645297204
+          ]
+        },
+        "reranker_minus_jev_map": {
+          "n_unresolved_differences": 52,
+          "f1_identification_bounds": [
+            -0.4191557166269236,
+            0.4475109500397431
+          ]
+        }
+      }
+    },
+    "confirmation/musique": {
+      "n": 60,
+      "groups": 48,
+      "arms": {
+        "all_ten": {
+          "completed": 60,
+          "f1": 0.11426959593104906,
+          "exact_match": 0.03333333333333333,
+          "insufficient": 0.4,
+          "prompt_tokens": 1372.8333333333333,
+          "completion_tokens": 47.083333333333336
+        },
+        "first_five": {
+          "completed": 60,
+          "f1": 0.09403082089040343,
+          "exact_match": 0.016666666666666666,
+          "insufficient": 0.5,
+          "prompt_tokens": 735.9,
+          "completion_tokens": 37.28333333333333
+        },
+        "gold_repair": {
+          "completed": 58
+        },
+        "jev_entropy": {
+          "completed": 60,
+          "f1": 0.12946677156082256,
+          "exact_match": 0.03333333333333333,
+          "insufficient": 0.4,
+          "prompt_tokens": 941.4333333333333,
+          "completion_tokens": 42.06666666666667
+        },
+        "jev_map": {
+          "completed": 60,
+          "f1": 0.13230668315293212,
+          "exact_match": 0.03333333333333333,
+          "insufficient": 0.4,
+          "prompt_tokens": 743.8833333333333,
+          "completion_tokens": 40.35
+        },
+        "jev_marginal": {
+          "completed": 37
+        },
+        "reranker": {
+          "completed": 11
+        }
+      },
+      "paired": {
+        "all_ten_minus_first_five": {
+          "n_unresolved_differences": 0,
+          "f1_identification_bounds": [
+            0.020238775040645633,
+            0.020238775040645633
+          ],
+          "delta": 0.020238775040645633,
+          "ci95": [
+            -0.039980507854835146,
+            0.08594832472327382
+          ],
+          "gains": 17,
+          "losses": 11
+        },
+        "all_ten_minus_jev_map": {
+          "n_unresolved_differences": 0,
+          "f1_identification_bounds": [
+            -0.01803708722188305,
+            -0.01803708722188305
+          ],
+          "delta": -0.01803708722188305,
+          "ci95": [
+            -0.053123105923558823,
+            0.01541184067738749
+          ],
+          "gains": 13,
+          "losses": 13
+        },
+        "all_ten_minus_reranker": {
+          "n_unresolved_differences": 49,
+          "f1_identification_bounds": [
+            -0.7242638754285091,
+            0.0924027912381574
+          ]
+        },
+        "first_five_minus_all_ten": {
+          "n_unresolved_differences": 0,
+          "f1_identification_bounds": [
+            -0.020238775040645633,
+            -0.020238775040645633
+          ],
+          "delta": -0.020238775040645633,
+          "ci95": [
+            -0.08594832472327385,
+            0.03998050785483514
+          ],
+          "gains": 11,
+          "losses": 17
+        },
+        "first_five_minus_jev_map": {
+          "n_unresolved_differences": 0,
+          "f1_identification_bounds": [
+            -0.03827586226252869,
+            -0.03827586226252869
+          ],
+          "delta": -0.03827586226252869,
+          "ci95": [
+            -0.10167097188384566,
+            0.018276143343246915
+          ],
+          "gains": 9,
+          "losses": 16
+        },
+        "first_five_minus_reranker": {
+          "n_unresolved_differences": 49,
+          "f1_identification_bounds": [
+            -0.7445026504691549,
+            0.07216401619751177
+          ]
+        },
+        "gold_repair_minus_all_ten": {
+          "n_unresolved_differences": 2,
+          "f1_identification_bounds": [
+            0.01727951146430729,
+            0.050612844797640624
+          ]
+        },
+        "gold_repair_minus_first_five": {
+          "n_unresolved_differences": 2,
+          "f1_identification_bounds": [
+            0.03751828650495293,
+            0.07085161983828625
+          ]
+        },
+        "gold_repair_minus_jev_map": {
+          "n_unresolved_differences": 2,
+          "f1_identification_bounds": [
+            -0.0007575757575757575,
+            0.03257575757575758
+          ]
+        },
+        "gold_repair_minus_reranker": {
+          "n_unresolved_differences": 49,
+          "f1_identification_bounds": [
+            -0.706984363964202,
+            0.14301563603579806
+          ]
+        },
+        "jev_entropy_minus_all_ten": {
+          "n_unresolved_differences": 0,
+          "f1_identification_bounds": [
+            0.01519717562977347,
+            0.01519717562977347
+          ],
+          "delta": 0.01519717562977347,
+          "ci95": [
+            -0.017398500699338935,
+            0.04982447873710772
+          ],
+          "gains": 10,
+          "losses": 11
+        },
+        "jev_entropy_minus_first_five": {
+          "n_unresolved_differences": 0,
+          "f1_identification_bounds": [
+            0.03543595067041912,
+            0.03543595067041912
+          ],
+          "delta": 0.03543595067041912,
+          "ci95": [
+            -0.020858106045518767,
+            0.09797534869300395
+          ],
+          "gains": 16,
+          "losses": 9
+        },
+        "jev_entropy_minus_jev_map": {
+          "n_unresolved_differences": 0,
+          "f1_identification_bounds": [
+            -0.0028399115921095793,
+            -0.0028399115921095793
+          ],
+          "delta": -0.0028399115921095793,
+          "ci95": [
+            -0.012104691670813919,
+            0.004995239098287364
+          ],
+          "gains": 2,
+          "losses": 3
+        },
+        "jev_entropy_minus_reranker": {
+          "n_unresolved_differences": 49,
+          "f1_identification_bounds": [
+            -0.7090666997987357,
+            0.10759996686793089
+          ]
+        },
+        "jev_map_minus_all_ten": {
+          "n_unresolved_differences": 0,
+          "f1_identification_bounds": [
+            0.01803708722188305,
+            0.01803708722188305
+          ],
+          "delta": 0.01803708722188305,
+          "ci95": [
+            -0.015411840677387491,
+            0.0531231059235588
+          ],
+          "gains": 13,
+          "losses": 13
+        },
+        "jev_map_minus_first_five": {
+          "n_unresolved_differences": 0,
+          "f1_identification_bounds": [
+            0.03827586226252869,
+            0.03827586226252869
+          ],
+          "delta": 0.03827586226252869,
+          "ci95": [
+            -0.01827614334324694,
+            0.10167097188384562
+          ],
+          "gains": 16,
+          "losses": 9
+        },
+        "jev_map_minus_reranker": {
+          "n_unresolved_differences": 49,
+          "f1_identification_bounds": [
+            -0.7062267882066262,
+            0.11043987846004047
+          ]
+        },
+        "jev_marginal_minus_all_ten": {
+          "n_unresolved_differences": 23,
+          "f1_identification_bounds": [
+            -0.03429805750456603,
+            0.3490352758287673
+          ]
+        },
+        "jev_marginal_minus_first_five": {
+          "n_unresolved_differences": 23,
+          "f1_identification_bounds": [
+            -0.01405928246392039,
+            0.36927405086941295
+          ]
+        },
+        "jev_marginal_minus_jev_map": {
+          "n_unresolved_differences": 23,
+          "f1_identification_bounds": [
+            -0.052335144726449075,
+            0.3309981886068843
+          ]
+        },
+        "jev_marginal_minus_reranker": {
+          "n_unresolved_differences": 52,
+          "f1_identification_bounds": [
+            -0.7585619329330753,
+            0.44143806706692473
+          ]
+        },
+        "reranker_minus_all_ten": {
+          "n_unresolved_differences": 49,
+          "f1_identification_bounds": [
+            -0.0924027912381574,
+            0.7242638754285091
+          ]
+        },
+        "reranker_minus_first_five": {
+          "n_unresolved_differences": 49,
+          "f1_identification_bounds": [
+            -0.07216401619751177,
+            0.7445026504691549
+          ]
+        },
+        "reranker_minus_jev_map": {
+          "n_unresolved_differences": 49,
+          "f1_identification_bounds": [
+            -0.11043987846004047,
+            0.7062267882066262
+          ]
+        }
+      }
+    },
+    "confirmation/qasper": {
+      "n": 60,
+      "groups": 51,
+      "arms": {
+        "all_ten": {
+          "completed": 60,
+          "f1": 0.3276266274972921,
+          "exact_match": 0.13333333333333333,
+          "insufficient": 0.13333333333333333,
+          "prompt_tokens": 1297.4833333333333,
+          "completion_tokens": 64.71666666666667
+        },
+        "first_five": {
+          "completed": 60,
+          "f1": 0.22129351944214207,
+          "exact_match": 0.05,
+          "insufficient": 0.16666666666666666,
+          "prompt_tokens": 714.55,
+          "completion_tokens": 47.85
+        },
+        "gold_repair": {
+          "completed": 59
+        },
+        "jev_entropy": {
+          "completed": 60,
+          "f1": 0.32226877213577876,
+          "exact_match": 0.13333333333333333,
+          "insufficient": 0.11666666666666667,
+          "prompt_tokens": 1124.3,
+          "completion_tokens": 57.416666666666664
+        },
+        "jev_map": {
+          "completed": 60,
+          "f1": 0.2914307614163451,
+          "exact_match": 0.1,
+          "insufficient": 0.08333333333333333,
+          "prompt_tokens": 774.8,
+          "completion_tokens": 51.0
+        },
+        "jev_marginal": {
+          "completed": 29
+        },
+        "reranker": {
+          "completed": 4
+        }
+      },
+      "paired": {
+        "all_ten_minus_first_five": {
+          "n_unresolved_differences": 0,
+          "f1_identification_bounds": [
+            0.10633310805515005,
+            0.10633310805515005
+          ],
+          "delta": 0.10633310805515005,
+          "ci95": [
+            0.033206044998385094,
+            0.1877334446914904
+          ],
+          "gains": 22,
+          "losses": 12
+        },
+        "all_ten_minus_jev_map": {
+          "n_unresolved_differences": 0,
+          "f1_identification_bounds": [
+            0.03619586608094704,
+            0.03619586608094704
+          ],
+          "delta": 0.03619586608094704,
+          "ci95": [
+            -0.027023348727264036,
+            0.1036588659258651
+          ],
+          "gains": 16,
+          "losses": 15
+        },
+        "all_ten_minus_reranker": {
+          "n_unresolved_differences": 56,
+          "f1_identification_bounds": [
+            -0.622373372502708,
+            0.31095996083062544
+          ]
+        },
+        "first_five_minus_all_ten": {
+          "n_unresolved_differences": 0,
+          "f1_identification_bounds": [
+            -0.10633310805515005,
+            -0.10633310805515005
+          ],
+          "delta": -0.10633310805515005,
+          "ci95": [
+            -0.18773344469149045,
+            -0.033206044998385094
+          ],
+          "gains": 12,
+          "losses": 22
+        },
+        "first_five_minus_jev_map": {
+          "n_unresolved_differences": 0,
+          "f1_identification_bounds": [
+            -0.07013724197420303,
+            -0.07013724197420303
+          ],
+          "delta": -0.07013724197420303,
+          "ci95": [
+            -0.1558831724911382,
+            0.009222096220941974
+          ],
+          "gains": 14,
+          "losses": 19
+        },
+        "first_five_minus_reranker": {
+          "n_unresolved_differences": 56,
+          "f1_identification_bounds": [
+            -0.728706480557858,
+            0.2046268527754754
+          ]
+        },
+        "gold_repair_minus_all_ten": {
+          "n_unresolved_differences": 1,
+          "f1_identification_bounds": [
+            -0.043947804065443165,
+            -0.027281137398776502
+          ]
+        },
+        "gold_repair_minus_first_five": {
+          "n_unresolved_differences": 1,
+          "f1_identification_bounds": [
+            0.0623853039897069,
+            0.07905197065637357
+          ]
+        },
+        "gold_repair_minus_jev_map": {
+          "n_unresolved_differences": 1,
+          "f1_identification_bounds": [
+            -0.007751937984496123,
+            0.008914728682170544
+          ]
+        },
+        "gold_repair_minus_reranker": {
+          "n_unresolved_differences": 56,
+          "f1_identification_bounds": [
+            -0.666321176568151,
+            0.28367882343184897
+          ]
+        },
+        "jev_entropy_minus_all_ten": {
+          "n_unresolved_differences": 0,
+          "f1_identification_bounds": [
+            -0.00535785536151336,
+            -0.00535785536151336
+          ],
+          "delta": -0.00535785536151336,
+          "ci95": [
+            -0.04584236732988858,
+            0.03647853208437277
+          ],
+          "gains": 5,
+          "losses": 7
+        },
+        "jev_entropy_minus_first_five": {
+          "n_unresolved_differences": 0,
+          "f1_identification_bounds": [
+            0.10097525269363672,
+            0.10097525269363672
+          ],
+          "delta": 0.10097525269363672,
+          "ci95": [
+            0.024286394381153428,
+            0.18869896621998833
+          ],
+          "gains": 20,
+          "losses": 12
+        },
+        "jev_entropy_minus_jev_map": {
+          "n_unresolved_differences": 0,
+          "f1_identification_bounds": [
+            0.030838010719433675,
+            0.030838010719433675
+          ],
+          "delta": 0.030838010719433675,
+          "ci95": [
+            -0.013207462557976824,
+            0.08722287965531175
+          ],
+          "gains": 9,
+          "losses": 10
+        },
+        "jev_entropy_minus_reranker": {
+          "n_unresolved_differences": 56,
+          "f1_identification_bounds": [
+            -0.6277312278642213,
+            0.3056021054691121
+          ]
+        },
+        "jev_map_minus_all_ten": {
+          "n_unresolved_differences": 0,
+          "f1_identification_bounds": [
+            -0.03619586608094704,
+            -0.03619586608094704
+          ],
+          "delta": -0.03619586608094704,
+          "ci95": [
+            -0.10365886592586511,
+            0.02702334872726402
+          ],
+          "gains": 15,
+          "losses": 16
+        },
+        "jev_map_minus_first_five": {
+          "n_unresolved_differences": 0,
+          "f1_identification_bounds": [
+            0.07013724197420303,
+            0.07013724197420303
+          ],
+          "delta": 0.07013724197420303,
+          "ci95": [
+            -0.009222096220942015,
+            0.15588317249113817
+          ],
+          "gains": 19,
+          "losses": 14
+        },
+        "jev_map_minus_reranker": {
+          "n_unresolved_differences": 56,
+          "f1_identification_bounds": [
+            -0.6585692385836551,
+            0.2747640947496784
+          ]
+        },
+        "jev_marginal_minus_all_ten": {
+          "n_unresolved_differences": 31,
+          "f1_identification_bounds": [
+            -0.18863554975325297,
+            0.3280311169134137
+          ]
+        },
+        "jev_marginal_minus_first_five": {
+          "n_unresolved_differences": 31,
+          "f1_identification_bounds": [
+            -0.08230244169810287,
+            0.43436422496856386
+          ]
+        },
+        "jev_marginal_minus_jev_map": {
+          "n_unresolved_differences": 31,
+          "f1_identification_bounds": [
+            -0.15243968367230593,
+            0.36422698299436074
+          ]
+        },
+        "jev_marginal_minus_reranker": {
+          "n_unresolved_differences": 52,
+          "f1_identification_bounds": [
+            -0.7276755889226276,
+            0.5556577444107058
+          ]
+        },
+        "reranker_minus_all_ten": {
+          "n_unresolved_differences": 56,
+          "f1_identification_bounds": [
+            -0.31095996083062544,
+            0.622373372502708
+          ]
+        },
+        "reranker_minus_first_five": {
+          "n_unresolved_differences": 56,
+          "f1_identification_bounds": [
+            -0.2046268527754754,
+            0.728706480557858
+          ]
+        },
+        "reranker_minus_jev_map": {
+          "n_unresolved_differences": 56,
+          "f1_identification_bounds": [
+            -0.2747640947496784,
+            0.6585692385836551
+          ]
+        }
+      }
+    }
+  }
+}

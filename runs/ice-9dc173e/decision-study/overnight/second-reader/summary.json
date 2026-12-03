@@ -1,0 +1,527 @@
+{
+  "core_completed_prompts": 687,
+  "core_planned_prompts": 687,
+  "completed_prompts": 927,
+  "planned_prompts": 927,
+  "status": "complete",
+  "pid": 41492,
+  "started_utc": "2026-12-01T03:30:09.987283+00:00",
+  "updated_utc": "2026-12-01T07:28:12.180403+00:00",
+  "deadline_utc": "2026-12-01T16:04:00+00:00",
+  "elapsed_seconds": 14282.19312,
+  "inference_seconds": 12870.464999996824,
+  "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+  "protocol_sha256": "beb32e9b42233ae1eea4869a6b98066b0d39a3f9763c3c2de7647f13eebd5cb9",
+  "completed_question_blocks": 240,
+  "last_error": "PermissionError: [WinError 5] Access is denied: 'C:\\\\Users\\\\Shadi\\\\hyde-align\\\\runs\\\\ice-9dc173e\\\\decision-study\\\\overnight\\\\second-reader\\\\progress.json.tmp' -> 'C:\\\\Users\\\\Shadi\\\\hyde-align\\\\runs\\\\ice-9dc173e\\\\decision-study\\\\overnight\\\\second-reader\\\\progress.json'",
+  "strata": {
+    "dev/musique": {
+      "complete_core_questions": 60,
+      "arms": {
+        "first_five": {
+          "questions": 60,
+          "f1": 0.18330357265470357,
+          "exact_match": 0.13333333333333333,
+          "nonempty_reference_em": 0.13333333333333333,
+          "insufficient": 0.15,
+          "invalid_json": 0.13333333333333333,
+          "prompt_tokens": 797.3166666666667
+        },
+        "jev_map": {
+          "questions": 60,
+          "f1": 0.2793610518338286,
+          "exact_match": 0.21666666666666667,
+          "nonempty_reference_em": 0.21666666666666667,
+          "insufficient": 0.1,
+          "invalid_json": 0.08333333333333333,
+          "prompt_tokens": 806.6666666666666
+        },
+        "cross_encoder": {
+          "questions": 60,
+          "f1": 0.23581285309283204,
+          "exact_match": 0.18333333333333332,
+          "nonempty_reference_em": 0.18333333333333332,
+          "insufficient": 0.05,
+          "invalid_json": 0.03333333333333333,
+          "prompt_tokens": 765.4333333333333
+        },
+        "all_ten": {
+          "questions": 60,
+          "f1": 0.2838789428815004,
+          "exact_match": 0.23333333333333334,
+          "nonempty_reference_em": 0.23333333333333334,
+          "insufficient": 0.16666666666666666,
+          "invalid_json": 0.16666666666666666,
+          "prompt_tokens": 1438.9
+        }
+      },
+      "paired": {
+        "jev_map_minus_first_five": {
+          "questions": 60,
+          "f1": {
+            "delta": 0.09605747917912508,
+            "wins": 13,
+            "losses": 4,
+            "cluster_ci95": [
+              0.017205754661782535,
+              0.1826946725710116
+            ]
+          },
+          "exact_match": {
+            "delta": 0.08333333333333333,
+            "wins": 6,
+            "losses": 1,
+            "cluster_ci95": [
+              0.0,
+              0.1774193548387097
+            ]
+          }
+        },
+        "cross_encoder_minus_first_five": {
+          "questions": 60,
+          "f1": {
+            "delta": 0.052509280438128525,
+            "wins": 9,
+            "losses": 9,
+            "cluster_ci95": [
+              -0.052205860079795476,
+              0.15651128742277842
+            ]
+          },
+          "exact_match": {
+            "delta": 0.05,
+            "wins": 5,
+            "losses": 2,
+            "cluster_ci95": [
+              -0.05357142857142857,
+              0.15384615384615385
+            ]
+          }
+        },
+        "jev_map_minus_cross_encoder": {
+          "questions": 60,
+          "f1": {
+            "delta": 0.04354819874099656,
+            "wins": 10,
+            "losses": 6,
+            "cluster_ci95": [
+              -0.031647062427847046,
+              0.12898380946058377
+            ]
+          },
+          "exact_match": {
+            "delta": 0.03333333333333333,
+            "wins": 4,
+            "losses": 2,
+            "cluster_ci95": [
+              -0.04411764705882353,
+              0.1206896551724138
+            ]
+          }
+        },
+        "all_ten_minus_jev_map": {
+          "questions": 60,
+          "f1": {
+            "delta": 0.00451789104767182,
+            "wins": 7,
+            "losses": 7,
+            "cluster_ci95": [
+              -0.09309426795240665,
+              0.09715757192637087
+            ]
+          },
+          "exact_match": {
+            "delta": 0.016666666666666666,
+            "wins": 4,
+            "losses": 3,
+            "cluster_ci95": [
+              -0.08333333333333333,
+              0.11666666666666667
+            ]
+          }
+        }
+      }
+    },
+    "dev/qasper": {
+      "complete_core_questions": 60,
+      "arms": {
+        "first_five": {
+          "questions": 60,
+          "f1": 0.35623438786988787,
+          "exact_match": 0.2,
+          "nonempty_reference_em": 0.2,
+          "insufficient": 0.05,
+          "invalid_json": 0.0,
+          "prompt_tokens": 641.6833333333333
+        },
+        "jev_map": {
+          "questions": 60,
+          "f1": 0.4118089203337283,
+          "exact_match": 0.23333333333333334,
+          "nonempty_reference_em": 0.23333333333333334,
+          "insufficient": 0.016666666666666666,
+          "invalid_json": 0.0,
+          "prompt_tokens": 716.4166666666666
+        },
+        "cross_encoder": {
+          "questions": 60,
+          "f1": 0.3761037415063494,
+          "exact_match": 0.23333333333333334,
+          "nonempty_reference_em": 0.23333333333333334,
+          "insufficient": 0.05,
+          "invalid_json": 0.016666666666666666,
+          "prompt_tokens": 703.0
+        },
+        "all_ten": {
+          "questions": 60,
+          "f1": 0.36308521927400467,
+          "exact_match": 0.23333333333333334,
+          "nonempty_reference_em": 0.23333333333333334,
+          "insufficient": 0.016666666666666666,
+          "invalid_json": 0.0,
+          "prompt_tokens": 1241.6833333333334
+        }
+      },
+      "paired": {
+        "jev_map_minus_first_five": {
+          "questions": 60,
+          "f1": {
+            "delta": 0.0555745324638404,
+            "wins": 19,
+            "losses": 8,
+            "cluster_ci95": [
+              -0.0036378053224182133,
+              0.122498046364682
+            ]
+          },
+          "exact_match": {
+            "delta": 0.03333333333333333,
+            "wins": 3,
+            "losses": 1,
+            "cluster_ci95": [
+              -0.03225806451612903,
+              0.10344827586206896
+            ]
+          }
+        },
+        "cross_encoder_minus_first_five": {
+          "questions": 60,
+          "f1": {
+            "delta": 0.019869353636461588,
+            "wins": 12,
+            "losses": 9,
+            "cluster_ci95": [
+              -0.0389777032397487,
+              0.08348259647025841
+            ]
+          },
+          "exact_match": {
+            "delta": 0.03333333333333333,
+            "wins": 2,
+            "losses": 0,
+            "cluster_ci95": [
+              0.0,
+              0.08620689655172414
+            ]
+          }
+        },
+        "jev_map_minus_cross_encoder": {
+          "questions": 60,
+          "f1": {
+            "delta": 0.035705178827378815,
+            "wins": 15,
+            "losses": 11,
+            "cluster_ci95": [
+              -0.02107181132217022,
+              0.09884769190222475
+            ]
+          },
+          "exact_match": {
+            "delta": 0.0,
+            "wins": 1,
+            "losses": 1,
+            "cluster_ci95": [
+              -0.05,
+              0.05
+            ]
+          }
+        },
+        "all_ten_minus_jev_map": {
+          "questions": 60,
+          "f1": {
+            "delta": -0.04872370105972367,
+            "wins": 8,
+            "losses": 18,
+            "cluster_ci95": [
+              -0.10965945062607088,
+              0.006080632063851792
+            ]
+          },
+          "exact_match": {
+            "delta": 0.0,
+            "wins": 1,
+            "losses": 1,
+            "cluster_ci95": [
+              -0.05,
+              0.05
+            ]
+          }
+        }
+      }
+    },
+    "confirmation/musique": {
+      "complete_core_questions": 60,
+      "arms": {
+        "first_five": {
+          "questions": 60,
+          "f1": 0.2173672581931617,
+          "exact_match": 0.15,
+          "nonempty_reference_em": 0.15,
+          "insufficient": 0.11666666666666667,
+          "invalid_json": 0.1,
+          "prompt_tokens": 763.35
+        },
+        "jev_map": {
+          "questions": 60,
+          "f1": 0.27391997149737085,
+          "exact_match": 0.2,
+          "nonempty_reference_em": 0.2,
+          "insufficient": 0.1,
+          "invalid_json": 0.08333333333333333,
+          "prompt_tokens": 770.9166666666666
+        },
+        "cross_encoder": {
+          "questions": 60,
+          "f1": 0.20479935433178145,
+          "exact_match": 0.13333333333333333,
+          "nonempty_reference_em": 0.13333333333333333,
+          "insufficient": 0.11666666666666667,
+          "invalid_json": 0.11666666666666667,
+          "prompt_tokens": 760.85
+        },
+        "all_ten": {
+          "questions": 60,
+          "f1": 0.28526692190494257,
+          "exact_match": 0.21666666666666667,
+          "nonempty_reference_em": 0.21666666666666667,
+          "insufficient": 0.1,
+          "invalid_json": 0.1,
+          "prompt_tokens": 1407.1
+        }
+      },
+      "paired": {
+        "jev_map_minus_first_five": {
+          "questions": 60,
+          "f1": {
+            "delta": 0.056552713304209204,
+            "wins": 16,
+            "losses": 9,
+            "cluster_ci95": [
+              -0.04553965734477792,
+              0.1646747397807598
+            ]
+          },
+          "exact_match": {
+            "delta": 0.05,
+            "wins": 7,
+            "losses": 4,
+            "cluster_ci95": [
+              -0.05263157894736842,
+              0.16363636363636364
+            ]
+          }
+        },
+        "cross_encoder_minus_first_five": {
+          "questions": 60,
+          "f1": {
+            "delta": -0.012567903861380219,
+            "wins": 8,
+            "losses": 7,
+            "cluster_ci95": [
+              -0.09165714095975676,
+              0.06100268040373987
+            ]
+          },
+          "exact_match": {
+            "delta": -0.016666666666666666,
+            "wins": 2,
+            "losses": 3,
+            "cluster_ci95": [
+              -0.09259259259259259,
+              0.05263157894736842
+            ]
+          }
+        },
+        "jev_map_minus_cross_encoder": {
+          "questions": 60,
+          "f1": {
+            "delta": 0.06912061716558941,
+            "wins": 15,
+            "losses": 9,
+            "cluster_ci95": [
+              -0.02429122327736024,
+              0.17196026494438546
+            ]
+          },
+          "exact_match": {
+            "delta": 0.06666666666666667,
+            "wins": 7,
+            "losses": 3,
+            "cluster_ci95": [
+              -0.03278688524590164,
+              0.17543859649122806
+            ]
+          }
+        },
+        "all_ten_minus_jev_map": {
+          "questions": 60,
+          "f1": {
+            "delta": 0.011346950407571742,
+            "wins": 13,
+            "losses": 14,
+            "cluster_ci95": [
+              -0.08094193007402174,
+              0.10144601062574908
+            ]
+          },
+          "exact_match": {
+            "delta": 0.016666666666666666,
+            "wins": 6,
+            "losses": 5,
+            "cluster_ci95": [
+              -0.07142857142857142,
+              0.1016949152542373
+            ]
+          }
+        }
+      }
+    },
+    "confirmation/qasper": {
+      "complete_core_questions": 60,
+      "arms": {
+        "first_five": {
+          "questions": 60,
+          "f1": 0.2240650217462213,
+          "exact_match": 0.06666666666666667,
+          "nonempty_reference_em": 0.06666666666666667,
+          "insufficient": 0.05,
+          "invalid_json": 0.0,
+          "prompt_tokens": 729.8166666666667
+        },
+        "jev_map": {
+          "questions": 60,
+          "f1": 0.3135908787074429,
+          "exact_match": 0.11666666666666667,
+          "nonempty_reference_em": 0.11666666666666667,
+          "insufficient": 0.03333333333333333,
+          "invalid_json": 0.03333333333333333,
+          "prompt_tokens": 791.0833333333334
+        },
+        "cross_encoder": {
+          "questions": 60,
+          "f1": 0.3113329692770733,
+          "exact_match": 0.11666666666666667,
+          "nonempty_reference_em": 0.11666666666666667,
+          "insufficient": 0.05,
+          "invalid_json": 0.05,
+          "prompt_tokens": 796.85
+        },
+        "all_ten": {
+          "questions": 60,
+          "f1": 0.31931746238967834,
+          "exact_match": 0.11666666666666667,
+          "nonempty_reference_em": 0.11666666666666667,
+          "insufficient": 0.03333333333333333,
+          "invalid_json": 0.03333333333333333,
+          "prompt_tokens": 1309.5333333333333
+        }
+      },
+      "paired": {
+        "jev_map_minus_first_five": {
+          "questions": 60,
+          "f1": {
+            "delta": 0.08952585696122146,
+            "wins": 19,
+            "losses": 12,
+            "cluster_ci95": [
+              0.028585101826309006,
+              0.16016940282064124
+            ]
+          },
+          "exact_match": {
+            "delta": 0.05,
+            "wins": 3,
+            "losses": 0,
+            "cluster_ci95": [
+              0.0,
+              0.11475409836065574
+            ]
+          }
+        },
+        "cross_encoder_minus_first_five": {
+          "questions": 60,
+          "f1": {
+            "delta": 0.08726794753085204,
+            "wins": 20,
+            "losses": 11,
+            "cluster_ci95": [
+              0.03263958097338415,
+              0.15278234434678387
+            ]
+          },
+          "exact_match": {
+            "delta": 0.05,
+            "wins": 3,
+            "losses": 0,
+            "cluster_ci95": [
+              0.0,
+              0.11475409836065574
+            ]
+          }
+        },
+        "jev_map_minus_cross_encoder": {
+          "questions": 60,
+          "f1": {
+            "delta": 0.002257909430369438,
+            "wins": 12,
+            "losses": 16,
+            "cluster_ci95": [
+              -0.02273769128308528,
+              0.02899124967718833
+            ]
+          },
+          "exact_match": {
+            "delta": 0.0,
+            "wins": 0,
+            "losses": 0,
+            "cluster_ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "all_ten_minus_jev_map": {
+          "questions": 60,
+          "f1": {
+            "delta": 0.005726583682235553,
+            "wins": 14,
+            "losses": 7,
+            "cluster_ci95": [
+              -0.024665512585419755,
+              0.02865803588996341
+            ]
+          },
+          "exact_match": {
+            "delta": 0.0,
+            "wins": 0,
+            "losses": 0,
+            "cluster_ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    }
+  }
+}

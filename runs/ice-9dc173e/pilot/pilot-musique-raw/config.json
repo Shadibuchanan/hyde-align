@@ -1,0 +1,124 @@
+{
+  "seed": 42,
+  "strata": {
+    "2": 34,
+    "3": 33,
+    "4": 33
+  },
+  "methods": {
+    "bm25": {
+      "algorithm": "BM25Okapi",
+      "k1": 1.5,
+      "b": 0.75,
+      "epsilon": 0.25,
+      "idf": "ln(N-df+0.5)-ln(df+0.5); negative IDFs replaced with epsilon * mean raw IDF",
+      "tokenizer": "Python Unicode regex [^\\W_]+ after str.lower; punctuation and underscores separate tokens",
+      "stemming": false,
+      "stopword_removal": false,
+      "include_titles": false,
+      "statistics_scope": "one question's supplied candidate paragraphs",
+      "device": "cpu",
+      "zero_token_corpus": "all candidates receive zero scores"
+    },
+    "dense": {
+      "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+      "model_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "tokenizer_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "content_window_tokens": 220,
+      "window_overlap": 0,
+      "pooling": "normalize(mean(normalize(window vectors)))",
+      "scoring": "exact cosine with float32 vectors",
+      "max_seq_length": 256,
+      "encoder": {
+        "implementation": "SentenceTransformer forward on exact token IDs",
+        "requested_device": "cpu",
+        "batch_size": 32,
+        "dtype": "float32",
+        "attention": "eager",
+        "allow_tf32": false,
+        "matmul_precision": "highest",
+        "packages": {
+          "torch": "2.6.0+cpu",
+          "sentence-transformers": "4.1.0",
+          "transformers": "4.51.3",
+          "tokenizers": "0.21.4",
+          "huggingface-hub": "0.30.2",
+          "numpy": "1.26.4"
+        }
+      },
+      "cache_schema": 1
+    },
+    "hyde": {
+      "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+      "model_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "tokenizer_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "content_window_tokens": 220,
+      "window_overlap": 0,
+      "pooling": "normalize(mean(normalize(window vectors)))",
+      "scoring": "exact cosine with float32 vectors",
+      "max_seq_length": 256,
+      "encoder": {
+        "implementation": "SentenceTransformer forward on exact token IDs",
+        "requested_device": "cpu",
+        "batch_size": 32,
+        "dtype": "float32",
+        "attention": "eager",
+        "allow_tf32": false,
+        "matmul_precision": "highest",
+        "packages": {
+          "torch": "2.6.0+cpu",
+          "sentence-transformers": "4.1.0",
+          "transformers": "4.51.3",
+          "tokenizers": "0.21.4",
+          "huggingface-hub": "0.30.2",
+          "numpy": "1.26.4"
+        }
+      },
+      "cache_schema": 1,
+      "hyde": {
+        "cache_sha256": "a37b6b9baef507aaef7366803af2ddd5d872fa386a9a066e658c1aefc31d1bff",
+        "generation": {
+          "benchmark": "musique",
+          "model": "google/gemma-3-4b-it",
+          "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+          "engine": "transformers-cpu",
+          "transformers": "4.55.4",
+          "torch": "2.7.1+cu126",
+          "dtype": "bfloat16",
+          "temperature": 0.7,
+          "top_p": 1,
+          "top_k": 0,
+          "seeds": [
+            42,
+            43,
+            44
+          ],
+          "max_tokens": 256,
+          "template": "Please write a passage to answer the question.\nQuestion: {}\nPassage:",
+          "subset": "frozen-prefix-3",
+          "selected_ids": [
+            "2hop__637770_62016",
+            "2hop__131336_48271",
+            "2hop__106267_3836"
+          ]
+        },
+        "query_vector": "average the passage vectors and normalize them, without including the question"
+      }
+    }
+  },
+  "subset_name": "frozen-prefix-3-smoke",
+  "tie_break": "score descending then original numeric paragraph idx ascending",
+  "retrieval_scope": "question-local supplied paragraphs",
+  "include_titles": false,
+  "metrics": {
+    "recall@k": "count of gold supports in first k unique candidates / count of gold supports",
+    "complete_support@k": "1 if first k candidates contain all gold supports, else 0",
+    "ndcg@k": "sum of 1/log2(rank+1) over gold supports in first k / same sum for the first min(k, gold count) ranks",
+    "cutoffs": [
+      5,
+      10
+    ],
+    "aggregation": "question macro-average",
+    "failure_scores": 0.0
+  }
+}

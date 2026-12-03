@@ -1,0 +1,38 @@
+{
+  "status": "complete",
+  "evaluation_ids": [
+    "b13902af1bcf0e199a3ea42bbc8fcd8e696a381a",
+    "1eeabfde99594b8d9c6a007f50b97f7f527b0a17",
+    "07c79edd4c29635dbc1c2c32b8df68193b7701c6"
+  ],
+  "manifest_sha256": "abe4cde907411f2bef7a46047e98fa3d5b777f242de625a970c1babbce68b290",
+  "scores_are_diagnostic": false,
+  "subset_name": "frozen-prefix-3-smoke",
+  "methods": {
+    "hyde": {
+      "count": 3,
+      "recall@5": 0.6666666666666666,
+      "complete_support@5": 0.6666666666666666,
+      "ndcg@5": 0.6666666666666666,
+      "recall@10": 0.6666666666666666,
+      "complete_support@10": 0.6666666666666666,
+      "ndcg@10": 0.6666666666666666
+    }
+  },
+  "per_answer_type": {
+    "hyde": {
+      "extractive": {
+        "count": 3,
+        "recall@5": 0.6666666666666666,
+        "complete_support@5": 0.6666666666666666,
+        "ndcg@5": 0.6666666666666666,
+        "recall@10": 0.6666666666666666,
+        "complete_support@10": 0.6666666666666666,
+        "ndcg@10": 0.6666666666666666
+      }
+    }
+  },
+  "candidate_recall": 1.0,
+  "candidate_recall_interpretation": "the retrieval pool has all paragraphs and captions from the paper",
+  "config_sha256": "814225c7c8ff7e7c4fd3a3ed6302e45206e3a0e67a55162f2a6ea8df1da044d4"
+}

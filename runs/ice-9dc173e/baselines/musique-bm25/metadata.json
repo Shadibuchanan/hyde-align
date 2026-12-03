@@ -1,0 +1,82 @@
+{
+  "status": "complete",
+  "started_at_utc": "2026-11-29T20:00:51.092461+00:00",
+  "source": {
+    "release": "MuSiQue-Ans v1.0",
+    "split": "train",
+    "filename": "musique_ans_v1.0_train.jsonl",
+    "sha256": "83a75b1e11e4e9bb8f8308e72ac40ca617ae4431b3a0d955b61cab259248490a",
+    "provenance": {
+      "dataset": "MuSiQue-Ans",
+      "release": "v1.0",
+      "split": "train",
+      "official_source": "https://drive.google.com/file/d/1tGdADlNjWFaHLeZZGShh2IRcpO6Lv24h/view",
+      "official_download_status": "Google Drive download quota exceeded",
+      "download_url": "https://huggingface.co/datasets/dgslibisey/MuSiQue/resolve/763b65f844118a148e92bb88e7de5cb191b4c5dc/musique_ans_v1.0_train.jsonl",
+      "source_kind": "unofficial_original_format_mirror",
+      "mirror_revision": "763b65f844118a148e92bb88e7de5cb191b4c5dc",
+      "bytes": 241046755,
+      "sha256": "83a75b1e11e4e9bb8f8308e72ac40ca617ae4431b3a0d955b61cab259248490a",
+      "git_blob_sha1": "fc4d1ad626d73d9dcaef00394a3a6d8e837f6448",
+      "verified_against": [
+        "Matching SHA-256 and byte count in bdsaglam/musique LFS metadata",
+        "Matching Git blob SHA-1 and byte count in voidful/MuSiQue",
+        "All 19938 native JSONL records parsed; original-format paragraphs and support labels present"
+      ],
+      "limitation": "Agreement among mirrors does not prove byte equality with the currently quota-blocked author archive.",
+      "record_count": 19938,
+      "candidate_counts": {
+        "20": 19917,
+        "19": 10,
+        "18": 8,
+        "17": 2,
+        "16": 1
+      },
+      "inspection_date": "2026-11-02"
+    }
+  },
+  "manifest_sha256": "eca5d3cdeb595cdade850d78d48c3ec2ab17ddabe90658a96b9b6417b635d8a5",
+  "config_sha256": "fa70c4055e0eb87720786ec012bb15a6bd08e5f1b0b7a1e7a7872473c1741fed",
+  "methods": {
+    "bm25": {
+      "algorithm": "BM25Okapi",
+      "k1": 1.5,
+      "b": 0.75,
+      "epsilon": 0.25,
+      "idf": "ln(N-df+0.5)-ln(df+0.5); negative IDFs replaced with epsilon * mean raw IDF",
+      "tokenizer": "Python Unicode regex [^\\W_]+ after str.lower; punctuation and underscores separate tokens",
+      "stemming": false,
+      "stopword_removal": false,
+      "include_titles": false,
+      "statistics_scope": "one question's supplied candidate paragraphs",
+      "device": "cpu",
+      "zero_token_corpus": "all candidates receive zero scores"
+    }
+  },
+  "environment": {
+    "python": "3.11.9 (main, Oct  2 2024, 14:57:28) [GCC 12.3.0]",
+    "platform": "Linux-5.14.0-687.64.1.el9_8.x86_64-x86_64-with-glibc2.34",
+    "packages": {
+      "pytest": "8.3.5",
+      "hyde-align": "0.1.0",
+      "iniconfig": "2.3.1",
+      "numpy": "1.26.4",
+      "packaging": "26.4",
+      "rank-bm25": "0.2.2",
+      "pluggy": "1.7.0"
+    }
+  },
+  "code": {
+    "commit": "unavailable",
+    "working_tree_status": "unavailable"
+  },
+  "timings_seconds": {
+    "preparation": 2.969910976011306,
+    "retrieval_including_index_or_embedding": {
+      "bm25": 0.19146099220961332
+    },
+    "evaluation": 0.03691638773307204,
+    "total": 3.3009349862113595
+  },
+  "timing_note": "Method calls include method preprocessing; dense method metadata may separate model loading and embedding. Total excludes final metadata/reproduction file writes."
+}

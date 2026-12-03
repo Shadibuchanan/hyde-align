@@ -1,0 +1,63 @@
+{
+  "questions": 100,
+  "raw_run": "runs/full-qasper-raw-7419487",
+  "filtered_run": "runs/full-qasper-filtered-7419487",
+  "decisions": {
+    "dropped": 3,
+    "kept": 293,
+    "kept_uncertain": 4
+  },
+  "fallback": 0,
+  "input_tokens": 195646,
+  "output_tokens": 6698,
+  "metrics": {
+    "recall@5": {
+      "raw": 0.4365,
+      "filtered": 0.4415,
+      "delta": 0.0050000000000000044,
+      "improved": 1,
+      "worsened": 0,
+      "tied": 99
+    },
+    "complete_support@5": {
+      "raw": 0.38,
+      "filtered": 0.38,
+      "delta": 0.0,
+      "improved": 0,
+      "worsened": 0,
+      "tied": 100
+    },
+    "ndcg@5": {
+      "raw": 0.3132818888167571,
+      "filtered": 0.3164566580529682,
+      "delta": 0.0031747692362110724,
+      "improved": 2,
+      "worsened": 0,
+      "tied": 98
+    },
+    "recall@10": {
+      "raw": 0.6243333333333334,
+      "filtered": 0.6243333333333334,
+      "delta": 0.0,
+      "improved": 0,
+      "worsened": 0,
+      "tied": 100
+    },
+    "complete_support@10": {
+      "raw": 0.56,
+      "filtered": 0.56,
+      "delta": 0.0,
+      "improved": 0,
+      "worsened": 0,
+      "tied": 100
+    },
+    "ndcg@10": {
+      "raw": 0.38004269483066266,
+      "filtered": 0.3811736400909889,
+      "delta": 0.0011309452603262549,
+      "improved": 2,
+      "worsened": 0,
+      "tied": 98
+    }
+  }
+}

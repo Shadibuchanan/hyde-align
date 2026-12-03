@@ -1,0 +1,168 @@
+{
+  "cohort": "fresh",
+  "weights_sha256": "a5f7c466ff87d334f21e09b5bfecedc7037432dce9e75d1458c77c79956c49f5",
+  "selection_sha256": "7a5cfee6bddea5c6d01ecfc9d5b20ffccf0b42f27a65c19938cd87fb05c1a775",
+  "excluded": [
+    {
+      "dataset": "qasper",
+      "qid": "f20a389ace2267aa61eddcc235535452ccdae0e6",
+      "candidate_count": 7,
+      "reason": "Fixed five-of-ten model requires ten candidates"
+    }
+  ],
+  "cross_encoder_sha256": "01a0a634feced959986de8eb22ec6524c9308181fe48405ebae104a11ce6ce25",
+  "datasets": {
+    "musique": {
+      "n": 47,
+      "groups": 31,
+      "arms": {
+        "additive": {
+          "complete": 13,
+          "recall": 0.6294326241134751
+        },
+        "first_five": {
+          "complete": 11,
+          "recall": 0.5673758865248226
+        },
+        "full": {
+          "complete": 16,
+          "recall": 0.6702127659574468
+        },
+        "reranker": {
+          "complete": 15,
+          "recall": 0.6507092198581561
+        },
+        "shuffled": {
+          "complete": 11,
+          "recall": 0.5726950354609929
+        }
+      },
+      "paired": {
+        "full_minus_reranker": {
+          "wins": 3,
+          "losses": 2,
+          "complete_ci_pp": [
+            -7.6923076923076925,
+            10.909090909090908
+          ],
+          "recall_ci_pp": [
+            -7.222222222222221,
+            9.5679012345679
+          ]
+        },
+        "full_minus_additive": {
+          "wins": 5,
+          "losses": 2,
+          "complete_ci_pp": [
+            -2.5,
+            15.0
+          ],
+          "recall_ci_pp": [
+            -2.7027027027027017,
+            9.404857910906289
+          ]
+        },
+        "full_minus_shuffled": {
+          "wins": 8,
+          "losses": 3,
+          "complete_ci_pp": [
+            0.0,
+            24.489795918367346
+          ],
+          "recall_ci_pp": [
+            3.985507246376811,
+            16.441589615931708
+          ]
+        },
+        "full_minus_first_five": {
+          "wins": 8,
+          "losses": 3,
+          "complete_ci_pp": [
+            0.0,
+            25.0
+          ],
+          "recall_ci_pp": [
+            4.432352728325373,
+            16.875
+          ]
+        }
+      }
+    },
+    "qasper": {
+      "n": 59,
+      "groups": 59,
+      "arms": {
+        "additive": {
+          "complete": 29,
+          "recall": 0.5415731161493874
+        },
+        "first_five": {
+          "complete": 25,
+          "recall": 0.45924866094357614
+        },
+        "full": {
+          "complete": 29,
+          "recall": 0.5411695648983784
+        },
+        "reranker": {
+          "complete": 29,
+          "recall": 0.5496441411695648
+        },
+        "shuffled": {
+          "complete": 26,
+          "recall": 0.4818475310000734
+        }
+      },
+      "paired": {
+        "full_minus_reranker": {
+          "wins": 2,
+          "losses": 2,
+          "complete_ci_pp": [
+            -6.779661016949152,
+            6.779661016949152
+          ],
+          "recall_ci_pp": [
+            -7.627118644067797,
+            5.932203389830509
+          ]
+        },
+        "full_minus_additive": {
+          "wins": 2,
+          "losses": 2,
+          "complete_ci_pp": [
+            -6.779661016949152,
+            6.779661016949152
+          ],
+          "recall_ci_pp": [
+            -6.820016142050041,
+            6.779661016949152
+          ]
+        },
+        "full_minus_shuffled": {
+          "wins": 4,
+          "losses": 1,
+          "complete_ci_pp": [
+            -1.694915254237288,
+            11.864406779661017
+          ],
+          "recall_ci_pp": [
+            -1.1299435028248588,
+            13.27683615819209
+          ]
+        },
+        "full_minus_first_five": {
+          "wins": 5,
+          "losses": 1,
+          "complete_ci_pp": [
+            0.0,
+            15.254237288135593
+          ],
+          "recall_ci_pp": [
+            0.0,
+            16.666666666666668
+          ]
+        }
+      }
+    }
+  }
+}

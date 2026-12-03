@@ -1,0 +1,17 @@
+{
+  "schema": "fresh-open-released-partial-v1",
+  "stage": "fresh_open",
+  "status": "released-partial",
+  "released_utc": "2026-12-01T11:49:27.665420+00:00",
+  "reason": "fresh_prefix_finished",
+  "frozen_sha256": "b4cd3abf2d04298a1dc7a0c9e99eeb7214cac996604ace49662c7f0a886d6d1d",
+  "eligible_questions": 106,
+  "selector_target": 106,
+  "selector_receipts": 64,
+  "selector_keyset_sha256": "da2d066705e1eaf8fad7943b27aa72e5dbf9b61abb8e3eceb533b8999381284a",
+  "reader_receipts": 185,
+  "reader_keyset_sha256": "2138f9ccf754cffd29ac688eee13c6069c7952ba3ea034533819a86afd467703",
+  "reader_complete_blocks": 64,
+  "reader_planned_questions": 64,
+  "no_live_server": true
+}

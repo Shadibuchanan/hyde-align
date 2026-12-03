@@ -1,0 +1,9 @@
+{"utc": "2026-12-01T03:48:11.909931+00:00", "kind": "watchdog_online", "pid": 34420}
+{"utc": "2026-12-01T05:37:28.558287+00:00", "kind": "reader_core_complete", "receipts": 687}
+{"utc": "2026-12-01T06:00:01.460716+00:00", "kind": "supplement_complete", "receipts": 117}
+{"utc": "2026-12-01T07:28:45.307411+00:00", "kind": "reader_all_ten_complete", "receipts": 927}
+{"utc": "2026-12-01T07:28:45.315261+00:00", "kind": "selector_started"}
+{"utc": "2026-12-01T09:02:56.716721+00:00", "kind": "watchdog_check_failed", "error": "psutil.AccessDenied(pid=56040, msg=\"<function Process.cmdline at 0x000001B9258AE480> retried 33 times, converted to AccessDenied as it's still returning OSError(22, 'Only part of a ReadProcessMemory or WriteProcessMemory request was completed')\")"}
+{"utc": "2026-12-01T09:03:42.461140+00:00", "kind": "worker_resumed", "job": "local-selector", "pid": 66120, "predecessor": 56560, "receipts": 158}
+{"utc": "2026-12-01T10:24:03.701006+00:00", "kind": "selector_complete", "receipts": 240}
+{"utc": "2026-12-01T10:24:03.712535+00:00", "kind": "local_work_complete", "jobs": {"second-reader": {"phase": "complete", "worker": null, "receipts": 927, "associated_servers": [], "progress_idle_s": 4650.5}, "local-selector": {"phase": "complete", "worker": null, "receipts": 240, "associated_servers": [], "progress_idle_s": 0.0}}, "supplemental": 117}

@@ -1,0 +1,290 @@
+{
+  "scorer_sha256": "b01f2e723726dc7c41b24befc8e8d1d4268ffde61e1f5a808e9f5547bdd50504",
+  "actual_new_model_calls": 0,
+  "datasets": {
+    "musique": {
+      "questions": 100,
+      "sha256": {
+        "bm25": "c7dd24a91284e8f61a3c183fba89b82a3bce0fb5925562c780e1486a2420304b",
+        "dense": "ecc064e0de11efdd826ddab819a0895ed852ba35085f51c0b6cd1f49c959d741",
+        "hyde": "7e9f4a896cd84ba279f0e7b2dd62950f1989386983ee772b743523e5a7494660"
+      },
+      "methods": {
+        "bm25": {
+          "f1": 0.06879538893017627,
+          "exact_match": 0.03,
+          "abstentions": 48,
+          "invalid_json_selected": 7,
+          "answer_calls": 100,
+          "uncached_hyde_passage_calls": 0,
+          "uncached_total_generative_calls": 100
+        },
+        "dense": {
+          "f1": 0.12708433790813034,
+          "exact_match": 0.09,
+          "abstentions": 42,
+          "invalid_json_selected": 6,
+          "answer_calls": 100,
+          "uncached_hyde_passage_calls": 0,
+          "uncached_total_generative_calls": 100
+        },
+        "hyde": {
+          "f1": 0.1294191533884406,
+          "exact_match": 0.06,
+          "abstentions": 43,
+          "invalid_json_selected": 5,
+          "answer_calls": 100,
+          "uncached_hyde_passage_calls": 300,
+          "uncached_total_generative_calls": 400
+        },
+        "fallback": {
+          "f1": 0.16189280138560172,
+          "exact_match": 0.09,
+          "abstentions": 27,
+          "invalid_json_selected": 2,
+          "answer_calls": 142,
+          "uncached_hyde_passage_calls": 126,
+          "uncached_total_generative_calls": 268
+        }
+      },
+      "nonempty_normalized_references_sensitivity": {
+        "questions_with_excluded_aliases": [
+          "2hop__107159_80243"
+        ],
+        "excluded_alias_count": 1,
+        "methods": {
+          "bm25": {
+            "f1": 0.06879538893017627,
+            "exact_match": 0.03
+          },
+          "dense": {
+            "f1": 0.12708433790813034,
+            "exact_match": 0.08
+          },
+          "hyde": {
+            "f1": 0.1294191533884406,
+            "exact_match": 0.06
+          },
+          "fallback": {
+            "f1": 0.16189280138560172,
+            "exact_match": 0.09
+          }
+        }
+      },
+      "routing": {
+        "triggered": 42,
+        "triggered_by_invalid_json": 6,
+        "returned_hyde_answer": 15,
+        "returned_hyde_answer_with_zero_f1": 5,
+        "both_abstained": 27,
+        "invalid_json": {
+          "attempts": 6,
+          "answered": 4,
+          "positive_f1": 4,
+          "dataset_f1_point_gain": 2.195432018961431
+        },
+        "valid_insufficient": {
+          "attempts": 36,
+          "answered": 11,
+          "positive_f1": 6,
+          "dataset_f1_point_gain": 1.285414328785707
+        }
+      },
+      "fallback_paired_with": {
+        "bm25": {
+          "f1": {
+            "mean_delta": 0.09309741245542547,
+            "gain": 32,
+            "loss": 10,
+            "tie": 58
+          },
+          "exact_match": {
+            "mean_delta": 0.06,
+            "gain": 7,
+            "loss": 1,
+            "tie": 92
+          }
+        },
+        "dense": {
+          "f1": {
+            "mean_delta": 0.03480846347747138,
+            "gain": 10,
+            "loss": 0,
+            "tie": 90
+          },
+          "exact_match": {
+            "mean_delta": 0.0,
+            "gain": 1,
+            "loss": 1,
+            "tie": 98
+          }
+        },
+        "hyde": {
+          "f1": {
+            "mean_delta": 0.03247364799716114,
+            "gain": 16,
+            "loss": 10,
+            "tie": 74
+          },
+          "exact_match": {
+            "mean_delta": 0.03,
+            "gain": 3,
+            "loss": 0,
+            "tie": 97
+          }
+        }
+      },
+      "unattainable_gold_reference_oracles": {
+        "dense+hyde": {
+          "f1": 0.1769579987323049,
+          "exact_match": 0.1
+        },
+        "bm25+dense+hyde": {
+          "f1": 0.19606816920431747,
+          "exact_match": 0.11
+        }
+      }
+    },
+    "qasper": {
+      "questions": 100,
+      "sha256": {
+        "bm25": "be07e632aeac5cc689cb3230ed9becc8ca3895d223cb174e3303bde45a8d654e",
+        "dense": "16c9ef67067a73e41f71f47890140434ecd6912e9fddd555c51d0f2a548631ca",
+        "hyde": "95fb447ea3526c567daffddcbc7228f6b8646cf86e96049357fbc7c0a59864ab"
+      },
+      "methods": {
+        "bm25": {
+          "f1": 0.32441153591681693,
+          "exact_match": 0.18,
+          "abstentions": 6,
+          "invalid_json_selected": 2,
+          "answer_calls": 100,
+          "uncached_hyde_passage_calls": 0,
+          "uncached_total_generative_calls": 100
+        },
+        "dense": {
+          "f1": 0.3322408128687244,
+          "exact_match": 0.19,
+          "abstentions": 12,
+          "invalid_json_selected": 9,
+          "answer_calls": 100,
+          "uncached_hyde_passage_calls": 0,
+          "uncached_total_generative_calls": 100
+        },
+        "hyde": {
+          "f1": 0.3540584862090397,
+          "exact_match": 0.17,
+          "abstentions": 11,
+          "invalid_json_selected": 3,
+          "answer_calls": 100,
+          "uncached_hyde_passage_calls": 300,
+          "uncached_total_generative_calls": 400
+        },
+        "fallback": {
+          "f1": 0.3886899031980797,
+          "exact_match": 0.21,
+          "abstentions": 1,
+          "invalid_json_selected": 0,
+          "answer_calls": 112,
+          "uncached_hyde_passage_calls": 36,
+          "uncached_total_generative_calls": 148
+        }
+      },
+      "nonempty_normalized_references_sensitivity": {
+        "questions_with_excluded_aliases": [],
+        "excluded_alias_count": 0,
+        "methods": {
+          "bm25": {
+            "f1": 0.32441153591681693,
+            "exact_match": 0.18
+          },
+          "dense": {
+            "f1": 0.3322408128687244,
+            "exact_match": 0.19
+          },
+          "hyde": {
+            "f1": 0.3540584862090397,
+            "exact_match": 0.17
+          },
+          "fallback": {
+            "f1": 0.3886899031980797,
+            "exact_match": 0.21
+          }
+        }
+      },
+      "routing": {
+        "triggered": 12,
+        "triggered_by_invalid_json": 9,
+        "returned_hyde_answer": 11,
+        "returned_hyde_answer_with_zero_f1": 1,
+        "both_abstained": 1,
+        "invalid_json": {
+          "attempts": 9,
+          "answered": 9,
+          "positive_f1": 8,
+          "dataset_f1_point_gain": 4.311575699602195
+        },
+        "valid_insufficient": {
+          "attempts": 3,
+          "answered": 2,
+          "positive_f1": 2,
+          "dataset_f1_point_gain": 1.3333333333333335
+        }
+      },
+      "fallback_paired_with": {
+        "bm25": {
+          "f1": {
+            "mean_delta": 0.06427836728126281,
+            "gain": 27,
+            "loss": 27,
+            "tie": 46
+          },
+          "exact_match": {
+            "mean_delta": 0.03,
+            "gain": 3,
+            "loss": 0,
+            "tie": 97
+          }
+        },
+        "dense": {
+          "f1": {
+            "mean_delta": 0.056449090329355286,
+            "gain": 10,
+            "loss": 0,
+            "tie": 90
+          },
+          "exact_match": {
+            "mean_delta": 0.02,
+            "gain": 2,
+            "loss": 0,
+            "tie": 98
+          }
+        },
+        "hyde": {
+          "f1": {
+            "mean_delta": 0.03463141698904004,
+            "gain": 28,
+            "loss": 22,
+            "tie": 50
+          },
+          "exact_match": {
+            "mean_delta": 0.04,
+            "gain": 4,
+            "loss": 0,
+            "tie": 96
+          }
+        }
+      },
+      "unattainable_gold_reference_oracles": {
+        "dense+hyde": {
+          "f1": 0.44561905161219384,
+          "exact_match": 0.21
+        },
+        "bm25+dense+hyde": {
+          "f1": 0.4685155575851496,
+          "exact_match": 0.21
+        }
+      }
+    }
+  }
+}

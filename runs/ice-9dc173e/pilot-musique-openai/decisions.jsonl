@@ -1,0 +1,9 @@
+{"decision": "dropped", "passage_index": 0, "question_id": "2hop__637770_62016", "scores": {"addresses": 0.7, "comparison": 1, "conditions": 1, "entities": 0.3, "restrictions": 1}, "uncertain": [], "violations": ["entities"]}
+{"decision": "kept", "passage_index": 1, "question_id": "2hop__637770_62016", "scores": {"addresses": 1, "comparison": 1, "conditions": 1, "entities": 1, "restrictions": 1}, "uncertain": [], "violations": []}
+{"decision": "dropped", "passage_index": 2, "question_id": "2hop__637770_62016", "scores": {"addresses": 1, "comparison": 1, "conditions": 1, "entities": 0.3, "restrictions": 1}, "uncertain": [], "violations": ["entities"]}
+{"decision": "kept", "passage_index": 0, "question_id": "2hop__131336_48271", "scores": {"addresses": 1, "comparison": 1, "conditions": 1, "entities": 1, "restrictions": 1}, "uncertain": [], "violations": []}
+{"decision": "kept", "passage_index": 1, "question_id": "2hop__131336_48271", "scores": {"addresses": 1, "comparison": 1, "conditions": 1, "entities": 1, "restrictions": 1}, "uncertain": [], "violations": []}
+{"decision": "kept", "passage_index": 2, "question_id": "2hop__131336_48271", "scores": {"addresses": 1, "comparison": 1, "conditions": 1, "entities": 1, "restrictions": 1}, "uncertain": [], "violations": []}
+{"decision": "kept", "passage_index": 0, "question_id": "2hop__106267_3836", "scores": {"addresses": 1, "comparison": 1, "conditions": 1, "entities": 1, "restrictions": 1}, "uncertain": [], "violations": []}
+{"decision": "kept", "passage_index": 1, "question_id": "2hop__106267_3836", "scores": {"addresses": 1, "comparison": 1, "conditions": 1, "entities": 1, "restrictions": 1}, "uncertain": [], "violations": []}
+{"decision": "kept", "passage_index": 2, "question_id": "2hop__106267_3836", "scores": {"addresses": 1, "comparison": 1, "conditions": 1, "entities": 1, "restrictions": 1}, "uncertain": [], "violations": []}

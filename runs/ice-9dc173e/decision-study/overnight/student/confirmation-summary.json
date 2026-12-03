@@ -1,0 +1,160 @@
+{
+  "cohort": "confirmation",
+  "weights_sha256": "a5f7c466ff87d334f21e09b5bfecedc7037432dce9e75d1458c77c79956c49f5",
+  "selection_sha256": "afe97f9588ba84468522c334b30eeec1c8e120d9ee6a86fca36d45b4ada1e9a5",
+  "cross_encoder_sha256": "1de082c661a1301e171fc53755ef75d8c82f9498d3e841549442adc0929bbd51",
+  "datasets": {
+    "musique": {
+      "n": 60,
+      "groups": 48,
+      "arms": {
+        "additive": {
+          "complete": 20,
+          "recall": 0.6847222222222221
+        },
+        "first_five": {
+          "complete": 18,
+          "recall": 0.6472222222222221
+        },
+        "full": {
+          "complete": 25,
+          "recall": 0.7152777777777778
+        },
+        "reranker": {
+          "complete": 19,
+          "recall": 0.6694444444444444
+        },
+        "shuffled": {
+          "complete": 15,
+          "recall": 0.6222222222222221
+        }
+      },
+      "paired": {
+        "full_minus_reranker": {
+          "wins": 8,
+          "losses": 2,
+          "complete_ci_pp": [
+            0.0,
+            20.3125
+          ],
+          "recall_ci_pp": [
+            -0.6830601092896175,
+            10.031415343915295
+          ]
+        },
+        "full_minus_additive": {
+          "wins": 5,
+          "losses": 0,
+          "complete_ci_pp": [
+            1.639344262295082,
+            17.1875
+          ],
+          "recall_ci_pp": [
+            -1.0582010582010584,
+            7.436011904761895
+          ]
+        },
+        "full_minus_shuffled": {
+          "wins": 11,
+          "losses": 1,
+          "complete_ci_pp": [
+            3.8443396226415114,
+            30.88235294117647
+          ],
+          "recall_ci_pp": [
+            3.181818181818182,
+            15.895061728395063
+          ]
+        },
+        "full_minus_first_five": {
+          "wins": 8,
+          "losses": 1,
+          "complete_ci_pp": [
+            1.7241379310344827,
+            22.58064516129032
+          ],
+          "recall_ci_pp": [
+            1.7854703356752533,
+            12.339743589743591
+          ]
+        }
+      }
+    },
+    "qasper": {
+      "n": 60,
+      "groups": 51,
+      "arms": {
+        "additive": {
+          "complete": 32,
+          "recall": 0.6089285714285714
+        },
+        "first_five": {
+          "complete": 23,
+          "recall": 0.44960317460317456
+        },
+        "full": {
+          "complete": 32,
+          "recall": 0.5898809523809523
+        },
+        "reranker": {
+          "complete": 32,
+          "recall": 0.5982142857142857
+        },
+        "shuffled": {
+          "complete": 24,
+          "recall": 0.44960317460317456
+        }
+      },
+      "paired": {
+        "full_minus_reranker": {
+          "wins": 1,
+          "losses": 1,
+          "complete_ci_pp": [
+            -5.084745762711865,
+            4.838709677419355
+          ],
+          "recall_ci_pp": [
+            -5.084745762711865,
+            3.508771929824561
+          ]
+        },
+        "full_minus_additive": {
+          "wins": 2,
+          "losses": 2,
+          "complete_ci_pp": [
+            -6.666666666666667,
+            6.779661016949152
+          ],
+          "recall_ci_pp": [
+            -7.758620689655173,
+            3.896357548701277
+          ]
+        },
+        "full_minus_shuffled": {
+          "wins": 10,
+          "losses": 2,
+          "complete_ci_pp": [
+            3.1746031746031744,
+            24.193548387096776
+          ],
+          "recall_ci_pp": [
+            4.087159863945578,
+            24.473067915690862
+          ]
+        },
+        "full_minus_first_five": {
+          "wins": 11,
+          "losses": 2,
+          "complete_ci_pp": [
+            3.6363636363636362,
+            26.31578947368421
+          ],
+          "recall_ci_pp": [
+            4.535041628591735,
+            24.293785310734464
+          ]
+        }
+      }
+    }
+  }
+}

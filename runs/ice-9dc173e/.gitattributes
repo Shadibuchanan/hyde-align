@@ -1,0 +1,4 @@
+# Keep frozen inputs, protocols, scripts and model responses byte-identical across checkouts.
+** -text whitespace=cr-at-eol
+*.sqlite3 binary
+*.png binary

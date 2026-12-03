@@ -1,0 +1,150 @@
+{
+  "status": "complete",
+  "started_at_utc": "2026-11-29T20:04:28.499930+00:00",
+  "source": {
+    "release": "MuSiQue-Ans v1.0",
+    "split": "train",
+    "filename": "musique_ans_v1.0_train.jsonl",
+    "sha256": "83a75b1e11e4e9bb8f8308e72ac40ca617ae4431b3a0d955b61cab259248490a",
+    "provenance": {
+      "dataset": "MuSiQue-Ans",
+      "release": "v1.0",
+      "split": "train",
+      "official_source": "https://drive.google.com/file/d/1tGdADlNjWFaHLeZZGShh2IRcpO6Lv24h/view",
+      "official_download_status": "Google Drive download quota exceeded",
+      "download_url": "https://huggingface.co/datasets/dgslibisey/MuSiQue/resolve/763b65f844118a148e92bb88e7de5cb191b4c5dc/musique_ans_v1.0_train.jsonl",
+      "source_kind": "unofficial_original_format_mirror",
+      "mirror_revision": "763b65f844118a148e92bb88e7de5cb191b4c5dc",
+      "bytes": 241046755,
+      "sha256": "83a75b1e11e4e9bb8f8308e72ac40ca617ae4431b3a0d955b61cab259248490a",
+      "git_blob_sha1": "fc4d1ad626d73d9dcaef00394a3a6d8e837f6448",
+      "verified_against": [
+        "Matching SHA-256 and byte count in bdsaglam/musique LFS metadata",
+        "Matching Git blob SHA-1 and byte count in voidful/MuSiQue",
+        "All 19938 native JSONL records parsed; original-format paragraphs and support labels present"
+      ],
+      "limitation": "Agreement among mirrors does not prove byte equality with the currently quota-blocked author archive.",
+      "record_count": 19938,
+      "candidate_counts": {
+        "20": 19917,
+        "19": 10,
+        "18": 8,
+        "17": 2,
+        "16": 1
+      },
+      "inspection_date": "2026-11-02"
+    }
+  },
+  "manifest_sha256": "eca5d3cdeb595cdade850d78d48c3ec2ab17ddabe90658a96b9b6417b635d8a5",
+  "config_sha256": "bea8577d6833ec4bfa3ef038ae0ce9f3a1339aa3ab922676ebbc40b95c85e279",
+  "methods": {
+    "dense": {
+      "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+      "model_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "tokenizer_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "content_window_tokens": 220,
+      "window_overlap": 0,
+      "pooling": "normalize(mean(normalize(window vectors)))",
+      "scoring": "exact cosine with float32 vectors",
+      "max_seq_length": 256,
+      "encoder": {
+        "implementation": "SentenceTransformer forward on exact token IDs",
+        "requested_device": "cpu",
+        "batch_size": 32,
+        "dtype": "float32",
+        "attention": "eager",
+        "allow_tf32": false,
+        "matmul_precision": "highest",
+        "packages": {
+          "torch": "2.6.0+cpu",
+          "sentence-transformers": "4.1.0",
+          "transformers": "4.51.3",
+          "tokenizers": "0.21.4",
+          "huggingface-hub": "0.30.2",
+          "numpy": "1.26.4"
+        }
+      },
+      "cache_schema": 1,
+      "runtime": {
+        "cache_hits": 244,
+        "encoded_windows": 1991,
+        "timings_seconds": {
+          "tokenization": 1.1407519015483558,
+          "cache_io": 2.3685483997687697,
+          "encoding": 31.489397147204727,
+          "ranking": 0.06176548497751355
+        }
+      },
+      "windows_artifact": "dense_windows.jsonl",
+      "encoder_runtime": {
+        "model_loading_seconds": 8.505719747859985,
+        "resolved_model_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+        "resolved_tokenizer_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+        "model_source": "sentence-transformers/all-MiniLM-L6-v2",
+        "device": "cpu",
+        "device_name": "cpu",
+        "dtype": "torch.float32",
+        "cuda_version": null,
+        "torch_num_threads": 4,
+        "max_seq_length": 256,
+        "special_tokens": 2,
+        "deterministic_algorithms": false
+      }
+    }
+  },
+  "environment": {
+    "python": "3.11.9 (main, Oct  2 2024, 14:57:28) [GCC 12.3.0]",
+    "platform": "Linux-5.14.0-687.64.1.el9_8.x86_64-x86_64-with-glibc2.34",
+    "packages": {
+      "mpmath": "1.3.0",
+      "sympy": "1.13.1",
+      "threadpoolctl": "3.8.0",
+      "joblib": "1.6.0",
+      "cloudpickle": "3.1.3",
+      "tqdm": "4.70.1",
+      "certifi": "2026.11.20",
+      "scikit-learn": "1.9.1",
+      "tokenizers": "0.21.4",
+      "pytest": "8.3.5",
+      "safetensors": "0.8.0",
+      "networkx": "3.6.1",
+      "hyde-align": "0.1.0",
+      "transformers": "4.51.3",
+      "charset-normalizer": "3.5.3",
+      "iniconfig": "2.3.1",
+      "regex": "2026.11.25",
+      "narwhals": "2.29.0",
+      "Jinja2": "3.1.6",
+      "idna": "3.20",
+      "PyYAML": "6.0.4",
+      "pillow": "13.0.0",
+      "fsspec": "2026.9.0",
+      "numpy": "1.26.4",
+      "scipy": "1.17.1",
+      "huggingface-hub": "0.30.2",
+      "filelock": "4.2.4",
+      "packaging": "26.4",
+      "urllib3": "2.8.0",
+      "rank-bm25": "0.2.2",
+      "torch": "2.6.0+cpu",
+      "sentence-transformers": "4.1.0",
+      "typing_extensions": "4.16.0",
+      "MarkupSafe": "3.0.3",
+      "requests": "2.34.2",
+      "pluggy": "1.7.0"
+    }
+  },
+  "code": {
+    "commit": "unavailable",
+    "working_tree_status": "unavailable"
+  },
+  "timings_seconds": {
+    "preparation": 2.834026149008423,
+    "retrieval_including_index_or_embedding": {
+      "dense": 43.58959481213242
+    },
+    "evaluation": 0.04231444001197815,
+    "total": 46.77791759511456
+  },
+  "timing_note": "Method calls include method preprocessing; dense method metadata may separate model loading and embedding. Total excludes final metadata/reproduction file writes."
+}

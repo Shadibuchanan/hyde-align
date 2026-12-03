@@ -1,0 +1,379 @@
+{
+  "status": "complete",
+  "planned_questions": 60,
+  "complete_four_arm_prefix": 60,
+  "unresolved_questions": 0,
+  "groups": 48,
+  "hop_counts": {
+    "2": 20,
+    "3": 20,
+    "4": 20
+  },
+  "fresh_physical_completions": 117,
+  "fresh_physical_target": 117,
+  "vanilla_physical_available": 117,
+  "arms": {
+    "jev_map": {
+      "f1": 0.27391997149737085,
+      "citation_complete": 0.06666666666666667,
+      "exact_match": 0.2,
+      "exact_and_citation_complete": 0.0,
+      "insufficient": 0.1,
+      "distinct_citations": 1.0,
+      "prompt_tokens": 770.9166666666666,
+      "completion_tokens": 67.95
+    },
+    "jev_map_hop": {
+      "f1": 0.27605054423658404,
+      "citation_complete": 0.08333333333333333,
+      "exact_match": 0.18333333333333332,
+      "exact_and_citation_complete": 0.016666666666666666,
+      "insufficient": 0.03333333333333333,
+      "distinct_citations": 1.4333333333333333,
+      "prompt_tokens": 787.9166666666666,
+      "completion_tokens": 70.1
+    },
+    "cross_encoder": {
+      "f1": 0.20479935433178148,
+      "citation_complete": 0.0,
+      "exact_match": 0.13333333333333333,
+      "exact_and_citation_complete": 0.0,
+      "insufficient": 0.11666666666666667,
+      "distinct_citations": 1.05,
+      "prompt_tokens": 760.85,
+      "completion_tokens": 75.95
+    },
+    "cross_encoder_hop": {
+      "f1": 0.13176189608101013,
+      "citation_complete": 0.05,
+      "exact_match": 0.06666666666666667,
+      "exact_and_citation_complete": 0.0,
+      "insufficient": 0.11666666666666667,
+      "distinct_citations": 1.45,
+      "prompt_tokens": 777.85,
+      "completion_tokens": 89.18333333333334
+    }
+  },
+  "contrasts": {
+    "jev_map": {
+      "f1": {
+        "delta": 0.002130572739213189,
+        "gains": 6,
+        "losses": 9,
+        "ci95": [
+          -0.049051974116628205,
+          0.055608059474529015
+        ]
+      },
+      "citation_complete": {
+        "delta": 0.016666666666666666,
+        "gains": 3,
+        "losses": 2,
+        "ci95": [
+          -0.05357142857142857,
+          0.08928571428571427
+        ]
+      },
+      "exact_match": {
+        "delta": -0.016666666666666666,
+        "gains": 1,
+        "losses": 2,
+        "ci95": [
+          -0.07462686567164178,
+          0.034482758620689655
+        ]
+      },
+      "exact_and_citation_complete": {
+        "delta": 0.016666666666666666,
+        "gains": 1,
+        "losses": 0,
+        "ci95": [
+          0.0,
+          0.05263157894736842
+        ]
+      },
+      "insufficient": {
+        "delta": -0.06666666666666667,
+        "gains": 0,
+        "losses": 4,
+        "ci95": [
+          -0.13793103448275862,
+          -0.015625
+        ]
+      },
+      "distinct_citations": {
+        "delta": 0.43333333333333335,
+        "gains": 19,
+        "losses": 5,
+        "ci95": [
+          0.19298245614035087,
+          0.6666666666666667
+        ]
+      },
+      "prompt_tokens": {
+        "delta": 17.0,
+        "gains": 60,
+        "losses": 0,
+        "ci95": [
+          16.999999999999986,
+          17.00000000000001
+        ]
+      },
+      "completion_tokens": {
+        "delta": 2.15,
+        "gains": 29,
+        "losses": 16,
+        "ci95": [
+          -13.403327114427855,
+          16.786949956859363
+        ]
+      }
+    },
+    "cross_encoder": {
+      "f1": {
+        "delta": -0.07303745825077135,
+        "gains": 5,
+        "losses": 9,
+        "ci95": [
+          -0.15049632876657895,
+          -0.006786901207946858
+        ]
+      },
+      "citation_complete": {
+        "delta": 0.05,
+        "gains": 3,
+        "losses": 0,
+        "ci95": [
+          0.0,
+          0.1111111111111111
+        ]
+      },
+      "exact_match": {
+        "delta": -0.06666666666666667,
+        "gains": 0,
+        "losses": 4,
+        "ci95": [
+          -0.14516129032258063,
+          0.0
+        ]
+      },
+      "exact_and_citation_complete": {
+        "delta": 0.0,
+        "gains": 0,
+        "losses": 0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "insufficient": {
+        "delta": 0.0,
+        "gains": 5,
+        "losses": 5,
+        "ci95": [
+          -0.07936507936507936,
+          0.0819672131147541
+        ]
+      },
+      "distinct_citations": {
+        "delta": 0.4,
+        "gains": 25,
+        "losses": 10,
+        "ci95": [
+          0.09090909090909091,
+          0.7017543859649122
+        ]
+      },
+      "prompt_tokens": {
+        "delta": 17.0,
+        "gains": 60,
+        "losses": 0,
+        "ci95": [
+          16.999999999999986,
+          17.00000000000001
+        ]
+      },
+      "completion_tokens": {
+        "delta": 13.233333333333333,
+        "gains": 36,
+        "losses": 15,
+        "ci95": [
+          -5.719419237749547,
+          32.61356425171866
+        ]
+      }
+    },
+    "average": {
+      "f1": {
+        "delta": -0.03545344275577907,
+        "gains": 9,
+        "losses": 13,
+        "ci95": [
+          -0.08527228353446109,
+          0.013222416978639896
+        ]
+      },
+      "citation_complete": {
+        "delta": 0.03333333333333333,
+        "gains": 3,
+        "losses": 2,
+        "ci95": [
+          -0.019230769230769232,
+          0.0967741935483871
+        ]
+      },
+      "exact_match": {
+        "delta": -0.041666666666666664,
+        "gains": 1,
+        "losses": 6,
+        "ci95": [
+          -0.08870967741935484,
+          0.0
+        ]
+      },
+      "exact_and_citation_complete": {
+        "delta": 0.008333333333333333,
+        "gains": 1,
+        "losses": 0,
+        "ci95": [
+          0.0,
+          0.02631578947368421
+        ]
+      },
+      "insufficient": {
+        "delta": -0.03333333333333333,
+        "gains": 5,
+        "losses": 8,
+        "ci95": [
+          -0.09166666666666667,
+          0.017857142857142856
+        ]
+      },
+      "distinct_citations": {
+        "delta": 0.4166666666666667,
+        "gains": 29,
+        "losses": 13,
+        "ci95": [
+          0.22386393923240938,
+          0.6160863095238094
+        ]
+      },
+      "prompt_tokens": {
+        "delta": 17.0,
+        "gains": 60,
+        "losses": 0,
+        "ci95": [
+          16.999999999999986,
+          17.00000000000001
+        ]
+      },
+      "completion_tokens": {
+        "delta": 7.691666666666666,
+        "gains": 36,
+        "losses": 16,
+        "ci95": [
+          -5.967912793876434,
+          21.728201754385964
+        ]
+      }
+    },
+    "interaction": {
+      "f1": {
+        "delta": 0.07516803098998454,
+        "gains": 12,
+        "losses": 8,
+        "ci95": [
+          -0.0013562822656286461,
+          0.1563455046410224
+        ]
+      },
+      "citation_complete": {
+        "delta": -0.03333333333333333,
+        "gains": 0,
+        "losses": 2,
+        "ci95": [
+          -0.08620689655172414,
+          0.0
+        ]
+      },
+      "exact_match": {
+        "delta": 0.05,
+        "gains": 5,
+        "losses": 2,
+        "ci95": [
+          -0.037037037037037035,
+          0.14516129032258063
+        ]
+      },
+      "exact_and_citation_complete": {
+        "delta": 0.016666666666666666,
+        "gains": 1,
+        "losses": 0,
+        "ci95": [
+          0.0,
+          0.05263157894736842
+        ]
+      },
+      "insufficient": {
+        "delta": -0.06666666666666667,
+        "gains": 4,
+        "losses": 8,
+        "ci95": [
+          -0.1639344262295082,
+          0.017543859649122806
+        ]
+      },
+      "distinct_citations": {
+        "delta": 0.03333333333333333,
+        "gains": 15,
+        "losses": 18,
+        "ci95": [
+          -0.35,
+          0.42593351548269565
+        ]
+      },
+      "prompt_tokens": {
+        "delta": 0.0,
+        "gains": 0,
+        "losses": 0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "completion_tokens": {
+        "delta": -11.083333333333334,
+        "gains": 18,
+        "losses": 32,
+        "ci95": [
+          -32.5699193548387,
+          8.491935700834
+        ]
+      }
+    }
+  },
+  "tradeoff": {
+    "jev_map": {
+      "counts": {
+        "citations_gain__f1_gain": 2,
+        "citations_gain__f1_tie": 1,
+        "citations_loss__f1_loss": 1,
+        "citations_loss__f1_tie": 1,
+        "citations_tie__f1_gain": 4,
+        "citations_tie__f1_loss": 8,
+        "citations_tie__f1_tie": 43
+      },
+      "fraction_citation_up_f1_down": 0.0
+    },
+    "cross_encoder": {
+      "counts": {
+        "citations_gain__f1_gain": 1,
+        "citations_gain__f1_tie": 2,
+        "citations_tie__f1_gain": 4,
+        "citations_tie__f1_loss": 9,
+        "citations_tie__f1_tie": 44
+      },
+      "fraction_citation_up_f1_down": 0.0
+    }
+  }
+}

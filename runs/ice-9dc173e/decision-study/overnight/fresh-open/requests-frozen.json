@@ -1,0 +1,19 @@
+{
+  "group_freeze_sha256": "8f1811a451be336d5afb217d6a1a2c58e421665fd80acc60e2cea2eb57656822",
+  "retriever_sha256": "437ceeaf79838f389fe0c5775cf4ff8dd87087f6b5a729d191012aaf6b53e440",
+  "selector_template_sha256": "c2e110a21ec1a769a5d1f1a041ccbcd39527c2ac595fbddeb10a6b1d9105de5f",
+  "reader_protocol_sha256": "0aa5e75905362207aef35b752c27660e5bfa9458692ee0f4213865e13f512fb5",
+  "core_reader_sha256": "beb32e9b42233ae1eea4869a6b98066b0d39a3f9763c3c2de7647f13eebd5cb9",
+  "request_manifest_sha256": "112e1ccba0b9ce53e30816b0ee2d4d6e63e506c7d9fcbbcf4793de4ff2ca9bad",
+  "options": 252,
+  "selector_order_salt": "fresh-open-balanced-order-v1/",
+  "short_pools": [
+    [
+      "qasper",
+      "f20a389ace2267aa61eddcc235535452ccdae0e6"
+    ]
+  ],
+  "eligible_requests": 106,
+  "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+  "model_revision": "91cad51170dc346986eccefdc2dd33a9da36ead9"
+}

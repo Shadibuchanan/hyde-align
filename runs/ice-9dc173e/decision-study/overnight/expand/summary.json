@@ -1,0 +1,138 @@
+{
+  "dev/musique": {
+    "n": 60,
+    "group_count": 46,
+    "widened": 24,
+    "complete": {
+      "jev": 28,
+      "narrow": 10,
+      "full": 11,
+      "hybrid": 24,
+      "gate_full": 25,
+      "gate_hybrid": 27
+    },
+    "outside_pairs": 600,
+    "gate_extra_pairs": 240,
+    "random_expected_extra_pairs": 240.0,
+    "gate_full": {
+      "gains": 1,
+      "losses": 4,
+      "interval_pp": [
+        -12.727272727272727,
+        1.7543859649122806
+      ],
+      "uniform_expected": 21.2
+    },
+    "gate_hybrid": {
+      "gains": 1,
+      "losses": 2,
+      "interval_pp": [
+        -7.547169811320755,
+        3.6363636363636362
+      ],
+      "uniform_expected": 26.4
+    }
+  },
+  "dev/qasper": {
+    "n": 60,
+    "group_count": 54,
+    "widened": 36,
+    "complete": {
+      "jev": 33,
+      "narrow": 32,
+      "full": 36,
+      "hybrid": 40,
+      "gate_full": 36,
+      "gate_hybrid": 37
+    },
+    "outside_pairs": 2693,
+    "gate_extra_pairs": 1708,
+    "random_expected_extra_pairs": 1615.8,
+    "gate_full": {
+      "gains": 3,
+      "losses": 0,
+      "interval_pp": [
+        0.0,
+        11.475409836065573
+      ],
+      "uniform_expected": 34.8
+    },
+    "gate_hybrid": {
+      "gains": 4,
+      "losses": 0,
+      "interval_pp": [
+        1.5873015873015872,
+        13.559322033898304
+      ],
+      "uniform_expected": 37.2
+    }
+  },
+  "confirmation/musique": {
+    "n": 60,
+    "group_count": 48,
+    "widened": 20,
+    "complete": {
+      "jev": 34,
+      "narrow": 19,
+      "full": 16,
+      "hybrid": 35,
+      "gate_full": 30,
+      "gate_hybrid": 33
+    },
+    "outside_pairs": 600,
+    "gate_extra_pairs": 200,
+    "random_expected_extra_pairs": 200.0,
+    "gate_full": {
+      "gains": 0,
+      "losses": 4,
+      "interval_pp": [
+        -13.559322033898304,
+        -1.5873015873015872
+      ],
+      "uniform_expected": 28.0
+    },
+    "gate_hybrid": {
+      "gains": 0,
+      "losses": 1,
+      "interval_pp": [
+        -5.454545454545454,
+        0.0
+      ],
+      "uniform_expected": 34.333333333333336
+    }
+  },
+  "confirmation/qasper": {
+    "n": 60,
+    "group_count": 51,
+    "widened": 36,
+    "complete": {
+      "jev": 36,
+      "narrow": 32,
+      "full": 32,
+      "hybrid": 37,
+      "gate_full": 34,
+      "gate_hybrid": 38
+    },
+    "outside_pairs": 2041,
+    "gate_extra_pairs": 1257,
+    "random_expected_extra_pairs": 1224.6,
+    "gate_full": {
+      "gains": 3,
+      "losses": 5,
+      "interval_pp": [
+        -13.114754098360656,
+        5.263157894736842
+      ],
+      "uniform_expected": 33.6
+    },
+    "gate_hybrid": {
+      "gains": 2,
+      "losses": 0,
+      "interval_pp": [
+        0.0,
+        8.47457627118644
+      ],
+      "uniform_expected": 36.6
+    }
+  }
+}

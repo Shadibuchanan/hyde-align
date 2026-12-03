@@ -1,0 +1,9 @@
+{"utc": "2026-12-01T04:10:33+00:00", "event": "launched", "role": "pipeline", "pid": 64768}
+{"utc": "2026-12-01T05:23:22+00:00", "event": "launched", "role": "pipeline", "pid": 33212}
+{"utc": "2026-12-01T06:33:10+00:00", "event": "launched", "role": "pipeline", "pid": 47404}
+{"utc": "2026-12-01T09:09:53+00:00", "event": "launched", "role": "pipeline", "pid": 1916}
+{"utc": "2026-12-01T09:13:35+00:00", "event": "launched", "role": "pipeline", "pid": 71172}
+{"utc": "2026-12-01T11:49:38+00:00", "event": "verified", "script": "finalize.py", "returncode": 0, "output": ""}
+{"utc": "2026-12-01T11:49:40+00:00", "event": "verified", "script": "audit.py", "returncode": 0, "output": "{'musique': {'selected': 47, 'eligible': 148, 'transitive_group_overlap': 0, 'prior_id_overlap': 0, 'ten_candidate_questions': 47, 'short': []}, 'qasper': {'selected': 60, 'eligible': 241, 'transitive_group_overlap': 0, 'prior_id_overlap': 0, 'ten_candidate_questions': 59, 'short': ['f20a389ace2267aa61eddcc235535452ccdae0e6']}, 'verified_blinded_requests': 106, 'request_freeze_sha256': 'b4cd3abf2d04298a1dc7a0c9e99eeb7214cac996604ace49662c7f0a886d6d1d'}\n"}
+{"utc": "2026-12-01T11:49:41+00:00", "event": "verified", "script": "analysis.py", "returncode": 0, "output": ""}
+{"utc": "2026-12-01T11:49:43+00:00", "event": "verified", "script": "replay.py", "returncode": 0, "output": "64 of 106 fresh selector receipts available\n185/185 raw reader completions rebuilt; 64/64 complete three-arm blocks.\nAll published answer statistics and per-question predictions reproduced exactly.\n"}

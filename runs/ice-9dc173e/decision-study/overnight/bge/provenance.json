@@ -1,0 +1,42 @@
+{
+  "model": "BAAI/bge-reranker-base",
+  "pin": "2cfc18c9415c912f9d8155881c133215df768a70",
+  "source_sha256": "1a1ce994dfbe5658f2447e8252afe918834866111aa4ebcbf4bf037874c2c81b",
+  "protocol_sha256": "03128f158753234679a850cbcb529eb300ccd0e0b87cf0c6adc1d4ef910bdcd0",
+  "versions": {
+    "runtime": "1.23.2",
+    "tokenizers": "0.21.4",
+    "numpy": "1.26.4"
+  },
+  "input_sha256": {
+    "dev/musique": "1e6e0a5143c3e92e18185650751a6a0d0989820f65e51fe47c74a2228b8b6052",
+    "dev/qasper": "e6997d348c517291df73c1d9f09a5e17e26f14524a067e91b14ac578c6e55f56",
+    "confirmation/musique": "9e210c80eb0589c74d49e8432feee57b7c1c10025edbeba700c47b72b879bd4f",
+    "confirmation/qasper": "10000e334694b57013ea1cbfc1a67f904a5b853681078adb8e40549c8db5dbcf"
+  },
+  "model_files": {
+    "tokenizer.json": [
+      17098107,
+      "9eb652ac4e40cc093272bbbe0f55d521cf67570060227109b5cdc20945a4489e"
+    ],
+    "onnx/model.onnx": [
+      1112459588,
+      "15b9a8c3da82eddf263df571281166e00e9308fe19d077084b642ebfcaf06d2b"
+    ]
+  },
+  "python": "3.12.3",
+  "provider": [
+    "CPUExecutionProvider"
+  ],
+  "fixture_logits": [
+    -8.154397964477539,
+    6.182112693786621
+  ],
+  "intra_threads": 2,
+  "inter_threads": 1,
+  "max_length": 512,
+  "pair_batch_size": 2,
+  "selection_sha256": "142d9649a9ccb514e92c62deb4325291a4aaa87bff385ca31d7defb7392ebc8e",
+  "scores_sha256": "a8c5846257525033e09912664b21a92d85ccbf2e206a86186278787adca55eec",
+  "scorer_sha256": "935bc7e7a9103309f1f73a0a6e499661c8a150d23d53762377aec9d527e84934"
+}

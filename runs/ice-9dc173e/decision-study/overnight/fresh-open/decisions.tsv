@@ -1,0 +1,5 @@
+﻿UTC	Decision	Evidence
+2026-12-01T03:35Z	Applied full-manifest transitive exclusions before running retrieval or scoring. Both exclusion definitions permit the same achieved 20/20/7 MuSiQue quota.	direct-exclusion-audit.json; frozen.json; protocol.md
+2026-12-01T03:38Z	Released new dense pools only after all 120 archived paragraph positions and text matched. Maximum absolute cosine discrepancy across the 12 checks was 0.0000004173.	retrieval-validation.json
+2026-12-01T03:48Z	Kept the seven-paragraph QASPER question in the full independent-reranker baselines. The original 252-choice open selector applies to the other 59 QASPER questions. The conditional same-reader comparison uses the common 106 questions.	retrieval-provenance.json; requests-frozen.json; audit.json
+2026-12-01T03:52Z	Verified malformed response fallback, shared-prompt reuse, and 318 planned three-arm reader inputs in isolated fixtures. The independent prior Qwen queue remains first in order.	verify_pipeline.py; verify_answers.py; progress.json

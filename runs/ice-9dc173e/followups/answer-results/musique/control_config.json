@@ -1,0 +1,78 @@
+{
+  "dataset": "musique",
+  "answer_config": {
+    "run": "/storage/ice1/8/4/sbuchanan38/hyde-align/milestone-9dc173e/runs/musique-comparison-7417094",
+    "run_config_sha256": "26d0fcd4bfc32527b99d85f8e158d6983640dd7e700df9711e9b08b470d8cce2",
+    "benchmark": "musique",
+    "model": "google/gemma-3-4b-it",
+    "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+    "vllm_version": "0.10.1.1",
+    "prompt": "Answer using just the paragraphs below. Keep it short. In citations, put the labels of the paragraphs that back up your answer. If they do not give enough information to answer, set insufficient to true.\n\n{context}\n\nQuestion: {question}",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "answer": {
+          "type": "string"
+        },
+        "citations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "insufficient": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "answer",
+        "citations",
+        "insufficient"
+      ]
+    },
+    "temperature": 0,
+    "max_tokens": 256,
+    "max_paragraphs": 10,
+    "token_budget": 4096,
+    "packing": "go through the paragraphs in rank order and stop when the next one will not fit in the token budget",
+    "hypothetical_passages_in_context": false,
+    "scoring": "use SQuAD normalization, score against all references and take the best F1 and exact match, with insufficient answers counted as empty"
+  },
+  "source": {
+    "files": {
+      "runs/full-musique-comparison.json": "c5451119ed313afeda0e4a3f118540a5048c1b06da7d9554f71d4fd41bd1dc7c",
+      "runs/musique-answers/answer_config.json": "5438917e304d967b69179f77b1722aff7c1bbe70ea030b9402318f9077f8c3e0",
+      "runs/musique-answers/hyde.jsonl": "7e9f4a896cd84ba279f0e7b2dd62950f1989386983ee772b743523e5a7494660",
+      "runs/musique-comparison-7417094/questions.jsonl": "e19fb7a258d39b3e4db922e78c2476da0304cea4a80d8a19e25e1a65b756192c",
+      "runs/musique-comparison-7417094/rankings.jsonl": "419c6f1bf8f54fe6d158ccab4a693688f3dd74efc230b69fc35d543006a0d6db",
+      "runs/musique-comparison-7417094/per_question.jsonl": "da18a22935e9da855b223ffc4523b8817052787232202f07a5c3c9661a7e08b8",
+      "runs/musique-comparison-7417094/candidates.jsonl": "0e2cf7f6c3318211333d608bd67cd32f1b5d557b80a72208f28b4446f8ad8b0d",
+      "runs/full-musique-filtered-7418681/rankings.jsonl": "836e5581fb866faf80ba065016c4ea6f84937550f3e1f8f46ac00a4b2ceebec8",
+      "runs/full-musique-filtered-7418681/per_question.jsonl": "08d7a17b967ba2b13f857302680350a837ab0f18bacb9faf91e5d1a62f8c0bd8",
+      "runs/full-musique-raw-7418681/rankings.jsonl": "711465280247fe4f8b10664e59543e8ee198eefc20a3780ca8511b234f9ff44e"
+    },
+    "full_comparison_raw_verified": true,
+    "full_comparison_raw_declared": "runs/full-musique-raw-7418681",
+    "gold_policy": "QASPER first eligible annotation in dataset order, unique idx ascending; MuSiQue all support idx ascending. No reference answers in prompts."
+  },
+  "canonical_commit": "9dc173e6c73febdfb0e7d18483685bfad68041a2",
+  "canonical_source_sha256": "b01f2e723726dc7c41b24befc8e8d1d4268ffde61e1f5a808e9f5547bdd50504",
+  "raw_mode": "repeat-changed",
+  "server": {
+    "version": {
+      "version": "0.10.1.1"
+    },
+    "models": {
+      "data": [
+        {
+          "id": "google/gemma-3-4b-it",
+          "root": "google/gemma-3-4b-it",
+          "parent": null,
+          "max_model_len": 8192
+        }
+      ]
+    }
+  },
+  "server_config": "#!/bin/bash\n#SBATCH -J hyde-answers-ctrl\n#SBATCH -A coc\n#SBATCH -p coc-gpu,ice-gpu,ice-bw-gpu\n#SBATCH --gres=gpu:1\n#SBATCH --constraint=\"A40|gpu-l40s|gpu-a100|gpu-h100|gpu-h200|gpu-rtxpro-blackwell\"\n#SBATCH --prefer=A40\n#SBATCH -c 2\n#SBATCH --mem=32G\n#SBATCH -t 00:55:00\n#SBATCH -o runs/%x-%j.log\nset -euo pipefail\nmodule load python/3.11.9\nexport VLLM_WORKER_MULTIPROC_METHOD=spawn\nexport OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 HF_HUB_CACHE=$PWD/model-hub HF_HUB_OFFLINE=1\nexport VLLM_CACHE_ROOT=$PWD/.vllm-cache\ndir=runs/ice-9dc173e/followups\nport=$((20000 + SLURM_JOB_ID % 20000))\nurl=http://127.0.0.1:$port\nnvidia-smi --query-gpu=name,driver_version,memory.total --format=csv\n.serve-cu128/bin/vllm serve google/gemma-3-4b-it --revision 093f9f388b31de276ce2de164bdc2081324b9767 \\\n    --enforce-eager --max-num-seqs 6 --limit-mm-per-prompt '{\"image\":0}' --dtype bfloat16 --max-model-len 8192 \\\n    --gpu-memory-utilization 0.6 --guided-decoding-backend xgrammar --guided-decoding-disable-any-whitespace \\\n    --host 127.0.0.1 --port \"$port\" >\"$dir/vllm-$SLURM_JOB_ID.log\" 2>&1 &\nserver=$!\ntrap 'kill \"$server\" 2>/dev/null || true' EXIT\nfor tick in $(seq 180); do\n    if curl -fs \"$url/health\" >/dev/null && [[ -f $dir/run-answers.sh ]]; then break; fi\n    kill -0 \"$server\"\n    sleep 4\ndone\ncurl -fsS \"$url/version\"\nbash \"$dir/run-answers.sh\" \"$url\"\n",
+  "hardware_caveat": "Saved answers may differ on repeated generation across hardware or engine launch flags. Version/model API checks do not prove revision/flags. Record the canonical server launch in --server-config."
+}

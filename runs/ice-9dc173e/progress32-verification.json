@@ -1,0 +1,30 @@
+﻿{
+  "runs\\ice-9dc173e\\progress32\\progress-musique-32-raw": {
+    "questions": 32,
+    "methods": {
+      "hyde": {
+        "count": 32,
+        "recall@5": 0.640625,
+        "complete_support@5": 0.4375,
+        "ndcg@5": 0.5638831535609254,
+        "recall@10": 0.75,
+        "complete_support@10": 0.59375,
+        "ndcg@10": 0.6066691346096486
+      }
+    }
+  },
+  "runs\\ice-9dc173e\\progress32\\progress-musique-32-filtered": {
+    "questions": 32,
+    "methods": {
+      "hyde": {
+        "count": 32,
+        "recall@5": 0.640625,
+        "complete_support@5": 0.4375,
+        "ndcg@5": 0.5717945534151196,
+        "recall@10": 0.75,
+        "complete_support@10": 0.59375,
+        "ndcg@10": 0.6153611917513705
+      }
+    }
+  }
+}

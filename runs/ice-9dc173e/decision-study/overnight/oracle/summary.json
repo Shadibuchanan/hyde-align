@@ -1,0 +1,53 @@
+{
+  "sha256": "a21215fb8d7dc6a28338c3e84f4e0ef9355c89b0f339ec3c203aed4f6db15c41",
+  "by_cohort": {
+    "dev": {
+      "musique": {
+        "complete": 28,
+        "complete_em": 1,
+        "complete_swaps": 0,
+        "missing_from_ten": 28,
+        "missing_from_ten_em": 0,
+        "missing_from_ten_swaps": 0,
+        "repairable": 4,
+        "repairable_em": 0,
+        "repairable_swaps": 4
+      },
+      "qasper": {
+        "complete": 33,
+        "complete_em": 8,
+        "complete_swaps": 0,
+        "missing_from_ten": 26,
+        "missing_from_ten_em": 4,
+        "missing_from_ten_swaps": 0,
+        "repairable": 1,
+        "repairable_em": 0,
+        "repairable_swaps": 1
+      }
+    },
+    "confirmation": {
+      "musique": {
+        "complete": 34,
+        "complete_em": 2,
+        "complete_swaps": 0,
+        "missing_from_ten": 24,
+        "missing_from_ten_em": 0,
+        "missing_from_ten_swaps": 0,
+        "repairable": 2,
+        "repairable_em": 0,
+        "repairable_swaps": 2
+      },
+      "qasper": {
+        "complete": 36,
+        "complete_em": 4,
+        "complete_swaps": 0,
+        "missing_from_ten": 23,
+        "missing_from_ten_em": 2,
+        "missing_from_ten_swaps": 0,
+        "repairable": 1,
+        "repairable_em": 0,
+        "repairable_swaps": 1
+      }
+    }
+  }
+}

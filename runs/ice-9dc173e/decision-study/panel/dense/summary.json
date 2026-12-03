@@ -1,0 +1,64 @@
+{
+  "musique": {
+    "first": {
+      "complete": 0.2,
+      "recall": 0.545
+    },
+    "decision": {
+      "complete": 0.31,
+      "recall": 0.66
+    },
+    "longest": {
+      "complete": 0.11,
+      "recall": 0.37833333333333335
+    },
+    "random": {
+      "complete": 0.05444444444444444,
+      "recall": 0.35375
+    },
+    "ceiling": {
+      "complete": 0.37,
+      "recall": 0.7075
+    },
+    "changed_sets": 73,
+    "questions": 100,
+    "invalid_decisions": 22,
+    "gains": 11,
+    "losses": 0,
+    "complete_delta_ci": [
+      0.05263157894736842,
+      0.1717171717171717
+    ]
+  },
+  "qasper": {
+    "first": {
+      "complete": 0.37,
+      "recall": 0.43166666666666664
+    },
+    "decision": {
+      "complete": 0.51,
+      "recall": 0.5975
+    },
+    "longest": {
+      "complete": 0.39,
+      "recall": 0.4558333333333333
+    },
+    "random": {
+      "complete": 0.2511111111111111,
+      "recall": 0.3154166666666667
+    },
+    "ceiling": {
+      "complete": 0.53,
+      "recall": 0.6225
+    },
+    "changed_sets": 96,
+    "questions": 100,
+    "invalid_decisions": 2,
+    "gains": 16,
+    "losses": 2,
+    "complete_delta_ci": [
+      0.06,
+      0.22448979591836735
+    ]
+  }
+}

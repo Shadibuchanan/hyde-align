@@ -1,0 +1,25 @@
+{
+  "benchmark": "musique",
+  "model": "google/gemma-3-4b-it",
+  "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+  "engine": "transformers-cpu",
+  "transformers": "4.55.4",
+  "torch": "2.7.1+cu126",
+  "dtype": "bfloat16",
+  "temperature": 0.7,
+  "top_p": 1,
+  "top_k": 0,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "max_tokens": 256,
+  "template": "Please write a passage to answer the question.\nQuestion: {}\nPassage:",
+  "subset": "frozen-prefix-3",
+  "selected_ids": [
+    "2hop__637770_62016",
+    "2hop__131336_48271",
+    "2hop__106267_3836"
+  ]
+}

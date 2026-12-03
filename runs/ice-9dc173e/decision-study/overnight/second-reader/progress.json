@@ -1,0 +1,17 @@
+{
+  "core_completed_prompts": 687,
+  "core_planned_prompts": 687,
+  "completed_prompts": 927,
+  "planned_prompts": 927,
+  "status": "complete",
+  "pid": 41492,
+  "started_utc": "2026-12-01T03:30:09.987283+00:00",
+  "updated_utc": "2026-12-01T07:28:12.180403+00:00",
+  "deadline_utc": "2026-12-01T16:04:00+00:00",
+  "elapsed_seconds": 14282.19312,
+  "inference_seconds": 12870.464999996824,
+  "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+  "protocol_sha256": "beb32e9b42233ae1eea4869a6b98066b0d39a3f9763c3c2de7647f13eebd5cb9",
+  "completed_question_blocks": 240,
+  "last_error": "PermissionError: [WinError 5] Access is denied: 'C:\\\\Users\\\\Shadi\\\\hyde-align\\\\runs\\\\ice-9dc173e\\\\decision-study\\\\overnight\\\\second-reader\\\\progress.json.tmp' -> 'C:\\\\Users\\\\Shadi\\\\hyde-align\\\\runs\\\\ice-9dc173e\\\\decision-study\\\\overnight\\\\second-reader\\\\progress.json'"
+}

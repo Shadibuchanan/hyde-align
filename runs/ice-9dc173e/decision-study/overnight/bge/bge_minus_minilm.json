@@ -1,0 +1,86 @@
+{
+  "dev/musique": {
+    "complete": {
+      "delta": 0.2,
+      "ci95": [
+        0.09230769230769231,
+        0.32142857142857145
+      ],
+      "bge_better": 13,
+      "mini_better": 1
+    },
+    "recall": {
+      "delta": 0.11805555555555555,
+      "ci95": [
+        0.06216875168146353,
+        0.17803030303030304
+      ],
+      "bge_better": 22,
+      "mini_better": 5
+    },
+    "jev_complete_when_both_rerankers_incomplete": 5
+  },
+  "dev/qasper": {
+    "complete": {
+      "delta": -0.03333333333333333,
+      "ci95": [
+        -0.08620689655172414,
+        0.0
+      ],
+      "bge_better": 0,
+      "mini_better": 2
+    },
+    "recall": {
+      "delta": -0.016666666666666666,
+      "ci95": [
+        -0.04310344827586207,
+        0.0
+      ],
+      "bge_better": 0,
+      "mini_better": 2
+    },
+    "jev_complete_when_both_rerankers_incomplete": 1
+  },
+  "confirmation/musique": {
+    "complete": {
+      "delta": 0.08333333333333333,
+      "ci95": [
+        0.0,
+        0.17857142857142858
+      ],
+      "bge_better": 6,
+      "mini_better": 1
+    },
+    "recall": {
+      "delta": 0.06944444444444445,
+      "ci95": [
+        0.016202839966832503,
+        0.1277777777777778
+      ],
+      "bge_better": 14,
+      "mini_better": 4
+    },
+    "jev_complete_when_both_rerankers_incomplete": 9
+  },
+  "confirmation/qasper": {
+    "complete": {
+      "delta": 0.0,
+      "ci95": [
+        -0.06779661016949153,
+        0.06779661016949153
+      ],
+      "bge_better": 2,
+      "mini_better": 2
+    },
+    "recall": {
+      "delta": -0.020833333333333332,
+      "ci95": [
+        -0.08899061743341403,
+        0.04032258064516129
+      ],
+      "bge_better": 3,
+      "mini_better": 4
+    },
+    "jev_complete_when_both_rerankers_incomplete": 3
+  }
+}

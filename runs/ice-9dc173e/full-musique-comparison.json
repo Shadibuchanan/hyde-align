@@ -1,0 +1,62 @@
+{
+  "questions": 100,
+  "raw_run": "runs/full-musique-raw-7418681",
+  "filtered_run": "runs/full-musique-filtered-7418681",
+  "decisions": {
+    "dropped": 93,
+    "kept": 207
+  },
+  "fallback": 13,
+  "input_tokens": 174374,
+  "output_tokens": 6884,
+  "metrics": {
+    "recall@5": {
+      "raw": 0.5300000000000002,
+      "filtered": 0.5391666666666668,
+      "delta": 0.009166666666666545,
+      "improved": 11,
+      "worsened": 8,
+      "tied": 81
+    },
+    "complete_support@5": {
+      "raw": 0.2,
+      "filtered": 0.21,
+      "delta": 0.009999999999999981,
+      "improved": 2,
+      "worsened": 1,
+      "tied": 97
+    },
+    "ndcg@5": {
+      "raw": 0.5171816690157973,
+      "filtered": 0.518367301588237,
+      "delta": 0.0011856325724396433,
+      "improved": 15,
+      "worsened": 15,
+      "tied": 70
+    },
+    "recall@10": {
+      "raw": 0.7116666666666664,
+      "filtered": 0.7133333333333332,
+      "delta": 0.0016666666666667052,
+      "improved": 7,
+      "worsened": 7,
+      "tied": 86
+    },
+    "complete_support@10": {
+      "raw": 0.43,
+      "filtered": 0.44,
+      "delta": 0.010000000000000009,
+      "improved": 3,
+      "worsened": 2,
+      "tied": 95
+    },
+    "ndcg@10": {
+      "raw": 0.601372962834851,
+      "filtered": 0.5981007780819128,
+      "delta": -0.003272184752938223,
+      "improved": 17,
+      "worsened": 22,
+      "tied": 61
+    }
+  }
+}

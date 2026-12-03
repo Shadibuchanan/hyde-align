@@ -1,0 +1,248 @@
+{
+  "status": "complete",
+  "started_at_utc": "2026-11-29T20:27:19.232848+00:00",
+  "source": {
+    "release": "MuSiQue-Ans v1.0",
+    "split": "train",
+    "filename": "musique_ans_v1.0_train.jsonl",
+    "sha256": "83a75b1e11e4e9bb8f8308e72ac40ca617ae4431b3a0d955b61cab259248490a",
+    "provenance": {
+      "dataset": "MuSiQue-Ans",
+      "release": "v1.0",
+      "split": "train",
+      "official_source": "https://drive.google.com/file/d/1tGdADlNjWFaHLeZZGShh2IRcpO6Lv24h/view",
+      "official_download_status": "Google Drive download quota exceeded",
+      "download_url": "https://huggingface.co/datasets/dgslibisey/MuSiQue/resolve/763b65f844118a148e92bb88e7de5cb191b4c5dc/musique_ans_v1.0_train.jsonl",
+      "source_kind": "unofficial_original_format_mirror",
+      "mirror_revision": "763b65f844118a148e92bb88e7de5cb191b4c5dc",
+      "bytes": 241046755,
+      "sha256": "83a75b1e11e4e9bb8f8308e72ac40ca617ae4431b3a0d955b61cab259248490a",
+      "git_blob_sha1": "fc4d1ad626d73d9dcaef00394a3a6d8e837f6448",
+      "verified_against": [
+        "Matching SHA-256 and byte count in bdsaglam/musique LFS metadata",
+        "Matching Git blob SHA-1 and byte count in voidful/MuSiQue",
+        "All 19938 native JSONL records parsed; original-format paragraphs and support labels present"
+      ],
+      "limitation": "Agreement among mirrors does not prove byte equality with the currently quota-blocked author archive.",
+      "record_count": 19938,
+      "candidate_counts": {
+        "20": 19917,
+        "19": 10,
+        "18": 8,
+        "17": 2,
+        "16": 1
+      },
+      "inspection_date": "2026-11-02"
+    }
+  },
+  "manifest_sha256": "eca5d3cdeb595cdade850d78d48c3ec2ab17ddabe90658a96b9b6417b635d8a5",
+  "config_sha256": "0b6ab3dc09dc3e4d1b4b976ae8814d1eea3bc7365e9d6e54a5a32ca917e3e5b6",
+  "methods": {
+    "bm25": {
+      "algorithm": "BM25Okapi",
+      "k1": 1.5,
+      "b": 0.75,
+      "epsilon": 0.25,
+      "idf": "ln(N-df+0.5)-ln(df+0.5); negative IDFs replaced with epsilon * mean raw IDF",
+      "tokenizer": "Python Unicode regex [^\\W_]+ after str.lower; punctuation and underscores separate tokens",
+      "stemming": false,
+      "stopword_removal": false,
+      "include_titles": false,
+      "statistics_scope": "one question's supplied candidate paragraphs",
+      "device": "cpu",
+      "zero_token_corpus": "all candidates receive zero scores"
+    },
+    "dense": {
+      "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+      "model_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "tokenizer_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "content_window_tokens": 220,
+      "window_overlap": 0,
+      "pooling": "normalize(mean(normalize(window vectors)))",
+      "scoring": "exact cosine with float32 vectors",
+      "max_seq_length": 256,
+      "encoder": {
+        "implementation": "SentenceTransformer forward on exact token IDs",
+        "requested_device": "cpu",
+        "batch_size": 32,
+        "dtype": "float32",
+        "attention": "eager",
+        "allow_tf32": false,
+        "matmul_precision": "highest",
+        "packages": {
+          "torch": "2.6.0+cpu",
+          "sentence-transformers": "4.1.0",
+          "transformers": "4.51.3",
+          "tokenizers": "0.21.4",
+          "huggingface-hub": "0.30.2",
+          "numpy": "1.26.4"
+        }
+      },
+      "cache_schema": 1,
+      "runtime": {
+        "cache_hits": 65,
+        "encoded_windows": 0,
+        "timings_seconds": {
+          "tokenization": 0.11392316315323114,
+          "cache_io": 0.4384489683434367,
+          "encoding": 0.0,
+          "ranking": 0.11858687549829483
+        }
+      },
+      "windows_artifact": "dense_windows.jsonl",
+      "encoder_runtime": {
+        "model_loading_seconds": 55.8364178002812,
+        "resolved_model_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+        "resolved_tokenizer_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+        "model_source": "sentence-transformers/all-MiniLM-L6-v2",
+        "device": "cpu",
+        "device_name": "cpu",
+        "dtype": "torch.float32",
+        "cuda_version": null,
+        "torch_num_threads": 4,
+        "max_seq_length": 256,
+        "special_tokens": 2,
+        "deterministic_algorithms": false
+      }
+    },
+    "hyde": {
+      "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+      "model_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "tokenizer_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "content_window_tokens": 220,
+      "window_overlap": 0,
+      "pooling": "normalize(mean(normalize(window vectors)))",
+      "scoring": "exact cosine with float32 vectors",
+      "max_seq_length": 256,
+      "encoder": {
+        "implementation": "SentenceTransformer forward on exact token IDs",
+        "requested_device": "cpu",
+        "batch_size": 32,
+        "dtype": "float32",
+        "attention": "eager",
+        "allow_tf32": false,
+        "matmul_precision": "highest",
+        "packages": {
+          "torch": "2.6.0+cpu",
+          "sentence-transformers": "4.1.0",
+          "transformers": "4.51.3",
+          "tokenizers": "0.21.4",
+          "huggingface-hub": "0.30.2",
+          "numpy": "1.26.4"
+        }
+      },
+      "cache_schema": 1,
+      "hyde": {
+        "cache_sha256": "a37b6b9baef507aaef7366803af2ddd5d872fa386a9a066e658c1aefc31d1bff",
+        "generation": {
+          "benchmark": "musique",
+          "model": "google/gemma-3-4b-it",
+          "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+          "engine": "transformers-cpu",
+          "transformers": "4.55.4",
+          "torch": "2.7.1+cu126",
+          "dtype": "bfloat16",
+          "temperature": 0.7,
+          "top_p": 1,
+          "top_k": 0,
+          "seeds": [
+            42,
+            43,
+            44
+          ],
+          "max_tokens": 256,
+          "template": "Please write a passage to answer the question.\nQuestion: {}\nPassage:",
+          "subset": "frozen-prefix-3",
+          "selected_ids": [
+            "2hop__637770_62016",
+            "2hop__131336_48271",
+            "2hop__106267_3836"
+          ]
+        },
+        "query_vector": "average the passage vectors and normalize them, without including the question"
+      },
+      "runtime": {
+        "cache_hits": 0,
+        "encoded_windows": 72,
+        "timings_seconds": {
+          "tokenization": 0.0367468218319118,
+          "cache_io": 0.11767502874135971,
+          "encoding": 6.489978049416095,
+          "ranking": 0.0012270426377654076
+        }
+      },
+      "windows_artifact": "hyde_windows.jsonl",
+      "encoder_runtime": {
+        "model_loading_seconds": 55.8364178002812,
+        "resolved_model_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+        "resolved_tokenizer_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+        "model_source": "sentence-transformers/all-MiniLM-L6-v2",
+        "device": "cpu",
+        "device_name": "cpu",
+        "dtype": "torch.float32",
+        "cuda_version": null,
+        "torch_num_threads": 4,
+        "max_seq_length": 256,
+        "special_tokens": 2,
+        "deterministic_algorithms": false
+      }
+    }
+  },
+  "environment": {
+    "python": "3.11.9 (main, Oct  2 2024, 14:57:28) [GCC 12.3.0]",
+    "platform": "Linux-5.14.0-687.64.1.el9_8.x86_64-x86_64-with-glibc2.34",
+    "packages": {
+      "hyde-align": "0.1.0",
+      "mpmath": "1.3.0",
+      "sympy": "1.13.1",
+      "threadpoolctl": "3.8.0",
+      "joblib": "1.6.0",
+      "cloudpickle": "3.1.3",
+      "tqdm": "4.70.1",
+      "certifi": "2026.11.20",
+      "scikit-learn": "1.9.1",
+      "tokenizers": "0.21.4",
+      "pytest": "8.3.5",
+      "safetensors": "0.8.0",
+      "networkx": "3.6.1",
+      "transformers": "4.51.3",
+      "charset-normalizer": "3.5.3",
+      "iniconfig": "2.3.1",
+      "regex": "2026.11.25",
+      "narwhals": "2.29.0",
+      "Jinja2": "3.1.6",
+      "idna": "3.20",
+      "PyYAML": "6.0.4",
+      "pillow": "13.0.0",
+      "fsspec": "2026.9.0",
+      "numpy": "1.26.4",
+      "scipy": "1.17.1",
+      "huggingface-hub": "0.30.2",
+      "filelock": "4.2.4",
+      "packaging": "26.4",
+      "urllib3": "2.8.0",
+      "rank-bm25": "0.2.2",
+      "torch": "2.6.0+cpu",
+      "sentence-transformers": "4.1.0",
+      "typing_extensions": "4.16.0",
+      "MarkupSafe": "3.0.3",
+      "requests": "2.34.2",
+      "pluggy": "1.7.0"
+    }
+  },
+  "code": {
+    "commit": "unavailable",
+    "working_tree_status": "unavailable"
+  },
+  "timings_seconds": {
+    "preparation": 1.3691438711248338,
+    "retrieval_including_index_or_embedding": {
+      "bm25": 0.0030112769454717636,
+      "dense": 56.57283847685903,
+      "hyde": 6.6463890806771815
+    },
+    "evaluation": 0.0022210069000720978,
+    "total": 64.84038176806644
+  },
+  "timing_note": "Method calls include method preprocessing; dense method metadata may separate model loading and embedding. Total excludes final metadata/reproduction file writes."
+}

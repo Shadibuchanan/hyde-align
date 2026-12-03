@@ -1,0 +1,86 @@
+{
+  "cutoffs": {
+    "musique": 0.5475888252258301,
+    "qasper": 0.4221475422382355
+  },
+  "dev/musique": {
+    "n": 60,
+    "call": 30,
+    "jev": 28,
+    "reranker": 10,
+    "policy": 19,
+    "random_expected": 19.0,
+    "vs_reranker_gains": 9,
+    "vs_reranker_losses": 0,
+    "vs_reranker_interval_pp": [
+      7.017543859649122,
+      24.074074074074076
+    ],
+    "vs_random_interval_pp": [
+      -5.37237586373338,
+      5.444502788655509
+    ],
+    "selector_input_tokens_skipped": 167010,
+    "selector_output_tokens_skipped": 118032
+  },
+  "dev/qasper": {
+    "n": 60,
+    "call": 30,
+    "jev": 33,
+    "reranker": 32,
+    "policy": 33,
+    "random_expected": 32.5,
+    "vs_reranker_gains": 1,
+    "vs_reranker_losses": 0,
+    "vs_reranker_interval_pp": [
+      0.0,
+      5.357142857142849
+    ],
+    "vs_random_interval_pp": [
+      0.0,
+      2.822113763941997
+    ],
+    "selector_input_tokens_skipped": 158913,
+    "selector_output_tokens_skipped": 118030
+  },
+  "confirmation/musique": {
+    "n": 60,
+    "call": 38,
+    "jev": 34,
+    "reranker": 19,
+    "policy": 30,
+    "random_expected": 28.5,
+    "vs_reranker_gains": 11,
+    "vs_reranker_losses": 0,
+    "vs_reranker_interval_pp": [
+      9.090909090909088,
+      28.813559322033893
+    ],
+    "vs_random_interval_pp": [
+      -2.500000000000002,
+      7.663896583564172
+    ],
+    "selector_input_tokens_skipped": 123320,
+    "selector_output_tokens_skipped": 86552
+  },
+  "confirmation/qasper": {
+    "n": 60,
+    "call": 24,
+    "jev": 36,
+    "reranker": 32,
+    "policy": 35,
+    "random_expected": 33.6,
+    "vs_reranker_gains": 3,
+    "vs_reranker_losses": 0,
+    "vs_reranker_interval_pp": [
+      0.0,
+      11.111111111111116
+    ],
+    "vs_random_interval_pp": [
+      -1.333333333333342,
+      6.331787554498615
+    ],
+    "selector_input_tokens_skipped": 198446,
+    "selector_output_tokens_skipped": 141638
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "verified_utc": "2026-12-01T15:16:39.472806+00:00",
+  "rating_frozen_sha256": "03b477acfc91f6d021f17cfcd8a650f639608914c33c0c611ca69075a9740281",
+  "suffix_frozen_sha256": "879adb7beb2d9d44217d591a493d28a6bd7dd6bab25ec447a9ca22e50d353a51",
+  "suffix_selector_receipts": 42,
+  "suffix_reader_questions": 42,
+  "suffix_answer_arms": 126,
+  "suffix_unique_answers": 124,
+  "prefix_reader_questions": 64,
+  "size_receipts": 468,
+  "rotation_receipts": 32,
+  "core_unique_answers": 927,
+  "hop_unique_answers": 117,
+  "archived_local_selections": 240,
+  "prior_study_server_exited": true
+}

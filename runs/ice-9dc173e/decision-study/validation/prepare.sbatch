@@ -1,0 +1,14 @@
+#!/bin/bash
+#SBATCH -J stage-b-dev-dense
+#SBATCH -A coc
+#SBATCH -p coc-cpu,ice-cpu
+#SBATCH -c 4
+#SBATCH --mem=12G
+#SBATCH -t 00:30:00
+#SBATCH -o runs/ice-9dc173e/decision-study/validation/job-%j.log
+set -euo pipefail
+module load python/3.11.9
+export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 HF_HUB_CACHE="$PWD/model-hub" HF_HUB_OFFLINE=1
+export PYTHONPATH="$PWD/src"
+source .dense/bin/activate
+python runs/ice-9dc173e/decision-study/validation/prepare.py "$1"
