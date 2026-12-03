@@ -1,5 +1,5 @@
 # hyde-align
-A constraint-aware RAG pipeline using Jev to check HyDE query alignment and select compatible evidence.
+A retrieval-augmented question answering experiment with Jev as a passage selector.
 
 The [retrieval milestone](results/milestone-100/) compares BM25 and MiniLM on 100 MuSiQue
 questions. The [final study](results/final/) tests whether Jev can select better evidence
@@ -9,7 +9,9 @@ for a reader on 60 MuSiQue and 60 QASPER confirmation questions.
 
 Each method passed five of the same ten retrieved passages to the reader. On MuSiQue, Jev
 kept a complete annotated support set for **34 of 60** questions, ahead of BGE (24) and the
-first five retrieved passages (18). On QASPER the counts were closer: 36 for Jev and 32 for BGE.
+first five retrieved passages (18). On QASPER, Jev covered 36 questions and BGE covered 32.
+BM25 retrieved a complete set on 3 MuSiQue questions and 25 QASPER questions when run over
+the same full candidate pools. [Matched sparse and dense retrieval results](experiments/retrieval-comparison/README.md)
 
 ![Questions with complete evidence for four passage-selection methods on MuSiQue and QASPER](results/final/evidence.png)
 
@@ -22,6 +24,30 @@ matches and the F1 difference was close to zero. The dashed line marks equal mea
 [Reproduce the final tables and charts](results/final/README.md#reproduce-the-results) ·
 [Inspect the question-level scores](results/final/confirmation.csv) ·
 [Read the retrieval milestone](docs/results.md)
+
+## Report-to-code guide
+
+The course submission includes the frozen evaluation inputs and predictions. The offline replays
+run without API keys or model downloads. Model weights and the original benchmark releases have
+separate download instructions in the experiment guides.
+
+| Report component | Team implementation and role | What to inspect or run |
+| --- | --- | --- |
+| Design and setup: native paragraph pools | [MuSiQue `load_records` and `inference_view`](src/hyde_align/data.py) validate the supplied paragraphs and remove labels from inference inputs. [QASPER `load_records` and `find_paragraph`](src/hyde_align/qasper.py) index each paper's paragraphs and captions and match annotators' evidence text. | [`prepare.py::freeze_pools`](experiments/retrieval-comparison/prepare.py) verifies the dataset hashes and reconstructs the full pools for the selected questions. [Data and download instructions](experiments/retrieval-comparison/README.md) |
+| Design: retrieval and selection | [`retrieval.py::bm25`](src/hyde_align/retrieval.py) prepares the question-local index for `rank-bm25`. [`dense.py::DenseRetriever`](src/hyde_align/dense.py) splits long paragraphs into token windows and ranks the original paragraphs by cosine. [`pipeline.py::selector_request` and `select_context`](experiments/decision-pipeline/pipeline.py) build the Jev choice and restore paragraph identities. | [Frozen rankings and measured choices](results/final/observations.jsonl) · [Offline request replay](experiments/decision-pipeline/README.md) |
+| Figure 1: rerankers and reader | [`rerank.py::rank`](experiments/decision-pipeline/rerank.py) scores query–passage pairs with a pinned ONNX cross-encoder. [`pipeline.py::reader_prompt` and `generate`](experiments/decision-pipeline/pipeline.py) number the selected paragraphs and request answers and citations. | [Model revisions, download instructions and inference commands](experiments/decision-pipeline/README.md#optional-model-inference) |
+| Evaluation: retrieval table | [`evaluate.py::evaluate`](experiments/retrieval-comparison/evaluate.py) scores BM25, dense MiniLM and dense MiniLM + Jev using identical paragraph boundaries and gold annotations. | [Table 1: both benchmarks, metrics and counts](experiments/retrieval-comparison/summary.json) · [Question-level results](experiments/retrieval-comparison/per_question.jsonl) |
+| Evaluation: Table 2: reader scores and intervals | [`reproduce.py::score_question`, `summarize` and `draw_charts`](results/final/reproduce.py) compute exact match, token F1 and the paired group-bootstrap intervals. | [Replay commands](results/final/README.md#reproduce-the-results) · [Reader and evidence summaries](results/final/summary.json) |
+| Evaluation: answers and sources | [`replay.py::resolve_answer`](experiments/answer-provenance/replay.py) resolves reader labels against each prompt and attaches source chunk and document identifiers. | [Citation replay and examples](experiments/answer-provenance/README.md) · [Per-answer traces](experiments/answer-provenance/answers.jsonl) |
+| Efficiency and lessons learned | [`pipeline.py::verify`](experiments/decision-pipeline/pipeline.py) sums input tokens for the hosted selector and compares the two label-to-paragraph assignments in the display-rotation control. | [120 decision records](experiments/decision-pipeline/decisions.jsonl) · [32 paired rotations](experiments/decision-pipeline/rotation.jsonl) |
+| Evaluation: Figure 2: MuSiQue by hop count | [plot_hops.py](experiments/retrieval-comparison/plot_hops.py) groups the paired records by annotated reasoning depth and counts complete evidence. | [Paper figure](experiments/retrieval-comparison/hop-coverage.png) |
+| Lessons learned: milestone filtering | [hyde.py::main](src/hyde_align/hyde.py) generates hypothetical passages; [stage_a.py::judge](src/hyde_align/stage_a.py) checks their compatibility with the question. These are the original team modules from revision 9dc173e. | [Training counts transcribed from the two retrieval tables in the group milestone](experiments/milestone/training-control.csv) |
+
+**Contributions.** The project code implements benchmark adapters, question-local indexing,
+token-window pooling, the Jev subset request and fallback, reader prompts, citation resolution
+and evaluation. The sparse scorer uses `rank-bm25`. Sentence Transformers supplies the pretrained
+MiniLM encoder. ONNX Runtime runs the pretrained MiniLM and BGE rerankers. TypeSafe serves Jev.
+llama.cpp runs the pretrained Qwen weights. The team did not train any of those models.
 
 ## Local retrieval experiment
 
