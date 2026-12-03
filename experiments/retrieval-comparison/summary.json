@@ -1,0 +1,45 @@
+{
+  "full_pool_sha256": "d31e3e5e6160b1af964b9faf24271260d160c34517b056adf66a5f843e325a2b",
+  "datasets": {
+    "musique": {
+      "questions": 60,
+      "pool_size_min": 20,
+      "pool_size_max": 20,
+      "pool_size_mean": 20,
+      "methods": {
+        "bm25": {
+          "recall_at_5": 0.43472222222222223,
+          "complete_at_5_count": 3
+        },
+        "dense": {
+          "recall_at_5": 0.6472222222222223,
+          "complete_at_5_count": 18
+        },
+        "jev": {
+          "recall_at_5": 0.8138888888888889,
+          "complete_at_5_count": 34
+        }
+      }
+    },
+    "qasper": {
+      "questions": 60,
+      "pool_size_min": 18,
+      "pool_size_max": 95,
+      "pool_size_mean": 44.016666666666666,
+      "methods": {
+        "bm25": {
+          "recall_at_5": 0.4936507936507937,
+          "complete_at_5_count": 25
+        },
+        "dense": {
+          "recall_at_5": 0.4496031746031746,
+          "complete_at_5_count": 23
+        },
+        "jev": {
+          "recall_at_5": 0.6537698412698413,
+          "complete_at_5_count": 36
+        }
+      }
+    }
+  }
+}

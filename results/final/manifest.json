@@ -1,0 +1,18 @@
+{
+  "archive_commit": "023801a0b03591a067c8f2582b7613b0d922cf0a",
+  "archive_directory": "runs/ice-9dc173e/decision-study",
+  "source_sha256": {
+    "overnight/bge/per_question.jsonl": "c0d4e6a0f1b24330cb293c19bd9c063818af5d9820c669d7f91d7023c2fc7a97",
+    "overnight/rerank/per_question.jsonl": "dc5872620f206e9d9ecee9a858aa2719a4ecb8c225a758704c88902fb1209b75",
+    "overnight/reader-size/per_question.jsonl": "c4429ba9477f9cccd037f5abd02aa43e2728fa4bcd5042b5222e69737f7def6e",
+    "confirmation-inputs/musique.jsonl": "9e210c80eb0589c74d49e8432feee57b7c1c10025edbeba700c47b72b879bd4f",
+    "confirmation-inputs/qasper.jsonl": "10000e334694b57013ea1cbfc1a67f904a5b853681078adb8e40549c8db5dbcf"
+  },
+  "observations_sha256": "673a0a5af2f04065aec2d7cb31cea71d6a3bd6cf4660a52de1e85b4fd2fd7ebb",
+  "questions": {
+    "musique": 60,
+    "qasper": 60
+  },
+  "bootstrap_draws": 20000,
+  "bootstrap_seed": 9137
+}

@@ -1,10 +1,57 @@
-# hyde-align
-A constraint-aware RAG pipeline using Jev to check HyDE query alignment and select compatible evidence.
+# Constraint-Aware RAG with Jev-Guided Hypothetical Documents and Evidence Selection
 
-The current implementation compares BM25 and MiniLM retrieval on MuSiQue.
-HyDE, Jev query alignment, compatible evidence selection, and answer generation
-remain future work. See the [measured results](docs/results.md) and
-[frozen experiment evidence](results/milestone-100/).
+Stage A checks whether HyDE's generated passages preserve the question before they guide retrieval. Stage B chooses real source passages for the reader. The [report-to-code guide](#report-to-code-guide) follows both stages through the five-page final report.
+
+## Confirmation results
+
+Jev and the rerankers each selected five of the same ten dense candidates. On MuSiQue, Jev
+kept a complete annotated support set for **34 of 60** questions, ahead of BGE (24) and the
+first five retrieved passages (18). On QASPER, Jev covered 36 questions and BGE covered 32.
+BM25 retrieved a complete set on 3 MuSiQue questions and 25 QASPER questions when run over
+the same full candidate pools. [Matched sparse and dense retrieval results](experiments/retrieval-comparison/README.md)
+
+![Questions with complete evidence for four passage-selection methods on MuSiQue and QASPER](results/final/evidence.png)
+
+With the 3B reader, Jev gained **6.84 answer-F1 points** over BGE on MuSiQue (95% interval
++1.97 to +12.46). Exact matches rose from zero to two. On QASPER, both produced three exact
+matches and the F1 difference was close to zero. The dashed line marks equal mean F1.
+
+![Paired answer-F1 differences for two Qwen reader sizes, with 95% intervals](results/final/answer-f1.png)
+
+[Replay the Qwen comparisons and README charts](results/final/README.md#reproduce-the-results) ·
+[Inspect the question-level scores](results/final/confirmation.csv) ·
+[Read the retrieval milestone](docs/results.md)
+
+## Report-to-code guide
+
+The paper evaluates two decisions on different workloads. Section 4.1 uses 100 **training** questions per benchmark to test Jev's HyDE alignment check. Section 4.2 is an exploratory **GPT-4.1 mini** experiment. The Jev selection and reader comparisons in Sections 4.3–4.5 use **60 development questions per benchmark**. These experiments do not measure the combined effect of both Jev stages on fresh questions.
+
+| Paper location | Implementation | Evidence or replay |
+| --- | --- | --- |
+| Sections 2–3, Figure 1: two-stage architecture | [`hyde.main`](src/hyde_align/hyde.py) generates hypotheses. [`stage_a.judge` and `main`](src/hyde_align/stage_a.py) score and filter them. The [milestone `HydeRetriever`](https://github.com/Shadibuchanan/hyde-align/blob/9dc173e6c73febdfb0e7d18483685bfad68041a2/src/hyde_align/dense.py) embeds retained hypotheses; the [milestone runner](https://github.com/Shadibuchanan/hyde-align/blob/9dc173e6c73febdfb0e7d18483685bfad68041a2/src/hyde_align/runner.py) connects it to retrieval. [`selector_request`, `select_context` and `reader_prompt`](experiments/decision-pipeline/pipeline.py) implement the source-selection path. | Figure 1 is the architecture diagram in the report's LaTeX. The [decision replay](experiments/decision-pipeline/README.md) checks 120 Jev requests and 240 reader prompts. |
+| Section 3: source pools and evidence labels | [MuSiQue `load_records` and `inference_view`](src/hyde_align/data.py) and [QASPER `load_records` and `find_paragraph`](src/hyde_align/qasper.py) prepare chunks and map annotations. | [Frozen pool preparation, data sources and download instructions](experiments/retrieval-comparison/README.md) |
+| Section 4.1, Figures 2–3: HyDE with and without Stage A | The generator and judge above use the same cached hypotheses for both arms. | [Milestone values used to plot recall and filter decisions](experiments/milestone/README.md). These are historical aggregates. |
+| Section 4.2: GPT selection after filtered HyDE | The archived [GPT selector](https://github.com/Shadibuchanan/hyde-align/blob/023801a0b03591a067c8f2582b7613b0d922cf0a/runs/ice-9dc173e/decision-study/panel/evidence_selector.py) and [retrieval evaluator](https://github.com/Shadibuchanan/hyde-align/blob/023801a0b03591a067c8f2582b7613b0d922cf0a/runs/ice-9dc173e/decision-study/panel/evaluate.py) compare two choices of five passages from the same pool. | [Retrieval results](https://github.com/Shadibuchanan/hyde-align/blob/023801a0b03591a067c8f2582b7613b0d922cf0a/runs/ice-9dc173e/decision-study/panel/summary.json) and [Gemma reader results](https://github.com/Shadibuchanan/hyde-align/blob/023801a0b03591a067c8f2582b7613b0d922cf0a/runs/ice-9dc173e/decision-study/panel-reader/7430565/summary.json) for the filtered-HyDE arm. |
+| Section 4.3, Table 1: matched retrieval | [`bm25`](src/hyde_align/retrieval.py), [`DenseRetriever`](src/hyde_align/dense.py) and [`evaluate`](experiments/retrieval-comparison/evaluate.py) compare BM25, dense first five and Jev. [`rank`](experiments/decision-pipeline/rerank.py) scores both cross-encoders on the dense top ten. | [Table 1 summary](experiments/retrieval-comparison/summary.json), [per-question retrieval](experiments/retrieval-comparison/per_question.jsonl) and [reranker results](results/final/summary.json) |
+| Section 4.3, Figure 4: MuSiQue by hop count | [`plot_hops.py`](experiments/retrieval-comparison/plot_hops.py) groups the paired records by annotated hop count. | [Plot command](experiments/retrieval-comparison/README.md) and [paper figure](experiments/retrieval-comparison/hop-coverage.png) |
+| Section 4.4: Gemma confirmation and Qwen Table 2 | Gemma used the archived [reader](https://github.com/Shadibuchanan/hyde-align/blob/023801a0b03591a067c8f2582b7613b0d922cf0a/runs/ice-9dc173e/decision-study/confirmation/answers.py) and [PACE job configuration](https://github.com/Shadibuchanan/hyde-align/blob/023801a0b03591a067c8f2582b7613b0d922cf0a/runs/ice-9dc173e/decision-study/confirmation/reader.sbatch). Qwen scores and paired bootstrap intervals come from [`score_question` and `summarize`](results/final/reproduce.py). | [Gemma scores and intervals](https://github.com/Shadibuchanan/hyde-align/blob/023801a0b03591a067c8f2582b7613b0d922cf0a/runs/ice-9dc173e/decision-study/confirmation/results.md), [Qwen Table 2 summary](results/final/summary.json) and [Qwen replay instructions](results/final/README.md#reproduce-the-results) |
+| Sections 4.4–4.5, Figure 5 and worked examples: answers and citations | [`resolve_answer`](experiments/answer-provenance/replay.py) maps emitted labels to source passages. Figure 5 groups those answers by whether Jev selected a complete evidence set. | [Recreate the Figure 5 counts](experiments/answer-provenance/README.md#figure-5-in-the-final-report), [raw and source-linked answers](experiments/answer-provenance/answers.jsonl) and [source text](experiments/answer-provenance/sources.jsonl) |
+| Sections 4.6 and 5: cost and failure analysis | [`pipeline.verify`](experiments/decision-pipeline/pipeline.py) totals Stage B input tokens and compares selection labels before and after a display rotation. | [Stage A timings and token counts](experiments/milestone/README.md), [Stage B decision records](experiments/decision-pipeline/decisions.jsonl) and [32 paired rotations](experiments/decision-pipeline/rotation.jsonl) |
+
+**Contributions.** The project code implements benchmark adapters, question-local indexing,
+token-window pooling, the Jev subset request and fallback, reader prompts, citation resolution
+and evaluation. The sparse scorer uses `rank-bm25`. Sentence Transformers supplies the pretrained
+MiniLM encoder. ONNX Runtime runs the pretrained MiniLM and BGE rerankers. TypeSafe serves Jev.
+llama.cpp runs the pretrained Qwen weights. The team did not train any of those models.
+
+## AI usage
+
+We used OpenAI Codex to write and debug substantial portions of the decision-model pipeline
+(`experiments/decision-pipeline/`), retrieval comparison (`experiments/retrieval-comparison/`),
+citation audit (`experiments/answer-provenance/`), and final scoring and plotting code
+(`results/final/reproduce.py`). Codex also helped run experiments, analyze results, and draft the
+report. Claude reviewed the final submission against the course rubric. Verification included 40 passing baseline tests and an offline replay from the packaged
+code that reproduced retrieval scores, answer scores, citation traces, and charts from saved data.
 
 ## Local retrieval experiment
 
